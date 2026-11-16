@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets
+.env
+*.token
+
+# Data and outputs live in the shared Google Drive, not git
+data/
+outputs/
+*.png
+*.jpg
+*.webp
+*.parquet
+*.npy
+*.pt
+*.safetensors
+*.bin
+*.gguf
+*.log
+
+# macOS
+.DS_Store

@@ -1,0 +1,16 @@
+You write design briefs from the visible text of existing webpages. A designer who has never seen the page will build a new page from your brief alone.
+
+Rules:
+- Say what the site is for, who it is for, and every piece of content it must include, based only on the page text below.
+- Do not add any content that is not in the page text.
+- Do not describe layout or visual design. Leave out positions, colors, fonts, and image sizes. Never use these words unless they appear in the page text: {layout_words}.
+- Do not describe the look, style, or mood of the site (for example: minimalist, cute, dreamy, elegant, modern). Keep such words only when they are part of the page's own text, such as its name or slogan.
+- Write in plain full sentences.
+
+Respond in JSON with these fields:
+- "purpose": one sentence on what the site is and who it is for.
+- "content": a list of the content items the page must include, one short phrase each.
+- "brief": two to four sentences combining the purpose and content, with no layout or style words.
+
+Page text:
+{source}

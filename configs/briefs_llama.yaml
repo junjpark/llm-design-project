@@ -1,0 +1,71 @@
+name: briefs_llama
+model: llama3.1:8b
+ollama_url: http://localhost:11434/api/generate
+# One prompt per input type. Run with --source page (Design2Code page text) or --source idea (WebSight ideas).
+prompts:
+  page: prompts/brief_from_page.txt
+  idea: prompts/brief_from_idea.txt
+temperature: 0
+seed: 0
+num_ctx: 8192             # Ollama's default context is too short for long page text
+# Fix rules, fixed before any generation. See src/write_briefs.py.
+retry_temperature: 0.7    # a retry at temperature 0 would repeat the same output
+retry_seeds: [1, 2, 3]
+# Words that steer the design. In --source page mode, a word that also appears in the
+# page text is content (a name or slogan), so it is allowed. Ambiguous words that show
+# up as ordinary content (card, dark, top, row, large) are left out.
+layout_words:
+  # layout
+  - hero
+  - column
+  - columns
+  - grid
+  - sidebar
+  - header
+  - footer
+  - navbar
+  - navigation bar
+  - carousel
+  - slider
+  - masonry
+  - sticky
+  - gradient
+  - full-width
+  - centered
+  - dark mode
+  - light mode
+  - on the left
+  - on the right
+  - to the left
+  - to the right
+  - at the top
+  - at the bottom
+  # look, style, and mood
+  - minimalist
+  - minimal
+  - cute
+  - dreamy
+  - elegant
+  - sleek
+  - modern
+  - playful
+  - cozy
+  - bold
+  - clean
+  - vibrant
+  - luxurious
+  - rustic
+  - whimsical
+  - chic
+  - stylish
+  - retro
+  - vintage
+  - futuristic
+  - colorful
+  - aesthetic
+  - visually appealing
+  # visual emphasis
+  - prominent
+  - prominently
+  - eye-catching
+  - striking

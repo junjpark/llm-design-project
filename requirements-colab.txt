@@ -1,0 +1,3 @@
+# Colab GPU only. vllm pins its own torch and transformers.
+vllm==0.33.0
+PyYAML==6.0.3
