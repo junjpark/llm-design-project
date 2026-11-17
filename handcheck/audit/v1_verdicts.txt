@@ -1,0 +1,59 @@
+12 missing drop the item (Fechtdegen meanings) is named in the content list
+17 leak keep "highlight" is an emphasis instruction
+41 missing drop the walnut table is named in the content list
+43 leak keep turns the author's joke about a footer into a layout instruction
+45 missing keep unnamed item: the paper is never identified
+57 missing drop the cathedral page is named in the content list
+67 made_up keep testimonials are only a menu link
+72 missing keep unnamed item: the BE350C battery is never identified
+79 missing drop Template v1.1 is named in the content list
+83 missing keep unnamed item: the 2007 Sea Ray 21 listing is never identified
+85 wrong_purpose keep a parked Mailchimp placeholder, not a domain registrar
+111 made_up keep the page has no Java code
+112 missing drop the privacy policy is named in the content list
+114 missing keep unnamed item: the song Always is never identified
+123 missing keep unnamed item: the 2000 Ford F-150 listing is never identified
+124 missing keep unnamed item: the ammonia toxicity thesis is never identified
+125 made_up keep the page has no definition
+128 made_up keep the page has no list of products and services
+149 missing keep unnamed item: the BRAWEST word lists are never identified
+154 wrong_purpose keep an install-success notice, not a LEMP management platform
+163 missing keep unnamed item: Upper Dead River Falls is never identified
+168 leak keep "highlight" is an emphasis instruction
+179 missing keep unnamed item: the GO term is never identified
+181 made_up keep Remote menu and Set Permissions are steps in the app, not page features
+199 missing keep unnamed item: the snapback is never identified
+200 made_up keep the page has one post, not two
+205 made_up keep the page shows "No properties found", but the brief asks for spotlight listings
+205 missing drop same root cause as the made_up flag
+208 leak keep "highlight" is an emphasis instruction
+213 missing keep unnamed item: the K-2 sanitation project is never identified
+214 missing keep unnamed item: the journal-club paper is never identified
+219 missing keep unnamed item: the Helen Keller review is never identified
+241 made_up keep the page has no facilities, activities, or area description
+242 leak drop root cause is the invented countdown timer, already flagged made_up
+244 missing keep unnamed item: the Griselinia tree is never identified
+246 missing keep unnamed item: the Friday Funny post is never identified
+250 made_up keep the page mentions no courses
+251 missing keep unnamed item: the elijah germain quotes page is never identified
+253 missing keep unnamed item: the 97.7% of 7,330 calculation is never identified
+269 missing keep unnamed item: BattleWheels is never identified
+274 missing keep the funding details that make up the page body are dropped
+280 missing drop the brief does include "an error message"; the real problem is the purpose
+292 missing keep unnamed item: the play/life balance post is never identified
+302 missing keep unnamed item: the Youngblood font is never identified
+303 made_up keep the page has YES and NO buttons, not an input field
+331 missing keep unnamed item: sutra 2:27 is never identified
+332 missing keep unnamed item: the hummingbird activity is never identified
+350 missing keep unnamed item: the NOLA Mama painting is never identified
+352 missing keep unnamed item: the clay shoot news item is never identified
+357 wrong_purpose keep a directory listing for the clinic, not the clinic's own site
+373 made_up keep the page announces a webinar; it has no tutorial
+392 missing keep unnamed item: the Far Stand painting is never identified
+394 made_up keep the page shows no grant amount or deadlines
+416 made_up keep the features are on the asteroid Vesta, not the Moon
+416 missing keep same root cause: Vesta is never identified
+418 missing keep unnamed item: the Mission Concepcion photo is never identified
+431 missing keep unnamed item: the pebble ring set is never identified
+446 wrong_purpose keep one paper post on a personal site, not a publishing platform
+462 wrong_purpose keep a directory listing for the store, not the store's own site

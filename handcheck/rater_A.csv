@@ -1,0 +1,856 @@
+n,id,status,source,purpose,content,brief,made_up,missing,leak,wrong_purpose,notes
+1,3747,clean,"schedule the artists the curators press
+Schedule
+manger by Boris Charmatz
+SEPTEMBER 22-23, 2018 · 8–9 PM
+FringeArts
+140 N Columbus Blvd (at Race St)
+Philadelphia, PA 19106
+Philadelphia Museum of Dance
+OCTOBER 6, 2018 · 3–9 PM
+Barnes Foundation
+2025 Benjamin Franklin Parkway
+Philadelphia, PA 19130
+[PHONE REDACTED]
+FREE EVENT · Just walk up. Stop by for an hour or stay for all six.
+Schedule
+3–4 pm Public warm-up led by Boris Charmatz and Romain Bigé
+WEST TERRACE, MAIN FLOOR
+Join In—the audience is invited to participate
+4–4:30 pm A medley of choreographed and freestyle pieces by It’s Showtime NYC!
+WEST TERRACE, MAIN FLOOR
+STAGED? (2016) _ undressed by Maria Hassabi
+MAIN ENTRANCE, OUTSIDE
+4:30–4:45 pm 1973, a collective dance proposed by Boris Charmatz, performed by local college students
+ANNENBERG COURT, MAIN FLOOR
+Rain or Shine
+Philadelphia Museum of Dance will take place rain or shine. Outside performance locations for the Solo Forest may be inside if it rains.
+Times to Remember
+5 pm · Barnes collection and parking lot close
+9 pm · Event ends and building closes
+Support for Philadelphia Museum of Dance has been provided to Westphal College of Media Arts & Design by The Pew Center for Arts & Heritage . Philadelphia Museum of Dance is produced in partnership with the Barnes Foundation. Performances of manger are presented in partnership with FringeArts.
+Copyright © 2023, Westphal College of Media Arts & Design , Drexel University . All rights reserved.
+Contact: [PHONE REDACTED] [EMAIL REDACTED]
+Website developed by Zero Defect Design .","The site is for the Philadelphia Museum of Dance event, which is a free event open to the public, and is intended for people interested in dance and performance.","Schedule; Event dates and times; Location information; Public warm-up led by Boris Charmatz and Romain Bigé; Medley of choreographed and freestyle pieces by It's Showtime NYC!; STAGED? (2016) undressed by Maria Hassabi; 1973, a collective dance proposed by Boris Charmatz; Rain or shine information; Times to remember; Support information; Contact information; Website credits","The Philadelphia Museum of Dance event is a free public event featuring various dance performances, and attendees can expect to see a schedule of events, location information, and details about the performances. The event will take place rain or shine, and attendees are encouraged to participate in the public warm-up and other performances. The event is produced in partnership with the Barnes Foundation and FringeArts, and support has been provided by The Pew Center for Arts & Heritage.",,,,,
+2,16639,clean,"MyRobotLab
+Documentation
+Download
+FAQs
+Forums
+Log in
+Home Forums
+Hi,
+When I start an Arduino runtime service in MyRobotLab I am given the option of opening it in Arduino IDE. I have an up-to-date version of Arduino IDE on my Macbook Air running MacOS Mohave 10.14.2 but MyRobotLab doesn't seem to be able to find it even when I browse to the Applications folder where it is.
+Any help would be appreciated.
+Chris
+kwatters
+4 years 9 months ago
+Manually Upload the sketch
+Hi Chris,
+The integration from MRL to the Arduino IDE is pretty loose at this time. I recommend just opening up the Arduino IDE and loading the MrlComm.ino sketch directly to the Arduino that you are using.
+Make sure to use an Arduino IDE version 1.6.8 or newer.
+The MrlComm.ino should be in the MRL_DIR/resource/Arduino/MrlComm directory. All you need to do is open the MrlComm.ino there and upload it.
+Good luck & welcome!
+-Kevin
+Replies -
+Chris_Veal
+4 years 9 months ago
+Manual upload of MRLcomm.ino
+Kevin,
+Many thanks, I have done that and it seemed to work ok - I opened the MRLcomm.ino file from Arduino IDE and then uploaded it (couple of warnings but that's all). I now need to learn enough to try and communicate with the Arduino from MyRobotLab.
+Thanks again for your help.
+Chris
+Getting Started
+Log in or register to post comments
+Discord
+Nixie
+Latest Version
+MyRobotLab
+Image descriptions: Home","The site is a community forum for users of MyRobotLab, a software platform for robotics, where users can ask questions, share knowledge, and get help from others.",Home; Documentation; Download; FAQs; Forums; Log in; Discord; Nixie; Latest Version; MyRobotLab,"The site is a community forum for users of MyRobotLab, where users can ask questions, share knowledge, and get help from others. It includes sections for home, documentation, download, FAQs, forums, and log in, as well as links to Discord, Nixie, and the latest version of MyRobotLab.",,,,,
+3,3111,clean,"Log in
+VTechWorks Home /Â ETDs: Virginia Tech Electronic Theses and Dissertations /Â Masters Theses /Â View Item
+The toxicity of ammonia to the marine organisms, sheepshead minnow (Cyprinodon variegatus), mysid (Mysidopsis bahia), and grass shrimp (Palaemonetes pugio)
+View/ Open
+LD5655.V855_1996.H837.pdf (6.917Mb)
+Downloads: 683
+Date
+1996-07-14
+Author
+Hudgins, Douglas B.
+Metadata
+Show full item record
+The discharge of wastewaters containing ammonia has become a major environmental concern, especially in the Chesapeake Bay watershed. A tentative instream limit of 1-2 mglL for total ammonia has been proposed in Virginia to protect marine aquatic life.
+URI
+http://hdl.handle.net/10919/44827
+Collections
+Masters Theses [22213]
+Search
+Search VTechWorks
+This Collection
+VTECHWORKS
+About
+Policies
+Help
+BROWSE
+All of VTechWorks
+Communities & Collections
+By Issue Date
+Authors
+Titles
+Subjects
+This Collection
+By Issue Date
+Authors
+Titles
+Subjects
+MY ACCOUNT
+Log in
+Register
+STATISTICS
+View Usage Statistics
+If you believe that any material in VTechWorks should be removed, please see our policy and procedure for Requesting that Material be Amended or Removed . All takedown requests will be promptly acknowledged and investigated.
+Virginia Tech | University Libraries | Contact Us
+Image descriptions: Virginia Tech; Thumbnail","This site is a repository of electronic theses and dissertations from Virginia Tech, intended for students, researchers, and the general public.",title of the thesis; author's name; date of publication; metadata; full item record; downloads; URI; collections; search functionality; statistics; takedown request policy; contact information,"The site is a digital repository of academic theses and dissertations from Virginia Tech, providing access to metadata, full item records, and search functionality for users. It also includes information on downloads, URI, and collections. Additionally, the site has a policy for requesting the removal of material and contact information for the university.",,,,,
+4,4408,clean,"Kansas State University
+Search web, people, directories
+Browse A-Z
+Sign in
+Kansas State University » Division of Communications and Marketing » K-State Today » Park management and conservation professor wins award for work in wildlife conservation
+K-State Today
+Current Issue
+Archive
+Contribute
+Guidelines
+Other publications
+K-State Olathe newsletter
+Global Campus' WorldWide Wildcats
+K-State Research and Extension newsletter
+The Collegian
+Other resources
+In the news
+Job opportunities
+Professional development
+Wildcat Watch
+Division of Communications and Marketing
+Kansas State University
+128 Dole Hall
+1525 Mid-Campus Drive North
+Manhattan, KS 66506
+[PHONE REDACTED]
+[EMAIL REDACTED]
+September 8, 2017
+Park management and conservation professor wins award for work in wildlife conservation
+Submitted by Jeffrey Skibins
+Jeffrey Skibins, assistant professor of park management and conservation, was awarded the Dwight A. Holder award, one of the prestigious Hartzog Awards from the Clemson University Institute for Parks.
+Skibins was presented with the award for his outstanding work and sustained achievement that fosters understanding, wise use, and conservation of natural and cultural resources. The award recognizes his pioneering work in the field of emotional connections to wildlife and pro-conservation behaviors.
+The award ceremony is at the end of October.
+In this issue
+From the administration
+Statement from Kansas State University on Title IX update
+News and research
+K-State and PepsiCo team up on affordable nutrition
+Research experience: Students work with K-State faculty in summer fellowship program
+Events
+Lunchtime forum to kick off centralized food pantry operations
+K-State meat sale today
+Don't miss the K-State Law Fair today
+Graduate Student Council announces Professional Development Fall Workshop Series
+Human resources, benefits and training
+Movement Challenge week two results
+Kudos, publications and presentations
+Education Abroad thanks faculty, staff for internationalizing K-State classrooms
+Park management and conservation professor wins award for work in wildlife conservation
+Campus construction and maintenance
+Service interruption: Chemistry/Biochemistry Building fume hoods
+Contact us
+Emergency
+Statements and disclosures
+Kansas State University
+Manhattan, KS 66506
+[PHONE REDACTED]
+© Kansas State University
+Image descriptions: Find us on the K-State Mobile App!","The site is for Kansas State University, providing news, events, and resources for students, faculty, and staff.","Kansas State University logo; Search function; Directories; A-Z browse; Sign in; Current issue of K-State Today; Archive of past issues; Contribute guidelines; Other publications; K-State Olathe newsletter; Global Campus' WorldWide Wildcats; K-State Research and Extension newsletter; The Collegian; In the news; Job opportunities; Professional development; Wildcat Watch; Division of Communications and Marketing contact information; Map and address of 128 Dole Hall; Phone number and email address; September 8, 2017 date; Park management and conservation professor wins award for work in wildlife conservation article; Jeffrey Skibins bio; Dwight A. Holder award information; Hartzog Awards from the Clemson University Institute for Parks; Award ceremony details; In this issue section; From the administration section; News and research section; Events section; Human resources, benefits and training section; Movement Challenge week two results; Kudos, publications and presentations section; Education Abroad thanks faculty, staff for internationalizing K-State classrooms; Campus construction and maintenance section; Service interruption: Chemistry/Biochemistry Building fume hoods; Contact us section; Emergency section; Statements and disclosures section","The site is a news and resource portal for Kansas State University, providing current and archived issues of K-State Today, as well as other publications and resources for students, faculty, and staff. It includes news, events, job opportunities, and professional development information, as well as contact information and campus updates.",,,,,
+5,5107,clean,"HOME LOG IN JOIN CONTACT
+Browse
+Join
+Parenting the Strong Willed Teen
+This is an entertaining and informative talk on understanding and managing even the most petulant of today’s teenagers. The talk was recorded live before an audience in San Diego, CA, and is based on John’s best-selling book, Teen Proofing .
+Duration: 1 hour, 15 minutes
+Member Price: $5.99
+Non-Member Price: $9.99
+*No refunds
+Copyright 2023, John K. Rosemond
+Purchase This Audio
+Please register in order to purchase this audio. Existing members please log in.
+Continue
+Related Ages
+Pre-Teen (11-12 years)
+Young Teen/Junior High (13-15 years)
+Older Teen/High School (16-18 years)
+Related Topics
+Allowances
+Audio Files
+Chores/Responsibilities
+Parent Leadership and Authority
+Return to Previous Page
+View All Audio
+Get Our Email Newsletter
+SIGN UP NOW
+CONNECT
+All of the content contained on this website, whether in print, video, or audio, is Copyright John K. Rosemond and cannot be used without the express permission of John K. Rosemond, which can be solicited through email to [EMAIL REDACTED] .
+Image descriptions: ParentGuru Helping Parents Raise Responsible Adults; ParentGuru® Helping Parents Raise Responsible Adults; Powered By PD/GO",This website is for parents of teenagers and offers audio talks and resources on parenting and child development.,Parenting the Strong Willed Teen; Duration; Member Price; Non-Member Price; No refunds; Copyright information; Purchase This Audio; Related Ages; Related Topics; Return to Previous Page; View All Audio; Get Our Email Newsletter; SIGN UP NOW; CONNECT; Image descriptions,"This website is for parents of teenagers and offers audio talks and resources on parenting and child development. It includes information on a specific talk, 'Parenting the Strong Willed Teen', as well as related topics and ages. Users can purchase the audio and also sign up for an email newsletter.",,,,,
+6,370,clean,"Free!
+Festivals
+Kids & Families
+Last Chance
+Pritchard Memorial Baptist Church
+Pritchard Memorial Baptist Church has a great deal to offer families here in Charlotte. Pritchard has a history of being a warm, loving family of faith, open to embracing new people.
+HOURS & ADMISSION
+Sunday: 9:15 am - Sunday School 10:30 am - Worship Celebration Wednesdays: 5:00 pm - Fellowship Dinner 6:00 pm - Prayer and Bible Study
+Update this page
+CulturePicks!
+Sign up for our weekly highlights email and never miss an event!
+Connect to Cultural Community
+The latest stories from ASC's blog
+FIND US
+Pritchard Memorial Baptist Church
+1117 South Boulevard
+Charlotte, NC 28203
+[PHONE REDACTED] phone
+Visit official website
+Directions
+Add to favorites
+WHAT'S NEARBY
+YMCA of Greater Charlotte
+YMCA - Dowd
+The Packhouse
+Charlotte Magazine
+Contributing Organizations
+Log in · List your organization · Submit an event
+Charlotte Culture Guide
+About ASC · FAQs · Directory · Privacy policy · [EMAIL REDACTED]
+Charlotte Culture Guide is a project of ASC .
+Copyright © 2023, Arts and Science Council. All rights reserved.
+Website developed by Zero Defect Design LLC .","The site is a guide to cultural events and activities in Charlotte, for families and individuals looking for things to do.",HOURS & ADMISSION; Sunday School; Worship Celebration; Fellowship Dinner; Prayer and Bible Study; weekly highlights email; latest stories from ASC's blog; Directions; WHAT'S NEARBY; Contributing Organizations; Log in; List your organization; Submit an event; Charlotte Culture Guide; About ASC; FAQs; Directory; Privacy policy,"The Charlotte Culture Guide is a project of ASC, providing a resource for families and individuals to find cultural events and activities in Charlotte. The site includes information on hours and admission for Pritchard Memorial Baptist Church, as well as a guide to nearby attractions and a way to submit events. Users can also sign up for a weekly highlights email and access a blog with the latest stories from ASC.",,,,,
+7,4176,clean,"BALTIC - Photo: Frank Pichardo Collection
+Built by Harlan & Wolff Limited, Belfast, Northern Ireland, 1904. New York service. Largest ship afloat, 1904- 05. Troopship during World War I. Scrapped in 1933.
+Source: The Statue of Liberty- Ellis Island Foundation. American Family Immigration History Center
+BALTIC
+I D# NAME BIRTH DATE BIRTH PLACE DEATH DATE DEATH PLACE
+1 231 WIEST, Friedrich Karl 6 Jul 1881 Rohrbach, Kherson, Russia 27 Feb 1957 Fresno, Calif.
+1230 CROISSANT, Katherina 25 May 1882 Rohrbach, Russia 5 Mar 1944 Dinuba, Tulare, Calif.
+1236 WIEST, Lydia 13 Feb 1906 Friedrichsfeld, Russia
+1237 WIEST, Friedrich 17 Apr 1907 Friedrichsfeld, Russia 15 Jan 1996 Fresno, California
+WEB MENU
+MASTER LIST
+MANIFEST
+Up
+Next","The site is a database of passenger information for the ship BALTIC, intended for researchers and family historians.",ship information; passenger list; master list; manifest; ship history; passenger details; birth and death dates; birth and death places,"The site is a database of passenger information for the ship BALTIC, built in 1904. It includes a master list, manifest, and passenger details, such as birth and death dates and places. The site also provides ship history and information.",,,,,
+8,13879,clean,"PO Box 224
+Stillwater, MN 55082
+E-Mail: [EMAIL REDACTED]
+Back To The Showcase
+Back To Julie's Quality Crafts
+Place mats, table runners and table rounds are 2-sided so you can pick a different fabric for each side or pick the front side and we will match the other side for you. Click on any sample below to see a larger version.
+Swatch #1
+Swatch #2
+Swatch #3
+Swatch #4
+Swatch #5
+Swatch #6
+Swatch #7
+Swatch #8
+Swatch #9
+Swatch #10
+Swatch #11
+Swatch #12
+Swatch #13
+Swatch #14
+Swatch #15
+Swatch #16
+Swatch #17
+Swatch #18
+Swatch #19
+Swatch #20
+Swatch #21
+Swatch #22
+Swatch #23
+Swatch #24
+Swatch #25
+Swatch #26
+Swatch #27
+Swatch #28
+Swatch #29
+Swatch #30
+Swatch #31
+Swatch #32
+Swatch #33
+Swatch #34
+Swatch #35
+Swatch #36
+Swatch #37
+Swatch #38
+Swatch #39
+Swatch #40
+Swatch #41
+Swatch #42
+Swatch #43
+Swatch #44
+Swatch #45
+Swatch #46
+Swatch #47
+Swatch #48
+Swatch #49
+Swatch #50
+Swatch #51
+Swatch #52
+Image descriptions: Julie's Quality Crafts","This site is for Julie's Quality Crafts, a business that sells place mats, table runners, and table rounds, and is likely for customers looking to purchase these products.",Contact information; Product showcase; Product descriptions; Image gallery; Navigation links,"Julie's Quality Crafts is a business that sells place mats, table runners, and table rounds. The site must include contact information, a showcase of products, descriptions of the products, and a gallery of images. The site should also include navigation links to allow customers to easily move around the site.",,,,,
+9,3107,retried,"Sarah's Sketches
+Sarah posts recent drawings and paintings here.
+Sgt. Rock
+September 06, 2006
+For drawergeeks ...
+Kevin Cromwell said…
+Tough character, no Pippi here. Great colors.
+:)=
+9:23 AM
+Kevin Cromwell said…
+This comment has been removed by a blog administrator.
+9:24 AM
+pascal said…
+lol
+It's a nice and different take on such a popular character!
+I like it.
+how do you get on drawer geeks by the way?
+9:28 AM
+sarah said…
+Hey Pascal! Ha ha, I just got back from bgoz's site answering that question.
+9:36 AM
+Unknown said…
+If I was a publisher, I'd fight hardly to have you with me...
+You're inspirational...
+Say ""thank you"" to your hand for me!
+--Ste
+2:54 PM
+milo said…
+awesome work...great facial expression!
+3:09 PM
+mike said…
+nice one! this was though this week.
+6:24 AM
+Jessie Greenberg said…
+I'm guessing ... GI Joes? Dunno what else it'd be ... hmmm ...
+7:22 AM
+Anonymous said…
+Really cool. Your style works for everything!
+He looks kinda ticked.
+This should be a fun week!
+JV
+7:59 AM
+sarah said…
+Thanks everyone! I didn't feel as inspired this week for some reason.
+4:46 PM
+Post a Comment
+Powered by Blogger","This website, Sarah's Sketches, is for an artist to showcase her recent drawings and paintings and for her fans, known as 'drawergeeks', to view and comment on her work.",Recent drawings and paintings; Comments; Author's name and date of post; Comment from Kevin Cromwell; Comment from pascal; Comment from Unknown; Comment from milo; Comment from mike; Comment from Jessie Greenberg; Comment from Anonymous; Comment from JV; Comment from Sarah; Post a Comment link; Powered by Blogger,"The purpose of this website is for Sarah to showcase her artwork and engage with her fans, known as 'drawergeeks'. The site must include recent drawings and paintings, comments from viewers, and a link to post a comment. Sarah's fans can view her work and share their thoughts and opinions with her.",,,,,
+10,7731,clean,"HOME
+CONTACT
+WEDDINGS
+PLACES
+Copyright © 2023 Rachel Branham - All Rights Reserved.
+Image descriptions: Rachel Branham","This site appears to be a personal website for Rachel Branham, likely showcasing her work and services, and is intended for individuals who want to learn more about her.",Home page; Contact information; Wedding-related content; Places or locations; Copyright information; Image descriptions,"The site is a personal website for Rachel Branham, showcasing her work and services. It should include a home page, contact information, wedding-related content, and a section for places or locations. The site should also include copyright information and image descriptions.",,,,,
+11,2933,clean,"Always (Amon Tobin)
+This page is for the licensed song by Amon Tobin appearing in DanceDanceRevolution UNIVERSE2 titled Always. For the KONAMI original song by Shoichiro Hirata feat. RayZY debuting in pop'n music 15 ADVENTURE , please see Always . For the licensed cover of the Erasure song appearing in DanceDanceRevolution HOTTEST PARTY , please see Always (Microbots Trance Dance Mix) .
+Contents [ hide ]
+1 Always
+1.1 Song Information
+1.2 Lyrics
+1.3 Song Connections / Remixes
+1.4 Trivia
+Always
+Song Information
+Artist: Amon Tobin
+Composition: Amon Tobin
+Album: Foley Room (2007)
+BPM: 118
+Length: 1:44
+First Music Game Appearance: DanceDanceRevolution UNIVERSE2
+Other Music Game Appearances: None.
+Lyrics
+Always (x4)
+Song Connections / Remixes
+None.
+Trivia
+None.
+Song Production Information
+None.
+Difficulty & Notecounts
+DanceDanceRevolution difficulty rated from 1 to 10 from DDRMAX2 to SuperNOVA2.
+Game Single Double
+Beginner Basic Difficult Expert Challenge Basic Difficult Expert Challenge
+Notecounts / Freeze Arrows / Shock Arrows 83 / 2 140 / 4 218 / 4 265 / 14 - / - / - 139 / 4 218 / 4 305 / 26 - / - / -
+DanceDanceRevolution / Dancing Stage UNIVERSE2 N/A 3 6 7 — 3 5 7 —
+Categories : Songs DDR Songs DDR CS Exclusives DDR Licensed Songs
+Log in
+Page
+Discussion
+Read
+View source
+View history
+Search RemyWiki Search Go
+Main page
+Random page
+Recent changes
+On public registration
+Active BEMANI series
+beatmania IIDX
+pop'n music
+GITADORA
+DanceDanceRevolution
+Inactive BEMANI series
+beatmania
+pop'n stage
+KEYBOARDMANIA
+Dance Maniax
+External Links
+Solid State Squad
+S3 Forums
+SilentBlue
+Tools
+What links here
+Related changes
+Special pages
+Printable version
+This page was last edited on 13 November 2018, at 13:30.
+Privacy policy
+About RemyWiki
+Disclaimers
+Mobile view
+Image descriptions: Powered by MediaWiki","This site is a wiki about music games, specifically providing information about songs, including their details and connections, for users who are interested in music games.","Song Information; Artist; Composition; Album; BPM; Length; First Music Game Appearance; Other Music Game Appearances; Lyrics; Song Connections / Remixes; Trivia; Song Production Information; Difficulty & Notecounts; Notecounts / Freeze Arrows / Shock Arrows; DanceDanceRevolution difficulty rated from 1 to 10 from DDRMAX2 to SuperNOVA2; Categories; Log in; Page; Discussion; Read; View source; View history; Search; Main page; Random page; Recent changes; On public registration; Active BEMANI series; Inactive BEMANI series; External Links; Tools; What links here; Related changes; Special pages; Printable version; This page was last edited on 13 November 2018, at 13:30; Privacy policy; About RemyWiki; Disclaimers; Mobile view; Image descriptions: Powered by MediaWiki","This wiki provides information about music games, including song details, connections, and game appearances, for users interested in music games. It includes sections on song information, lyrics, connections, and game data, as well as navigation and administrative tools. The site is for users who want to learn about music games and their songs.",,,,,
+12,5201,clean,"HOME
+Day Trippers
+2010. Silkscreen on cardboard
+'Day Trippers' is an enquiry into poverty and tragedy as a form of entertainment. It looks at tourism and in particular “Slum Tourism"" as a form of exploitation.","The site is for an art project that explores the theme of poverty and tragedy as entertainment, targeting an audience interested in art and social commentary.",Day Trippers; 2010. Silkscreen on cardboard; enquiry into poverty and tragedy as a form of entertainment; tourism; Slum Tourism; exploitation,"The site should provide information about the art project 'Day Trippers', including its title, medium, and year of creation. It should also explain the project's theme and focus on the relationship between tourism and exploitation. The site should be a platform for showcasing the project's ideas and concepts.",,,,,
+13,689,clean,"My Pivots
+Forum
+Daily Notes
+Calculators
+Dictionary
+Sign In
+Emini Day Trading
+Day Trading Forum
+Ask questions, investigate strategies, become more profitable.
+Daily Notes
+Numbers for day traders. Support, resistance, pivot points, Fibonacci and price patterns.
+Investment Calculators
+Pivot Point Calculator handles all markets types, Fibonacci Calculator can calculate up to 27 levels, and more!
+Financial Terms
+Trading and Investing terms explained. Our dictionary is getting more popular every day.
+Broker Reviews
+Which is the best broker to use? Sorted by score.
+Economic Events
+What is happening today in the market that might effect the price movements?
+Trading Software Reviews
+Which is the best charting and trading platform for you? Sorted by score.
+Trading Articles
+Strategies tested, myths exposed, and real world analysis.
+Books
+Recommended reading for traders. Sorted by score.
+Disclaimer
+Futures trading is dangerous, please read this.
+Recent Day Trading Forum posts
+Good strategies for beginners?
+Do you have experience in commodity price data trading?
+MP and Volume Profile Questions
+MyForexFunds hit me hard
+Top Voted Forum Posts in last 30 days
+MyForexFunds hit me hard
+(Topic by MarketSniperFX with 0 votes)
+Emini Day Trading / Daily Notes / Forecast / Economic Events / Search / Terms and Conditions / Disclaimer / Books / Online Books / Site Map / Contact / Privacy Policy / Links / About / Day Trading Forum / Investment Calculators / Pivot Point Calculator / Market Profile Generator / Fibonacci Calculator / Mailing List / Advertise Here / Articles / Financial Terms / Brokers / Software / Holidays / Stock Split Calendar / Mortgage Calculator / Donate
+Copyright © 2004-2023, MyPivots. All rights reserved.","The site is a resource for day traders, providing tools, information, and a community to help them improve their trading skills and make informed decisions.",Sign In; Emini Day Trading; Day Trading Forum; Daily Notes; Calculators; Dictionary; Broker Reviews; Economic Events; Trading Software Reviews; Trading Articles; Books; Disclaimer; Recent Day Trading Forum posts; Top Voted Forum Posts in last 30 days; Forecast; Search; Terms and Conditions; Site Map; Contact; Privacy Policy; Links; About; Mailing List; Advertise Here; Articles; Financial Terms; Brokers; Software; Holidays; Stock Split Calendar; Mortgage Calculator; Donate,"The site is a comprehensive resource for day traders, offering a range of tools, information, and a community to help them improve their trading skills. It includes a forum, calculators, dictionary, and reviews of brokers and trading software, as well as articles and books on trading strategies and techniques. The site also provides news and updates on economic events and market trends.",,,,,
+14,1580,clean,"Home
+Biography
+News
+Directions and Instructions
+THE REPRESENTATIVE OF HIS EMINENCE PARTICIPATES IN THE COMMEMORATIVE FESTIVAL FOR THE PASSING OF 1400 ON THE MARTYRDOM OF IMAM AMIR AL-MU'MIN (PBUH)
+6/4/2019
+The representative of His Eminence (may Allah prolong his life), His Highness Sheikh Ali Al-Najafy, participated in the festival organized by the University of Kufa and under the patronage of the Directorate of Imam Ali’s Holy Shrine to commemorate the martyrdom of Imam Ali (PBUH) more than 1,400 years ago. The presidency of the university and in the presence of many personalities, religious, political and academic, as the festival delivered several speeches for the audience and poems and various events .
+Sheikh Najafy explained the importance of the lessons and lessons from the pure biography of the faithful and spread to the world and its application in the community where tolerance, love, justice, peaceful coexistence and brotherhood, praising the importance of the launch of these initiatives to disseminate the traditions of the immaculate imams .
+Subscribe to Al-Najafi Telegram Channel
+Tweet
+Send
+Print
+Save","The site is a news and event page for a religious organization, likely for Shia Muslims, to share updates and announcements.","Biography of Imam Ali; News and events; Directions and instructions; Photos or descriptions of the commemorative festival; Speeches and poems from the festival; Quotes or statements from Sheikh Ali Al-Najafy; Call to action to subscribe to the Al-Najafi Telegram Channel; Social media sharing options (Tweet, Send, Print, Save)","The site is a news and event page for a religious organization, likely for Shia Muslims, to share updates and announcements. It must include content related to the biography of Imam Ali, news and events, and directions and instructions. The site should also feature photos or descriptions of the commemorative festival, speeches and poems from the festival, and quotes or statements from Sheikh Ali Al-Najafy. Additionally, it should include a call to action to subscribe to the Al-Najafi Telegram Channel and social media sharing options.",,,,,
+15,3497,clean,"Educalc.net | Category | Tag | Search | Find | About
+On most HP calculators model that has dual mode, the algebraic annunciators and keys are labeled as ALG.
+This is the name of the mathematic notation used on all non-RPN calculators where you enter a mathematic equation like this: 1+3*(3+(2-5)/3). In algebraic mode, parentheses and order of operations are extremely important.
+The algebraic mode of operation uses the following hierarchy:
+1. Parentheses
+2. Exponents
+3. Multiplication and Division
+4. Addition and Subtraction
+Copyright © 2022 Educalc.net. This work is licensed under the CC BY-SA 4.0 license.",Educalc.net is a website providing information about algebraic mode on HP calculators for users who need to understand this mathematical notation.,Category; Tag; Search; Find; About; Algebraic mode; HP calculators; Mathematic notation; Dual mode; RPN calculators; Algebraic mode hierarchy; Parentheses; Exponents; Multiplication and Division; Addition and Subtraction; Copyright information; License,"Educalc.net is a website providing information about algebraic mode on HP calculators for users who need to understand this mathematical notation. The site must include categories, tags, a search function, and a 'Find' feature, as well as an 'About' section. It must also provide information on algebraic mode, including its hierarchy, and details about HP calculators and RPN calculators. Additionally, the site must include copyright and licensing information.",,,,,
+16,12508,clean,"THOUGHTWAX
+A blog by Emmet Connolly
+Follow me on Twitter →
+When Dublin developers roll, they roll big
+In more Dublin urban development news, this is quite odd: Dublin Coastal Development , “a new vision for Dublin”. I must embarrassingly admit that I was a couple of minutes into the video before the penny dropped.
+It’s very slickly produced, sporting just the right amount of cheesiness. It also touches enough contemporary points to be almost believeable; Dublin’s unstoppable urban sprawl and tremendously stupid developments given the green light thanks to planning corruption have resulted in worse travesties than this.
+(On a meta note, that’s the first time I’ve embedded a YouTube in my site, and I found myself wondering if I wanted to, you know, take my blog in that direction stylistically .
+— 26 Sep 2006
+Emmet Connolly
+[EMAIL REDACTED]
+About me - Archive - RSS feed
+@thoughtwax - instagram - tumblr - vimeo - pinboard",Thoughtwax is a blog written by Emmet Connolly for readers interested in urban development news in Dublin.,"Blog post about Dublin Coastal Development; Author's bio; Archive of previous posts; RSS feed link; Social media links (Twitter, Instagram, Tumblr, Vimeo, Pinboard); Contact email","Thoughtwax is a blog that provides news and commentary on urban development in Dublin, written by Emmet Connolly. The site includes a blog post about Dublin Coastal Development, information about the author, an archive of previous posts, and links to the author's social media profiles and an RSS feed. The site also includes a contact email address.",,,,,
+17,3380,clean,"Chris Boyle
+Blog
+CV
+Projects
+Search
+🔍
+Locale pulse trackball plugin
+📦 APK 🐙 GitHub
+On the Nexus One, there is a setting under Sound & Display: Pulse notification light. I wanted to set this differently in different environments, using Locale , so I wrote a plugin.
+The plugin is a standard Locale action, with a single toggle that will set the Pulse notification light system setting accordingly when the action is fired. The plugin makes no attempt to control detailed behaviour of the light; the hint shown below it is just what I have observed that the system setting does.
+There is no published Android/Google API for this setting as far as I know. I determined the name of the system setting ( notification_light_pulse ) by inspecting my own device, to which I have root access. Accordingly, Google has every right to break this in a future update, but for now, I publish it in the hope that it will be useful.
+Recent Posts
+Controlling GRUB from the network
+The puzzle of the cancel button
+Hello, Hugo!
+Passwordless disk encryption on Linux
+Tags
+🏷 acpi 🏷 android 🏷 boot 🏷 c 🏷 c++ 🏷 debian 🏷 django 🏷 flying 🏷 gnupg 🏷 go 🏷 gplus 🏷 guitar 🏷 hack 🏷 identity 🏷 ipv6 🏷 java 🏷 locale 🏷 meta 🏷 metawatch 🏷 nymwars 🏷 python 🏷 ruby 🏷 security
+© Chris Boyle | Credits","This is a personal blog for Chris Boyle, where he shares his thoughts and experiences on various topics, including technology and programming.",Blog posts; CV; Projects; Search function; Tags; Author information; Copyright notice,"The purpose of this site is to provide a platform for Chris Boyle to share his thoughts and experiences on various topics, including technology and programming. The site includes a blog where Chris publishes his posts, as well as a section for his CV and projects. Users can also search for specific topics and view tags related to the posts. The site is maintained by Chris Boyle and includes his author information and a copyright notice.",,,,,
+18,2321,clean,"Easy Sesame Noodles
+Author: Nikki
+These Easy Sesame Noodles are a wonderful side dish. For such a simple side dish, they have a lot of delicious flavor packed in and are sure to be a hit at the dinner table!
+Ingredients
+12 ounce stir fry noodles, cooked and drained
+¼ cup Soy Sauce, I prefer reduced sodium
+2½ Tablespoons sugar
+2 Tablespoons Rice Vinegar
+Instructions
+In a small mixing bowl, combine Soy Sauce, sugar, vinegar, sesame oil, Hot Chili Oil and vegetable oil. Whisk until will combined.
+Pour over noodles and top with green onions and toasted sesame seeds.
+Notes
+Adapted from Pioneer Woman
+Recipe by Chef in Training at https://www.chef-in-training.com/easy-sesame-noodles/","This site provides a recipe for Easy Sesame Noodles, intended for home cooks looking for a simple yet flavorful side dish.",Easy Sesame Noodles recipe; Ingredients list; Instructions for cooking; Notes and credits; Link to original recipe,"The purpose of this site is to provide a recipe for Easy Sesame Noodles, a simple yet flavorful side dish. The site must include the recipe itself, a list of ingredients, step-by-step instructions for cooking, notes and credits, and a link to the original recipe. This information is intended for home cooks looking for a new dish to try.",,,,,
+19,11024,clean,"YOUWORKFORTHEM
+Youngblood Alternate One Font
+Font Name
+Youngblood Alternate One Font
+Font Family
+Youngblood
+Glyphs
+428
+Copyright
+Copyright (c) 2008 by Jeremy Dooley. All rights reserved.
+Price
+$24.99
+Description
+Youngblood is a non-connected formal script with tall, sweeping ascenders and two alternates. These alternate forms can be mixed and matched for a custom look, and Youngblood is stronger in weight and is better suited for display work than most script fonts.
+OpenType
+Standard, Contextual Swash, Discretionary Ligatures, Fractions, Standard Ligatures, Oldstyle Figures, Ornaments, Swash
+Posted by
+Insigne
+Insigne Design was founded as DooleyType in 2004 with the release of the typeface Biortec.
+Insigne Design is the foundry of Jeremy Dooley.
+Posted on
+Sep 06, 2010
+Product Ranking
+18605
+Highest Rank Achieved
+4350
+Licensing available
+Desktop, WebFont, Mobile App & ePub
+Show More
+Download Youngblood Alternate One
+The Original Creative Marketplace
+Copyright © 2002-2023 YouWorkForThem. All Rights Reserved.
+Image descriptions: YouWorkForThem; Youngblood Alternate One Font; Youngblood Alternate One OpenType","This site is a font marketplace where users can browse and download fonts, specifically for designers and developers.",font name; font family; glyphs; copyright information; price; font description; font features; foundry information; posting date; product ranking; licensing options; download link,"This site is a font marketplace where users can browse and download fonts. It must include information about the font, such as its name, family, glyphs, and features, as well as copyright and licensing details. The site also displays information about the foundry and the product's ranking and posting date.",,,,,
+20,15788,clean,"USAFA Class Histories
+USAFA
+CRESTS FIND A
+CLASS FIND A
+GRADUATE ACADEMY
+ARCHIVES
+Go Back
+Go Forward
+Pegasus
+USAFA Class Histories
+Your journey is just beginning. The history of the Air Force Academy classes will unfold.
+It’s time for take-off—strapped in now—push it up—starting to roll---
+Use the navigation above to choose an Academy class you'd like to explore.
+� 2014 USAFA Class of 1963. ( Disclaimer )",The USAFA Class Histories website is for alumni and visitors to explore the history of the United States Air Force Academy classes.,USAFA Class Histories; CRESTS FIND A CLASS; GRADUATE ACADEMY ARCHIVES; Pegasus; Disclaimer,"The USAFA Class Histories website is for alumni and visitors to explore the history of the United States Air Force Academy classes. It includes a navigation system to choose a class to explore, as well as archives and a crest finder. The website also includes a disclaimer and a symbol of the Pegasus.",,,,,
+21,15265,clean,"HOME COCKTAILS FOODS EXTRAS
+The Pickled Mary
+Submitted by: D. Keith Robinson
+[In Progress]. A spicy pickled take.
+Mix Ingredients
+Freshly seeded, stemmed and chopped peppers. 1 red bell, 1 green bell pepper and one anaheim chili.
+1/4 cup or so chopped garlic
+2 small tomatoes. Chopped into chunks
+4 oz tomato paste
+Mix Preparation
+Chop the peppers, tomato and garlic into small chunks. Place them in large Dutch oven.
+Puree the veggies.
+(Optional if you want a thinner consistency.) Strain into a bowl or jar through sieve, pressing with a rubber spatula; discard solids.
+Add everything else. Puree a bit more.
+The Pickled Mary
+Edge a large glass with salt.
+Pour in a shot or two of vodka ( Ursula cucumber vodka is good). Strain if needed.
+Pour in the mix, fill about 2/3rds of the glass.
+Add ice. Be sure and leave some room in the glass.
+Notes
+Cucumber juice can be hard to come by. Puree one or two large cucumbers with a bit of water and strain.
+If you don't strain the veggies it'll come out a bit thick. Almost smoothy like, but not chunky.
+If the mix is too thick, no worries, just add some water.
+You can play a bit of mix n' match with the peppers for variety.
+Experimentation notes
+More pickle juice?
+the mason jar project
+Est. 2013 by D. Keith Robinson & Chad Seeger","The site is a recipe collection and project blog for The Pickled Mary, a spicy pickled cocktail mix, targeted at home bartenders and enthusiasts.",The Pickled Mary recipe; Mix ingredients; Mix preparation; The Pickled Mary cocktail; Notes on making the mix; Experimentation notes; The Mason Jar Project history,"The site is a recipe collection and project blog for The Pickled Mary, a spicy pickled cocktail mix. It must include the recipe for The Pickled Mary, a list of mix ingredients, and instructions for mix preparation. The site should also include notes on making the mix and experimentation notes, as well as a brief history of The Mason Jar Project.",,,,,
+22,7331,clean,"Polibyte
+About Me
+Export news from google sites
+Apr 27, 2012
+1 minute read
+I’ve added a script, export_google_site_news , to my catchall repository on github.
+For example, to download the news stories at https://sites.google.com/a/medinacommunityband.org/www/announcements, you would run
+export_google_site_news \
+https://sites.google.com/a/medinacommunityband.org/www \
+announcements
+The backstory
+When Free It Athens moved our website from Google Sites to Drupal, we started from scratch rather than importing our old content. I realized on Wednesday that the news posts on the site were interesting historical information, yet I’d never archived them.
+First, I tried a recursive wget.
+wget -r --no-parent --no-clobber \
+""""
+This failed to work because Google pointlessly used javascript rather than anchor tags to link between the news listing pages.
+Next I found and tried to use the google-sites-export tool from Google’s Data Liberation Team, but I was never able to authenticate succesfully from it.
+At this point I was worried I’d need to use a tool like Selenium to run the javascript, but then I realized the news listing pages took a single paramater to determine how far along in the pagination they were. It wouldn’t take more than a C-style for loop to download them all.
+for i in $(seq 0 10 120); do
+wget """" \
+""-Onews.$i""
+done
+After doing that, I looked at the first one and determined a pattern that would match the relative URLs of individual news stories. I then extracted all the URLs.
+grep -E -h -o '/a/freeitathens.org/foo/news/[a-z0-9\-]+' news.* |
+sort -u > news_links
+Once I had the list of URLs, it was simple to have wget download them all.
+wget -i news_links -B https://sites.google.com
+Since I didn’t find any other guides to doing this, I decided to flesh out what I’d done into a simple tool and write about it here.","The site is a personal blog where the author shares their experiences and solutions to technical problems, specifically a script to export news from Google Sites, targeted at developers and individuals who need to migrate data from Google Sites.",Export news from Google Sites; Script to download news stories; Google Sites export tool; wget command; grep command; sort command; news listing pages; pagination parameter; relative URLs of individual news stories; news_links file; catchall repository on github; export_google_site_news script,"The site is a personal blog where the author shares their experiences and solutions to technical problems, specifically a script to export news from Google Sites. The site must include information about the script, including its purpose, usage, and code, as well as a personal backstory and explanation of the problem it solves.",,,,,
+23,14854,clean,"Mildly Clever
+I would like to shake the hand of the person who invented the gift bag. They really hated wrapping presents.
+« Previous
+Random
+Next »
+Tony Mann
+[EMAIL REDACTED]","The site is a personal blog or website for Tony Mann, likely for sharing thoughts or updates with his audience.",Tony Mann's name; Email address; Previous and Next links; Random link,"The site is a personal platform for Tony Mann to share his thoughts or updates with his audience. It must include his name and email address, as well as links to navigate through previous and next content, and a random link. The site's purpose is to provide a way for Tony to communicate with his audience.",,,,,
+24,10691,clean,"Products Who We Are Size Chart Policies
+0 / $ 0.00
+THE ROSADO WRAP BRACELET
+$ 20.00
+Dyed pink, wooden tube beads, 4mm turquoise beads, & gold pewter spacers strung on elastic cord to create a quadruple wrap!
+This listing is for one wrap bracelet. Each wrap bracelet is sold individually at $20.00 each.
+**For sizing measurements, please refer to the Size Chart Page.**
+**This bracelet can be customized with silver spacers.**
+Small (S)
+Add to Cart
+SHARE
+Home Contact
+Powered by Big Cartel
+Image descriptions: Tee House; Image of The Rosado Wrap bracelet; Image of The Rosado Wrap bracelet; Image of The Rosado Wrap bracelet","The site is an online store for selling handmade jewelry, specifically the Rosado Wrap Bracelet, to customers who want to purchase individual items.",Rosado Wrap Bracelet; Price; Description; Sizing measurements; Customization option; Add to Cart button; Share button; Size Chart link; Contact information,"The site is an online store for selling handmade jewelry, specifically the Rosado Wrap Bracelet, to customers who want to purchase individual items. It must include a description of the product, its price, and a link to the size chart. Customers can also add the product to their cart and share the page with others.",,,,,
+25,12910,clean,"Home
+Special Events
+Area Info
+Guestbook
+Creating Memories that last a Lifetime
+WEDDINGS
+PACKAGES
+GALLERY
+GUESTROOMS
+Guestbook
+Contact a Wedding Specialist
+Guestbook
+Tell us about your experience
+Here are Crowne Plaza Philadelphia - King of Prussia, we love to hear from our guest's experience. Tell us about your experience with us and we will take your feedback to heart to help with future plans.
+* Name:
+* Email:
+* Share Your Experience:
+* For validation, please answer following:
+8 + 8 =
+Submit
+Packages
+Gallery
+Guestrooms
+Go To Crowne Plaza
+Philadelphia - King of Prussia
+Weddings
+Packages
+Gallery
+Guestrooms
+Home
+Special Events
+Area Info
+Guestbook
+[ADDRESS REDACTED]
+King of Prussia, PA
+Toll-Free: [PHONE REDACTED]
+[PHONE REDACTED]
+E: [EMAIL REDACTED]
+Like Us On Facebook
+© 2004 - 2014 Crowne Plaza Philadelphia - King of Prussia . All Rights Reserved.
+Web Site Designed by AG Marketing Solutions
+Crowne Plaza ® - Service Mark - Privacy Policy
+Hotel Managed By PM Hotel Group
+Image descriptions: Crowne Plaza Weddings logo; Reception tables; Server pouring champagne; Bride and Groom's first dance; Bed made and awaiting guests; Crowne Plaza Weddings logo","The site is for Crowne Plaza Philadelphia - King of Prussia, a hotel that provides wedding services and accommodations, and is intended for couples planning their wedding and guests who have stayed at the hotel.",Home; Special Events; Area Info; Guestbook; Weddings; Packages; Gallery; Guestrooms; Contact a Wedding Specialist; Tell us about your experience; Name; Email; Share Your Experience; Address; Phone numbers; Email address; Facebook link; Privacy Policy; Crowne Plaza logo; Reception tables image; Server pouring champagne image; Bride and Groom's first dance image; Bed made and awaiting guests image,"The Crowne Plaza Philadelphia - King of Prussia website is a resource for couples planning their wedding and guests who have stayed at the hotel. It provides information on wedding services, packages, and accommodations, as well as a guestbook for feedback and a contact form for wedding specialists. The site also includes contact information and a link to the hotel's Facebook page.",,,,,
+26,1895,clean,"Mord Blog
+I am Mord. I serve my lord Kord with my greatsword.
+Carrot clan
+As we walked, Air and Wander told us fantastic tales of the great dwarven carrot clan. They dig deep for gems and other stuff.
+All Grins is apparently not from carrots. He from Hardly Grins.
+For Napkin is getting a little frisky with wolf Low Show. I think For Napkin is a little bored with us.
+We not have any more drink. And while a wolf is nice and all, not so much a dragon, me thinks.
+We had to go single file along a path. Then Barrel and Air stopped.
+Well, guard refused to let Pitter go. Me stay with Pitter to the bitter end.
+I asked if he wanted to wrestle. He got this glint in his eye.
+I see our people approach with a rather tallish dwarf. He looks important.
+Mords of Wisdom: People not welcome their enemy's people.
+↤ A new day, a new strength
+A Brick Cometh ↦","Mord Blog is a personal blog for Mord, a warrior who serves his lord Kord, and appears to be a collection of stories and anecdotes about his adventures.","Mord's introduction; Story about the dwarven carrot clan; Introduction to All Grins; Story about For Napkin and wolf Low Show; Comment about not having enough drink; Comment about a dragon; Story about Barrel and Air stopping; Story about Pitter and the guard; Story about Mord challenging someone to wrestle; Introduction to a tallish dwarf; Quote from Mord's wisdom; Title 'A new day, a new strength'; Title 'A Brick Cometh'","Mord Blog is a personal blog for Mord, a warrior who serves his lord Kord, and features a collection of stories and anecdotes about his adventures, including tales of the dwarven carrot clan, his interactions with other characters, and his own wisdom and reflections.",,,,,
+27,17142,clean,"The Map Room
+a weblog about maps
+about the map room the archives the most recent posts the fantasy maps project
+Book Review: Walking with Your Ancestors by Melinda Kashuba
+Walking with Your Ancestors: A Genealogist’s Guide to Using Maps and Geography
+by Melinda Kashuba
+Family Tree Books, 2005.
+I do other things besides this web site; one of these is to volunteer at the local archives, a private organization covering the surrounding county that’s based in my town.
+It’s that very question, hypothetical though it may be in my case, that Melinda Kashuba’s book, Walking with Your Ancestors: A Genealogist’s Guide to Using Maps and Geography , answers. While Kashuba, a genealogical researcher with a Ph.D. in geographer, has the genealogical audience in mind, this book could, with a slight change in focus, easily serve as a general introduction to old maps held in American archives — how they were made, how to read them, and how to use them in your research.
+In slightly more than two hundred pages, Kashuba covers a lot of ground. We get a lot about how to read old maps — including how to use a gazetteer, which is basic, and how to track down place names that may have changed or moved, which is not.
+In her introduction, Kashuba argues that geography is more important to genealogy than history is — an ostensibly strange argument, but it’s hard to refute her assertion that place is central to genealogical research:
+Genealogy is a geographically driven subject. as important if not more important than history to the genealogist. Knowing where your ancestors lived is the key to finding “the really good stuff” in those records.
+True enough, many of the researchers I’ve encountered have had trouble tracking down a name because they weren’t sure where to look. Adding maps to the search can suggest other avenues: if your great-great grandfather isn’t in this town, perhaps he’s in the town down the river — or perhaps he’s got records at the county seat.
+Unfortunately, this book won’t be of much help in my archives; Kashuba’s book is American in scope. But this accessible, engaging book will no doubt be useful to genealogists across the U.S., and should probably be in every local archive’s reference shelf.
+I received a review copy of this book. More on my book review policy .
+posted to Book Reviews | May 8, 2006
+« prev next »
+Comments
+ABOUT THE MAP ROOM
+The Map Room is a blog about maps by Jonathan Crowe , covering everything from collecting to the latest in geospatial technology.
+It returned in January 2016 after a four-year hiatus.
+Copyright © 2003-2011 Jonathan Crowe .
+Image descriptions: Jonathan Crowe","The site is a weblog about maps, intended for a general audience interested in maps and geospatial technology, as well as genealogists.",book review; author's bio; book information; review policy; archive of past posts; fantasy maps project; about the site; image of the author,"The Map Room is a weblog about maps that covers a wide range of topics, including collecting and geospatial technology. The site features book reviews, such as the review of 'Walking with Your Ancestors', as well as information about the site itself and its author. The site also includes an archive of past posts and a section on the fantasy maps project.",,,,,
+28,10679,clean,"Home
+Back
+Financial Support
+Contact Us
+PILLARS
+The CREATE H2O program includes five pillars offering in-depth training.
+Within each of these pillars, there are many options from which students may choose. For each student accepted into the program, the pillar requirements are tailored to the student’s educational background, degree course requirements, and the focus area the student wishes to pursue in First Nations water and sanitation security.
+Each student accepted into the program is assigned two professors who will act as mentors. Along with the CREATE H2O program co-ordinator, these professors will assist students in designing the pillar structure and activities that best match each student’s career path and goals.
+Students accepted into the program will receive financial support consisting of a stipend and travel awards.
+DESIGNING YOUR PROGRAM TO OBTAIN A CO-CURRICULAR RECORD IN FIRST NATIONS WATER AND SANITATION SECURITY
+Undergraduate students must choose between a relevant research-based project (Pillar 1) and a professional work term (Pillar 5). In addition, undergraduate students are required to complete 8 portfolio units across at least two of the other three program pillars before you graduate.
+Pillar Main Task Notes
+Pillar 1 - Research project and dissemination in collaboration with one or more First Nation communities. Undergraduate Students will often complete a summer research internship Graduate Students Required thesis or dissertation All students will be required to present work at the annual summer CREATE H2O conference. (The first one in June 2014 will be at the University of Manitoba.)
+Pillar 2 – Water sciences and wastewater systems knowledge Courses, workshops, conference presentations Courses already completed by students as part of their degree program may qualify. See approved undergraduate and graduate courses and workshops.
+Pillar 3 – Indigenous theory, law and methodology skills Courses, workshops, conference presentations Courses already completed by students as part of their degree program may qualify. See approved and graduate courses and workshops.
+AN EXAMPLE OF AN UNDERGRADUATE STUDENT ENROLLED IN THE CREATE H2O PROGRAM
+Summer research project under the leadership of professors at the University of Manitoba or Trent University (pillar 1)
+One three-credit-hour science course from approved list (pillar 2): 3 units
+One non-science course from approved list (pillar 3): 3 units
+Present H2O research at Indigenous knowledge conference (pillar 3): 1 unit
+AN EXAMPLE OF A GRADUATE STUDENT ENROLLED IN THE CREATE H2O PROGRAM
+Research thesis under the leadership of professors at the University of Manitoba or Trent University
+Two science courses from approved list (pillar 2): 3X2 = 6 units
+One non-science course from approved list (pillar 3): 3 units
+Present H2O research at conference (pillar 2 or 3): 1 unit
+(See this student's sample spreadsheet showing calculation of pillar units and approval signature slots.)
+Note that these are general examples. Each student’s background will be assessed by supervisors at the start of the program to design a specific set of unit requirements that will complement the student’s strengths.","The site is for students and provides information on the CREATE H2O program, its pillars, and requirements for undergraduate and graduate students.",Financial Support; Contact Us; PILLARS; CREATE H2O program; Pillar 1; Pillar 2; Pillar 3; Pillar 5; Undergraduate students; Graduate students; Research project; Professional work term; Portfolio units; Stipend; Travel awards; Co-ordinator; Professors; Mentors; First Nations water and sanitation security; Research-based project; Summer research internship; Thesis or dissertation; Annual summer CREATE H2O conference; Approved undergraduate and graduate courses and workshops; Approved list; Units; Signature slots,"The CREATE H2O program is a program for students that includes five pillars offering in-depth training. The program provides financial support and assigns mentors to each student. Students must complete specific requirements for each pillar, which are tailored to their educational background and career goals.",,,,,
+29,9666,clean,"[NAME REDACTED]
+Blog • Twitter • Github • E-mail
+Open Source developer, aspiring technical speaker, programming enthusiast and avid internet surfer. Maintainer of Omniscient.js/immstruct, organizer of meetup and Norwegian Podcast host.
+Monthly Podcasts
+BartJS Podcast: Host for monthly podcast
+(Norwegian) BartJS • 2015-
+Weekly Video Series
+Kodesnutt.io: YouTube Channel
+(Norwegian) kodesnutt.io • 2016-
+Video Presentations
+Breaking the Fourth Wall With JavaScript
+Video – Trondheim Developer Conference • 2016
+Video – Web Rebels • 2016
+Frontend Anno 2016: Exploration and Iteration
+(Norwegian) JavaZone • 2016
+Frontend Anno 2016: Exploration and Iteration
+(Norwegian) BEKK Open Fagdag • 2016
+Functional UIs and Unidirectional Dataflow
+JSConf Budapest • 2015
+Open Source Projects
+Omniscient.js
+Functional library for React
+Immstruct
+Cursor based immutable data structures with history
+node-notifier
+Sending native notifications, cross platform.
+proxy-fun
+Collection of learning resources for JavaScript Proxy.
+Publications
+Functional UI and Components as Higher Order Functions
+RisingStack • 2015
+ES2015 (ES6) Features Commonly Used with Functional Style React
+open.bekk.no • 2015
+Scaling Frontend Build Steps By Necessity
+open.bekk.no • 2015
+Easier UI Reasoning with Unidirectional Dataflow and Immutable Data
+open.bekk.no • 2014
+Slide Presentation
+Skalere frontendbygg etter behov
+(Norwegian) BEKK Fagdag • 2015
+Functional UIs
+BEKK Fagdag • 2015
+Making a clapper using Web Audio API
+NTNU • 2015
+ECMAScript 6: Destructuring
+BartJS • 2014
+Header image by Paul Cross","This site is for an open source developer and technical speaker to showcase their work, projects, and publications.",Blog; Twitter; Github; E-mail; Monthly Podcasts; Weekly Video Series; Video Presentations; Open Source Projects; Publications; Slide Presentation,"The site is for an open source developer and technical speaker to showcase their work, projects, and publications. It should include a blog, links to their social media profiles, and a list of their open source projects and publications. The site should also feature a monthly podcast and a weekly video series.",,,,,
+30,12144,clean,"#1 for [OPTI]Kinetics entertainment and sensory lighting effects
+How to Order â¢ International â¢ Contact Us
+Search
+basket empty
+PROJECTORS
+ACCESSORIES
+EFFECTS
+LAMPS
+Home // Products // Projector Accessories // Effect Rotators
+Solar Wheel Rotator 1/2RPM
+£53.00 + VAT
+Manufacturer: Optikinetics Category: Effect Rotators Part No: FGM6340ag List Price: £57.00 (you save £4.00!) Availability: In stock
+Buy
+Click 'Buy' to add to your basket. Change quantities in your Basket .
+Active Gate
+Please note: this is a latest generation OPTI Active Gate rotator. It can also be used on older Solar projectors (which have 12V side outlets) using the optional Adapter Cable which is not included .
+Want variable speed?
+You may prefer the Variable Speed/Direction Wheel Rotator or the Dual Wheel Rotator with variable speed/direction + supports both 6"" and 9"" MAX effect wheels!
+Not suitable for Aura
+This item is NOT compatible with the OPTI Aura projector .
+This Wheel Rotator fits to an OPTI Solar projector and rotates a 6"" effect wheel at a constant speed of 1/2RPM (one revolution every 2 minutes). Note that you'll also need a connecting cable if you have an older Solar projector.
+Wheel Rotators now come with a magnetic wheel adaptor fitted as standard . If you're using old style 'bossed' wheels you can simply remove the magnetic adaptor using the included allen key.
+For most purposes we recommend choosing the Variable Speed/Direction Rotator instead of this fixed speed rotator.
+View all Effect Rotators
+About OPTIFANATICS
+Contact Us
+How To Order
+Terms & Conditions
+Privacy Policy
+Popular Products
+OPTI Aura Projector
+OPTI Solar 100 LED Projector
+OPTI Solar 250 LED Projector
+OPTI Sensory LED Projector
+Optikinetics Image Effect Wheels
+Optikinetics Liquid Effect Wheels
+Optikinetics Effect Cassettes
+Optikinetics Spare Parts
+OPTIFANATICS is a trading style of Minim Technology Ltd, reg in England & Wales No 3333838, VAT reg 710993433.
+All specifications and information given in good faith without warranty. Errors & omissions excepted.
+Product images copyright Minim Technology Ltd or Optikinetics Ltd.","The site is for OPTIFANATICS, a trading style of Minim Technology Ltd, which sells entertainment and sensory lighting effects, and is for customers looking to purchase these products.",Home; Products; Projector Accessories; Effect Rotators; Solar Wheel Rotator 1/2RPM; Manufacturer; Category; Part No; List Price; Availability; Buy; Active Gate; Variable Speed/Direction Wheel Rotator; Dual Wheel Rotator; Aura; Wheel Rotators; Magnetic wheel adaptor; Allen key; Terms & Conditions; Privacy Policy; Popular Products; OPTI Aura Projector; OPTI Solar 100 LED Projector; OPTI Solar 250 LED Projector; OPTI Sensory LED Projector; Optikinetics Image Effect Wheels; Optikinetics Liquid Effect Wheels; Optikinetics Effect Cassettes; Optikinetics Spare Parts; How To Order; About OPTIFANATICS; Contact Us,"The site is for OPTIFANATICS, a trading style of Minim Technology Ltd, which sells entertainment and sensory lighting effects, and is for customers looking to purchase these products. The site must include information about various products, including projectors, accessories, and effects, as well as details about each product, such as manufacturer, category, and list price. The site must also include a way for customers to buy products and access other information, such as terms and conditions, privacy policy, and contact details.",,,,,

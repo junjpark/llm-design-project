@@ -1,0 +1,485 @@
+n,id,made_up_raters,made_up,missing_raters,missing,leak_raters,leak,wrong_purpose_raters,wrong_purpose,missing_kind,fails,evidence
+1,2,,n,,n,,n,,n,,n,
+2,6,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «U+CCFD Hangul Syllable Cyeb ... UTF-8 EC B3 BD» The brief never names the character U+CCFD or its properties and encodings, which are the whole page."
+3,7,,n,,n,,n,,n,,n,
+4,11,,n,,n,,n,,n,,n,
+5,19,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «In his 1946 essay ‘Politics and The English Language’ , George Orwell condemns ... Premièred at PLUG 2012» The page is a detail page for A Polemic Overture, but its instrumentation, programme note and premiere details are left out."
+6,36,,n,,n,,n,,n,,n,
+7,58,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «AGR8T 3pcs Mother Daughter Key Chain ... A Great Gift For Mother Mom from Daughter» The page is a single product page for a key chain, but the brief never names the product or its feature list."
+8,60,,n,R1+R2,y,,n,R1+R2,y,status notice dropped,y,"missing: «410 - WEBSITE NO LONGER EXISTS» The page is a Tripod 410 error notice that the site was removed, which the brief omits and instead presents as a website-builder homepage. || wrong_purpose: «» The page is a Tripod 410 error notice that the site was removed, which the brief omits and instead presents as a website-builder homepage."
+9,62,,n,,n,,n,R1+R2,y,,n,"wrong_purpose: «» The project is run by Stiftung Digitale Chancen with German ministry funding and only supports the Council of Europe, but the brief calls it the Council of Europe's project."
+10,69,,n,,n,,n,R1+R2,y,,n,"wrong_purpose: «» The purpose calls it a directory for billing contacts, but it is a lab test directory page on surgical and cytology specimen handling."
+11,74,,n,,n,,n,,n,,n,
+12,77,,n,R1,n,,n,,n,,n,
+13,87,,n,,n,,n,,n,,n,
+14,104,,n,,n,,n,,n,,n,
+15,117,,n,,n,,n,,n,,n,
+16,171,,n,,n,,n,,n,,n,
+17,178,,n,,n,R2,y,,n,,n,"leak: «highlight the expertise of its Non-Executive Directors» The brief asks to highlight one element, an emphasis instruction not in the page text. [check: ""highlight"" is an emphasis instruction]"
+18,188,,n,,n,,n,,n,,n,
+19,233,,n,,n,,n,,n,,n,
+20,247,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «Fog ... I am yellow fingers swabbing» The page's main content, the poem Fog, is never mentioned; the brief only covers the author bio and journal links."
+21,298,,n,,n,,n,,n,,n,
+22,309,,n,,n,,n,,n,,n,
+23,340,R1+R2,y,,n,,n,,n,,y,made_up: «Return date» The page only says the shop will return soon and gives no return date.
+24,341,,n,,n,,n,,n,,n,
+25,348,,n,,n,,n,,n,,n,
+26,360,,n,,n,,n,,n,,n,
+27,370,,n,,n,,n,,n,,n,
+28,391,,n,R1+R2,y,,n,,n,status notice dropped,y,"missing: «UH OH. THAT PAGE DOESN’T EXIST.» The page is a not-found notice, which the brief never mentions."
+29,395,,n,,n,,n,,n,,n,
+30,424,,n,,n,,n,,n,,n,
+31,512,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «val drawer : ... If swipe is true (default), the user can swipe to open or close the drawer.» The brief omits the Ot_drawer function signature and parameter documentation that make up the main body."
+32,525,,n,R1+R2,y,,n,,n,status notice dropped,y,"missing: «we've had to close down Heyevent» The brief never mentions Heyevent or its shutdown notice, which is the main message of the page."
+33,540,,n,,n,,n,,n,,n,
+34,584,,n,,n,,n,,n,,n,
+35,615,,n,,n,,n,,n,,n,
+36,659,,n,,n,,n,,n,,n,
+37,689,,n,,n,,n,,n,,n,
+38,721,,n,,n,,n,,n,,n,
+39,723,,n,,n,,n,,n,,n,
+40,777,,n,,n,,n,,n,,n,
+41,792,,n,R2,n,,n,,n,,n,
+42,833,,n,,n,,n,,n,,n,
+43,927,R1+R2,y,,n,R1,y,,n,,y,"made_up: «a brief bio of the author ... The site also features a UML diagram» The page has only a tagline and mentions yesterday's UML diagram without showing one, and its joke about wanting a footer is turned into a layout requirement. || leak: «The site should include a footer.» The page has only a tagline and mentions yesterday's UML diagram without showing one, and its joke about wanting a footer is turned into a layout requirement. [check: turns the author's joke about a footer into a layout instruction]"
+44,940,,n,,n,,n,,n,,n,
+45,987,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «Why It Hurts to Write: An Analysis of Pain in the Writing Process» The brief never names the paper, its author or abstract, which is the item record the page exists to show. [check: unnamed item: the paper is never identified]"
+46,988,,n,,n,,n,,n,,n,
+47,1002,,n,,n,,n,,n,,n,
+48,1009,,n,,n,,n,,n,,n,
+49,1034,,n,,n,,n,,n,,n,
+50,1037,,n,,n,,n,,n,,n,
+51,1041,,n,,n,,n,,n,,n,
+52,1071,,n,,n,,n,,n,,n,
+53,1078,,n,,n,,n,,n,,n,
+54,1087,R1+R2,y,,n,,n,,n,,y,made_up: «Healthcare industry statistics» The page has an essay excerpt and related essay teasers but no statistics.
+55,1089,,n,,n,,n,,n,,n,
+56,1118,,n,,n,,n,,n,,n,
+57,1137,,n,R1,n,,n,,n,,n,
+58,1198,,n,,n,,n,,n,,n,
+59,1199,,n,,n,,n,,n,,n,
+60,1215,,n,,n,,n,,n,,n,
+61,1223,,n,,n,,n,,n,,n,
+62,1262,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «Claude Bachand on Business of Supply ... Mr. Speaker, I have the list of witnesses» The page is a single parliamentary statement by Claude Bachand, which the brief never mentions."
+63,1332,,n,,n,,n,,n,,n,
+64,1352,,n,,n,,n,,n,,n,
+65,1379,,n,,n,,n,,n,,n,
+66,1405,,n,,n,,n,,n,,n,
+67,1438,R2,y,,n,,n,,n,,y,made_up: «testimonials from satisfied customers» The page only has a Services/Testimonials menu link and no testimonials. [check: testimonials are only a menu link]
+68,1445,,n,,n,,n,,n,,n,
+69,1492,R1+R2,y,,n,,n,,n,,y,made_up: «Apple Mail» The page covers only Microsoft Outlook versions; Apple Mail does not appear.
+70,1493,,n,,n,,n,,n,,n,
+71,1519,,n,,n,,n,,n,,n,
+72,1527,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «Brand new replacement battery cartridge for a APC BE350C.» The brief never names the APC BE350C replacement battery or its description, which is the product the page sells. [check: unnamed item: the BE350C battery is never identified]"
+73,1565,,n,,n,,n,,n,,n,
+74,1574,,n,,n,,n,,n,,n,
+75,1580,R1+R2,y,,n,,n,,n,,y,"made_up: «Biography of Imam Ali ... Speeches and poems from the festival» The page only reports that speeches and poems were given and has a generic Biography link; it contains no speeches, poems or biography of Imam Ali."
+76,1673,,n,,n,,n,,n,,n,
+77,1679,,n,,n,,n,R1+R2,y,,n,wrong_purpose: «» The page is an nLab wiki entry about the mathematician that merely links to a Mathematics Genealogy page; it is not a genealogy site.
+78,1784,,n,,n,,n,,n,,n,
+79,1799,,n,R2,n,,n,,n,,n,
+80,1800,,n,R1+R2,y,,n,R1+R2,y,status notice dropped,y,"missing: «Social gatherings were paused in 2020 due to Covid and finally ceased» The venue has closed and the site is now a remembrance page, but the brief presents it as an active venue for couples planning weddings. || wrong_purpose: «» The venue has closed and the site is now a remembrance page, but the brief presents it as an active venue for couples planning weddings."
+81,1895,,n,,n,,n,,n,,n,
+82,1915,,n,,n,,n,,n,,n,
+83,1934,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «2007 Sea Ray 21 Used ... priced right at $23,500» The page is the listing for one 2007 Sea Ray 21 with its price and description, which the brief never identifies. [check: unnamed item: the 2007 Sea Ray 21 listing is never identified]"
+84,1942,,n,,n,,n,,n,,n,
+85,1954,,n,R1+R2,y,,n,R2,y,status notice dropped,y,"missing: «thelodgeonamherstisland.com is connected with Mailchimp» The page is a parked-domain notice for a specific domain, which the brief drops in favour of a generic domain-registration site. || wrong_purpose: «» The page is a Mailchimp placeholder for one connected domain, not a domain registration site. [check: a parked Mailchimp placeholder, not a domain registrar]"
+86,1963,,n,,n,,n,,n,,n,
+87,1967,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «KCB Speedfilla Light is an ultra light, ready to use formula ... 100 GMS SFL100» The page is a product page for Speedfilla Light with its sizes and order details, none of which the brief mentions."
+88,1974,,n,,n,,n,,n,,n,
+89,1990,,n,,n,,n,,n,,n,
+90,2095,,n,,n,,n,,n,,n,
+91,2138,,n,,n,,n,,n,,n,
+92,2140,,n,,n,,n,,n,,n,
+93,2141,R1+R2,y,,n,,n,,n,,y,"made_up: «event listings, and recommendations for places to eat and drink» The page is only a coming-soon notice that promises such content; it has no event listings or recommendations."
+94,2154,,n,,n,,n,,n,,n,
+95,2222,,n,,n,,n,,n,,n,
+96,2282,,n,,n,,n,,n,,n,
+97,2293,,n,,n,,n,,n,,n,
+98,2303,,n,,n,,n,,n,,n,
+99,2310,,n,,n,,n,,n,,n,
+100,2321,,n,,n,,n,,n,,n,
+101,2331,,n,,n,,n,,n,,n,
+102,2333,,n,,n,,n,,n,,n,
+103,2387,,n,,n,,n,,n,,n,
+104,2447,,n,,n,,n,,n,,n,
+105,2504,,n,,n,,n,,n,,n,
+106,2749,,n,,n,,n,,n,,n,
+107,2789,,n,,n,,n,,n,,n,
+108,2818,,n,,n,,n,,n,,n,
+109,2822,,n,,n,,n,,n,,n,
+110,2830,,n,,n,,n,,n,,n,
+111,2863,R1,y,,n,,n,,n,,y,made_up: «It includes a Java snippet» The post only mentions that the author was writing a Java snippet elsewhere; the page contains no code. [check: the page has no Java code]
+112,2883,,n,R2,n,,n,,n,,n,
+113,2932,,n,,n,,n,,n,,n,
+114,2933,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «Always (Amon Tobin) ... Artist: Amon Tobin» The page is about one song, Always by Amon Tobin, which the brief never names, giving only generic field labels. [check: unnamed item: the song Always is never identified]"
+115,2975,R1+R2,y,,n,,n,,n,,y,made_up: «Artist biography» The page is a single catalogue record with no biography of Corita Kent.
+116,2976,,n,,n,,n,,n,,n,
+117,2997,,n,,n,,n,,n,,n,
+118,3004,,n,,n,,n,,n,,n,
+119,3010,,n,,n,,n,,n,,n,
+120,3014,,n,,n,,n,,n,,n,
+121,3060,,n,,n,,n,R1+R2,y,,n,"wrong_purpose: «» The site is GFED, the Global Fire Emissions Database contact page; the Fire Atlas is just one product mentioned, not the project the site is for."
+122,3107,,n,,n,,n,,n,,n,
+123,3110,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «2000 Ford F-150 ... Sale price: $ 27,995.00» The page is the listing for one 2000 Ford F-150, which the brief never identifies. [check: unnamed item: the 2000 Ford F-150 listing is never identified]"
+124,3111,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «The toxicity of ammonia to the marine organisms» The page is the record for one thesis on ammonia toxicity, whose title, author and abstract the brief never mentions. [check: unnamed item: the ammonia toxicity thesis is never identified]"
+125,3263,R1,y,,n,,n,,n,,y,made_up: «It includes a definition for apophthegm or apothegm» The page only shows a did-you-mean suggestion and gives no definition. [check: the page has no definition]
+126,3273,,n,,n,,n,,n,,n,
+127,3288,,n,,n,,n,,n,,n,
+128,3367,R2,y,,n,,n,,n,,y,made_up: «List of products and services» The page describes the company and its trees and hedging but has no list of products and services. [check: the page has no list of products and services]
+129,3380,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «Locale pulse trackball plugin ... I wanted to set this differently in different environments, using Locale , so I wrote a plugin.» The page's main post about the Locale pulse-light plugin is never mentioned."
+130,3417,,n,,n,,n,,n,,n,
+131,3497,,n,,n,,n,,n,,n,
+132,3501,,n,,n,,n,R1+R2,y,,n,"wrong_purpose: «» The page is Franklin Printing's contact and directions page with testimonials, not a company blog."
+133,3517,,n,,n,,n,,n,,n,
+134,3714,,n,,n,,n,,n,,n,
+135,3747,,n,,n,,n,,n,,n,
+136,3769,,n,,n,,n,,n,,n,
+137,3847,,n,,n,,n,,n,,n,
+138,3850,,n,,n,,n,,n,,n,
+139,3876,,n,,n,,n,,n,,n,
+140,3928,,n,,n,,n,,n,,n,
+141,4084,,n,,n,,n,,n,,n,
+142,4097,,n,,n,,n,,n,,n,
+143,4169,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «A light, manual therapy works through the internal visceral organs in the body» The page is about visceral manipulation, but the brief only names other services and never describes this therapy."
+144,4176,,n,,n,,n,,n,,n,
+145,4202,,n,,n,,n,,n,,n,
+146,4211,,n,,n,,n,,n,,n,
+147,4241,,n,,n,,n,,n,,n,
+148,4249,,n,,n,,n,,n,,n,
+149,4260,R1+R2,y,R1,y,,n,,n,main item or section not identified,y,"made_up: «a Scrabble rules section» The page's main content is the word lists for BRAWEST, which the brief never mentions, and the page has no Scrabble rules section, only letter point values. || missing: «Words Containing BRAWEST» The page's main content is the word lists for BRAWEST, which the brief never mentions, and the page has no Scrabble rules section, only letter point values. [check: unnamed item: the BRAWEST word lists are never identified]"
+150,4272,,n,,n,,n,,n,,n,
+151,4300,,n,,n,,n,,n,,n,
+152,4305,,n,,n,,n,,n,,n,
+153,4399,,n,,n,,n,,n,,n,
+154,4405,,n,R1+R2,y,,n,R2,y,status notice dropped,y,"missing: «Your LEMP stack was successfully installed, SSH into the droplet to start using it.» The page is a post-install success notice for a droplet, which the brief drops. || wrong_purpose: «» The page is a DigitalOcean droplet's install-success notice, not a platform for installing and managing LEMP stacks. [check: an install-success notice, not a LEMP management platform]"
+155,4408,,n,,n,,n,,n,,n,
+156,4410,,n,,n,,n,,n,,n,
+157,4428,,n,,n,,n,,n,,n,
+158,4512,,n,,n,,n,,n,,n,
+159,4518,,n,,n,,n,,n,,n,
+160,4618,,n,,n,,n,,n,,n,
+161,4630,,n,,n,,n,,n,,n,
+162,4677,,n,,n,,n,,n,,n,
+163,4695,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «UPPER DEAD RIVER FALLS on DEAD RIVER» The page is about one waterfall with its description, directions and details, which the brief never names. [check: unnamed item: Upper Dead River Falls is never identified]"
+164,4848,,n,,n,,n,,n,,n,
+165,4865,R1+R2,y,,n,,n,,n,,y,made_up: «Search functionality | Property photos | Map or location information» The page is one realtor post about a sold house with a contact form; it has no search or map.
+166,4878,,n,,n,,n,,n,,n,
+167,4986,,n,,n,,n,,n,,n,
+168,5089,,n,,n,R2,y,,n,,n,"leak: «The site should highlight the work of Monica Guerrero» The brief tells the builder to highlight one element, an emphasis instruction, and Monica Guerrero is only the copyright owner. [check: ""highlight"" is an emphasis instruction]"
+169,5107,,n,,n,,n,,n,,n,
+170,5177,,n,,n,,n,,n,,n,
+171,5201,,n,,n,,n,,n,,n,
+172,5257,,n,,n,,n,,n,,n,
+173,5408,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «E-696 - Vetiver (Vetiveria zizaniodes) ... E-696-15 15 mL Vetiver $45.32» The page is a product page for Vetiver oil with price and properties, none of which the brief mentions."
+174,5485,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «4 Beds In 4 Days ... The next morning, 2 volunteers and I set off for Samana» The page is a single blog post about a volunteer trip to Samana, which the brief never mentions."
+175,5533,,n,,n,R1+R2,y,,n,,n,leak: «It should provide a clear and organized way to browse and search for exhibitors and products.» The brief adds a presentation quality (clear and organized) that the page text does not state.
+176,5671,,n,,n,,n,,n,,n,
+177,5672,,n,,n,,n,,n,,n,
+178,5697,,n,,n,,n,,n,,n,
+179,5718,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «obsolete multi-organism process ... GO:0051704» The page is the record for one obsolete GO term with its definition and synonyms, which the brief never names. [check: unnamed item: the GO term is never identified]"
+180,5755,,n,,n,,n,,n,,n,
+181,5761,R1,y,,n,,n,,n,,y,"made_up: «a way for users to access the Remote menu and Set Permissions» The Remote menu and Set Permissions are steps inside the Fetch app quoted in a forum answer, not features of the page. [check: Remote menu and Set Permissions are steps in the app, not page features]"
+182,5799,,n,R1+R2,y,,n,,n,status notice dropped,y,"missing: «We have a problem… ... We can't find the page you requested» The page is a not-found page with possible causes, which the brief never mentions."
+183,5807,,n,,n,,n,,n,,n,
+184,6018,,n,,n,,n,,n,,n,
+185,6075,,n,R1+R2,y,,n,,n,status notice dropped,y,"missing: «The topic or board you are looking for appears to be either missing or off limits to you.» The page's main message is a missing-or-restricted warning with a login prompt, which the brief drops."
+186,6095,,n,,n,,n,,n,,n,
+187,6098,,n,,n,,n,,n,,n,
+188,6111,,n,,n,,n,,n,,n,
+189,6139,,n,,n,,n,,n,,n,
+190,6159,,n,,n,,n,,n,,n,
+191,6315,,n,,n,,n,,n,,n,
+192,6428,,n,,n,,n,,n,,n,
+193,6440,,n,,n,,n,,n,,n,
+194,6819,,n,,n,,n,,n,,n,
+195,6820,,n,,n,,n,,n,,n,
+196,6836,,n,,n,,n,,n,,n,
+197,6941,,n,,n,,n,,n,,n,
+198,6946,,n,,n,,n,,n,,n,
+199,6957,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «Black Sleep snapback with bitchin' white puff embroidery.» The page sells one snapback cap, which the brief never names, listing only generic product fields. [check: unnamed item: the snapback is never identified]"
+200,6969,R2,y,,n,,n,,n,,y,"made_up: «a blog with two posts» The page has one post; the other line is the site tagline, not a post. [check: the page has one post, not two]"
+201,6998,,n,,n,,n,,n,,n,
+202,7170,,n,,n,,n,,n,,n,
+203,7186,,n,,n,,n,,n,,n,
+204,7331,,n,,n,,n,,n,,n,
+205,7336,R1,y,R1,n,,n,,n,,y,"made_up: «It must include spotlight properties» The page shows no properties at all, only a no-results message, yet the brief asks for spotlight property listings. [check: the page shows ""No properties found"", but the brief asks for spotlight listings]"
+206,7530,,n,,n,,n,,n,,n,
+207,7557,,n,,n,,n,,n,,n,
+208,7638,,n,,n,R2,y,,n,,n,"leak: «The site should highlight the studio's mission and values.» The brief tells the builder to highlight certain content, an emphasis instruction not in the page text. [check: ""highlight"" is an emphasis instruction]"
+209,7713,,n,,n,,n,,n,,n,
+210,7731,,n,,n,,n,,n,,n,
+211,7833,,n,,n,,n,,n,,n,
+212,7853,,n,,n,,n,,n,,n,
+213,7864,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «Second Karachi Water & Sanitation Project (K-2)» The page details one sewerage project (components, dates, services), which the brief never names. [check: unnamed item: the K-2 sanitation project is never identified]"
+214,7883,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «Strain adaptation in the early life human microbiome» The page summarises one specific paper on early-life gut microbiome strains, which the brief never names. [check: unnamed item: the journal-club paper is never identified]"
+215,7923,,n,,n,,n,,n,,n,
+216,7955,,n,,n,,n,,n,,n,
+217,7981,,n,,n,,n,,n,,n,
+218,8091,,n,,n,,n,,n,,n,
+219,8150,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «WHO WAS HELEN KELLER? ... If you want to be really sad and emotional, read Who Was Helen Keller.» The page is one child's review of Who Was Helen Keller?, which the brief never mentions. [check: unnamed item: the Helen Keller review is never identified]"
+220,8232,,n,,n,,n,,n,,n,
+221,8340,,n,,n,,n,,n,,n,
+222,8366,,n,,n,,n,,n,,n,
+223,8368,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «A simpler Arbitrary for the Diamond kata by Mark Seemann» The page is a single post on FsCheck Arbitraries with code, which the brief never mentions."
+224,8486,,n,,n,,n,,n,,n,
+225,8512,,n,,n,,n,,n,,n,
+226,8556,,n,,n,,n,,n,,n,
+227,8625,,n,,n,,n,,n,,n,
+228,8639,,n,,n,,n,,n,,n,
+229,8654,,n,,n,,n,,n,,n,
+230,8659,,n,,n,,n,,n,,n,
+231,8699,,n,,n,,n,,n,,n,
+232,8723,,n,,n,,n,,n,,n,
+233,8734,,n,,n,,n,,n,,n,
+234,8745,,n,,n,,n,,n,,n,
+235,8751,,n,,n,,n,,n,,n,
+236,8819,,n,,n,,n,,n,,n,
+237,8846,,n,,n,,n,,n,,n,
+238,8905,,n,,n,,n,,n,,n,
+239,8915,,n,,n,,n,,n,,n,
+240,8949,,n,,n,,n,,n,,n,
+241,8995,R2,y,,n,,n,,n,,y,"made_up: «its facilities, and activities, as well as a description of the surrounding area» The page has only a one-line description and farm history, with no facilities, activities or area description. [check: the page has no facilities, activities, or area description]"
+242,9031,R1+R2,y,,n,R1,n,R1+R2,y,,y,made_up: «a countdown timer» The page is a timestamped list of auto-generated knock-knock jokes with page numbers 6 to 0; the brief invents a game with a countdown timer and specifies how it is displayed. || wrong_purpose: «» The page is a timestamped list of auto-generated knock-knock jokes with page numbers 6 to 0; the brief invents a game with a countdown timer and specifies how it is displayed.
+243,9048,,n,,n,,n,,n,,n,
+244,9061,,n,R2,y,R1+R2,y,,n,main item or section not identified,y,"missing: «GRISELINIA LITTORALIS BROADWAY MINT (KAPUKA) - Evergreen» The page is one tree's product page, which the brief never names, and the brief adds a navigation-ease instruction not in the page text. [check: unnamed item: the Griselinia tree is never identified] || leak: «The website should be easy to navigate» The brief adds a usability quality not stated in the page text."
+245,9114,,n,,n,,n,,n,,n,
+246,9139,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «FRIDAY FUNNY - BIRD WATCHING» The page is one Friday Funny post with a comment, which the brief never mentions. [check: unnamed item: the Friday Funny post is never identified]"
+247,9198,,n,,n,,n,,n,,n,
+248,9238,,n,,n,,n,,n,,n,
+249,9294,,n,,n,,n,,n,,n,
+250,9326,R2,y,,n,,n,,n,,y,made_up: «The department offers courses in various computer science fields» The page lists research areas in its menu and a job ad; it mentions no courses. [check: the page mentions no courses]
+251,9335,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «elijah germain ... Money is not the root of all evil» The page shows quotes by one author, elijah germain, whom the brief never mentions. [check: unnamed item: the elijah germain quotes page is never identified]"
+252,9412,,n,,n,,n,,n,,n,
+253,9422,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «97.7% of 7,330 = 7161.41» The page is built around the specific calculation of 97.7 percent of 7,330 and its table, which the brief never mentions. [check: unnamed item: the 97.7% of 7,330 calculation is never identified]"
+254,9534,,n,,n,,n,,n,,n,
+255,9567,,n,,n,,n,,n,,n,
+256,9610,,n,,n,,n,,n,,n,
+257,9625,,n,,n,,n,,n,,n,
+258,9655,,n,,n,,n,,n,,n,
+259,9656,,n,,n,,n,,n,,n,
+260,9666,,n,,n,,n,,n,,n,
+261,9719,R1+R2,y,,n,,n,R1+R2,y,,y,"made_up: «The site includes a strong password generator» The page is a personal blog post explaining a shell one-liner, not an interactive generator, and nothing says the blog is for remote workers. || wrong_purpose: «» The page is a personal blog post explaining a shell one-liner, not an interactive generator, and nothing says the blog is for remote workers."
+262,9725,,n,,n,,n,,n,,n,
+263,9764,,n,,n,,n,,n,,n,
+264,9797,,n,,n,,n,,n,,n,
+265,9842,,n,,n,,n,,n,,n,
+266,9912,,n,,n,,n,,n,,n,
+267,9944,,n,,n,,n,,n,,n,
+268,9948,,n,,n,,n,,n,,n,
+269,9950,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «BattleWheels ... The year is 2019, and the world is bored with conventional entertainment.» The page is the MobyGames entry for one game, BattleWheels, which the brief never names. [check: unnamed item: BattleWheels is never identified]"
+270,9951,,n,,n,,n,,n,,n,
+271,10018,,n,,n,,n,,n,,n,
+272,10032,,n,,n,,n,,n,,n,
+273,10210,,n,,n,,n,,n,,n,
+274,10297,,n,R2,y,,n,R1+R2,y,main item or section not identified,y,"missing: «Total Cost: £ 9,664.00 ... Axis: AXIS 3 : SOAR» The page is a Rural Network directory entry for a funded project, not McMahon Engineering's own site, and the brief drops the funding details. [check: the funding details that make up the page body are dropped] || wrong_purpose: «» The page is a Rural Network project-directory entry about a funded project at McMahon Engineering, not the company's own website."
+275,10303,,n,,n,,n,,n,,n,
+276,10406,,n,,n,,n,,n,,n,
+277,10414,,n,,n,,n,,n,,n,
+278,10473,,n,,n,,n,,n,,n,
+279,10486,,n,,n,,n,,n,,n,
+280,10512,,n,R1,n,,n,R1+R2,y,,n,"wrong_purpose: «» The page is a hosting error saying the domain permafrost.today is not configured, not a customer-support contact page."
+281,10564,,n,,n,,n,,n,,n,
+282,10578,,n,,n,,n,,n,,n,
+283,10582,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «This year, we will continue a tradition started last year with the “spontaneous simultaneous” interpretation of the Hacker Jeopardy.» The page's blog post about live interpretation at the congress is not represented anywhere in the brief."
+284,10612,,n,R1+R2,y,,n,,n,status notice dropped,y,"missing: «There is currently no text in this page.» The page is an empty wiki page notice for Beehive bend tail, which the brief drops."
+285,10642,,n,,n,,n,,n,,n,
+286,10668,,n,,n,,n,,n,,n,
+287,10676,,n,,n,,n,,n,,n,
+288,10679,,n,,n,,n,,n,,n,
+289,10685,,n,,n,,n,,n,,n,
+290,10691,,n,,n,,n,,n,,n,
+291,10787,,n,,n,,n,,n,,n,
+292,10792,,n,R2,y,,n,,n,status notice dropped,y,missing: «Play/life balance ... Swombat.com is no longer actively maintained» The page is one post on play/life balance on a site no longer maintained; the brief mentions neither. [check: unnamed item: the play/life balance post is never identified]
+293,10824,,n,,n,,n,,n,,n,
+294,10848,,n,,n,,n,,n,,n,
+295,10881,,n,R1+R2,y,,n,,n,status notice dropped,y,"missing: «You are not authorized to access this page.» The page's only body content is an access-denied message, which the brief never mentions."
+296,10885,,n,,n,,n,,n,,n,
+297,10903,,n,,n,,n,,n,,n,
+298,10920,,n,,n,,n,,n,,n,
+299,10921,,n,,n,,n,,n,,n,
+300,10942,,n,,n,,n,,n,,n,
+301,10955,,n,,n,,n,,n,,n,
+302,11024,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «Youngblood Alternate One Font ... Youngblood is a non-connected formal script» The page is the product page for one font, Youngblood Alternate One, which the brief never names, listing only generic fields. [check: unnamed item: the Youngblood font is never identified]"
+303,11059,R1,y,,n,,n,,n,,y,"made_up: «a field for their Client ID Number» The page only asks whether the visitor has a Client ID with YES and NO buttons; there is no input field. [check: the page has YES and NO buttons, not an input field]"
+304,11069,,n,,n,,n,,n,,n,
+305,11094,,n,,n,,n,,n,,n,
+306,11139,,n,,n,,n,,n,,n,
+307,11202,,n,,n,,n,,n,,n,
+308,11223,,n,,n,,n,,n,,n,
+309,11305,,n,,n,,n,,n,,n,
+310,11306,,n,,n,,n,,n,,n,
+311,11384,,n,,n,,n,,n,,n,
+312,11434,,n,,n,,n,,n,,n,
+313,11465,,n,,n,,n,,n,,n,
+314,11489,R1+R2,y,,n,,n,,n,,y,made_up: «information about the products themselves» The page is a four-line splash screen with no product information.
+315,11505,,n,,n,,n,,n,,n,
+316,11534,,n,,n,,n,,n,,n,
+317,11583,,n,,n,,n,,n,,n,
+318,11592,,n,,n,,n,,n,,n,
+319,11625,,n,,n,,n,,n,,n,
+320,11679,,n,,n,,n,,n,,n,
+321,11699,,n,,n,,n,,n,,n,
+322,11704,,n,,n,,n,,n,,n,
+323,11707,,n,,n,,n,,n,,n,
+324,11710,,n,,n,,n,,n,,n,
+325,11791,,n,,n,,n,,n,,n,
+326,11792,,n,,n,,n,,n,,n,
+327,11825,,n,,n,,n,,n,,n,
+328,11859,,n,,n,,n,,n,,n,
+329,11937,,n,,n,,n,,n,,n,
+330,11979,,n,,n,,n,,n,,n,
+331,11984,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «Yoga Sutra 2:27 ... TASYA SAPTADHA PRANTABHUMIH PRAJNA.» The page shows every translation of one sutra, 2:27, which the brief never identifies. [check: unnamed item: sutra 2:27 is never identified]"
+332,11988,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «Higher Order Thinking Questions_1 ... If the hummingbird had not sent a message to Jade» The page is one specific activity with its questions and grade, which the brief never names. [check: unnamed item: the hummingbird activity is never identified]"
+333,12024,,n,,n,,n,,n,,n,
+334,12058,,n,,n,,n,,n,,n,
+335,12121,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «In some ways, September - the oddest month of the year - is a bit depressing.» The page is a single post about September, which the brief never mentions."
+336,12138,,n,,n,,n,,n,,n,
+337,12142,,n,,n,,n,,n,,n,
+338,12144,,n,,n,,n,,n,,n,
+339,12166,,n,,n,,n,,n,,n,
+340,12192,,n,,n,,n,,n,,n,
+341,12230,,n,,n,,n,,n,,n,
+342,12232,,n,,n,,n,,n,,n,
+343,12256,,n,,n,,n,,n,,n,
+344,12259,,n,,n,,n,,n,,n,
+345,12260,,n,R1+R2,y,,n,R1+R2,y,status notice dropped,y,"missing: «THIS PAGE DOES NOT EXIST» The page is a not-found page with a footer address, but the brief presents it as a business contact page and drops the error message. || wrong_purpose: «» The page is a not-found page with a footer address, but the brief presents it as a business contact page and drops the error message."
+346,12424,,n,,n,,n,,n,,n,
+347,12427,,n,,n,,n,,n,,n,
+348,12508,,n,,n,,n,,n,,n,
+349,12633,,n,,n,,n,,n,,n,
+350,12634,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «NOLA Mama ... This watercolor painting was based on a photo that I took around Halloween, 1997» The page presents one painting, NOLA Mama, with its story and details, which the brief never mentions. [check: unnamed item: the NOLA Mama painting is never identified]"
+351,12650,R1+R2,y,,n,,n,,n,,y,made_up: «Donald Trump's biography» The post lists reasons for optimism after the election; it contains no biography of Trump.
+352,12730,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «3rd Annual MIIA Sporting Clay Shoot» The page is one news item about a sponsored clay shoot, which the brief never mentions. [check: unnamed item: the clay shoot news item is never identified]"
+353,12805,,n,,n,,n,,n,,n,
+354,12877,,n,,n,,n,,n,,n,
+355,12908,,n,,n,,n,,n,,n,
+356,12910,,n,,n,,n,,n,,n,
+357,12921,,n,,n,,n,R1,y,,n,"wrong_purpose: «» The page is a business-directory listing for the clinic on a Vivial directory site, not the clinic's own website. [check: a directory listing for the clinic, not the clinic's own site]"
+358,12943,,n,,n,,n,,n,,n,
+359,12961,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «DAVE BLANEY FINISHES FIFTH AT SUSQUEHANNA SPEEDWAY» The page is a single race report, which the brief never mentions."
+360,12980,R1+R2,y,,n,,n,,n,,y,made_up: «a profile of the University of Michigan» The page only links to Kitayama's University of Michigan profile; it has no profile of the university.
+361,13004,,n,,n,,n,,n,,n,
+362,13033,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «U+B0AF Hangul Syllable Nac ... The Wikipedia has the following information about this codepoint ... UTF-8 EB 82 AF» The brief never names the character U+B0AF, its Wikipedia excerpt on Hangul, or its encodings, which make up the page."
+363,13166,,n,,n,,n,,n,,n,
+364,13195,,n,R1+R2,y,,n,,n,status notice dropped,y,"missing: «Product not found!» The page's main area is a product-not-found message, which the brief replaces with a product listing."
+365,13207,,n,,n,,n,R1+R2,y,,n,"wrong_purpose: «» The page is a Translated Labs tool echoing the user's input ('YOU SAID') with a 'Find equilibrium' action, not a site advising people on work-life balance."
+366,13211,,n,,n,,n,,n,,n,
+367,13283,,n,R1+R2,y,,n,R1+R2,y,status notice dropped,y,"missing: «La pàgina que cercàveu en aquest blog no existeix.» The page is a not-found page on a job-search resources blog, but the brief calls it a platform for browsing job listings and drops the error. || wrong_purpose: «» The page is a not-found page on a job-search resources blog, but the brief calls it a platform for browsing job listings and drops the error."
+368,13289,,n,,n,,n,,n,,n,
+369,13293,,n,,n,,n,,n,,n,
+370,13296,,n,,n,,n,,n,,n,
+371,13302,,n,,n,,n,,n,,n,
+372,13312,,n,,n,,n,,n,,n,
+373,13365,R1,y,,n,,n,,n,,y,made_up: «a dashboard creation tutorial» The page only announces a paid webinar on creating Excel dashboards; it contains no tutorial. [check: the page announces a webinar; it has no tutorial]
+374,13412,,n,,n,,n,,n,,n,
+375,13467,,n,,n,,n,,n,,n,
+376,13470,,n,,n,,n,,n,,n,
+377,13504,,n,,n,,n,,n,,n,
+378,13506,,n,,n,R1+R2,y,,n,,n,leak: «The website should include a clear navigation system» The brief adds a navigation quality that the page text does not state.
+379,13545,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «Revenge ... I rinse the blade in the stream.» The page is a single short story, Revenge, which the brief never mentions."
+380,13547,,n,,n,,n,,n,,n,
+381,13579,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «I too have been playing around with font-size-adjust as a way of reducing the impact of FOUT» The page is a single reader comment about font-size-adjust and FOUT, and the brief never mentions its content."
+382,13625,,n,,n,,n,,n,,n,
+383,13657,,n,,n,,n,,n,,n,
+384,13665,,n,,n,,n,,n,,n,
+385,13692,,n,,n,,n,,n,,n,
+386,13734,,n,,n,,n,,n,,n,
+387,13735,,n,,n,,n,,n,,n,
+388,13737,,n,,n,,n,,n,,n,
+389,13753,,n,,n,,n,,n,,n,
+390,13765,,n,,n,,n,,n,,n,
+391,13772,,n,,n,,n,,n,,n,
+392,13775,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «Far Stand, October 26 ... Acrylic, collage, on thin gessoed Masonite panel» The page shows one sold painting with its medium and size, which the brief never names. [check: unnamed item: the Far Stand painting is never identified]"
+393,13776,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «My First Time-Lapse» The page is a single post about time-lapse video, which the brief never mentions."
+394,13863,R2,y,,n,,n,,n,,y,"made_up: «grant amount, deadlines» The page says a summary would list amount and deadlines but shows neither. [check: the page shows no grant amount or deadlines]"
+395,13872,R1+R2,y,,n,,n,,n,,y,made_up: «a list of participating photographers» The page is only Mat Hayward's bio; it has no list of photographers.
+396,13879,,n,,n,,n,,n,,n,
+397,13880,R1+R2,y,,n,,n,,n,,y,"made_up: «The site includes a bookmarking system with collections» The bookmarking dialog and file-save prompt are the app being criticised in the post, not features of the site."
+398,13935,,n,,n,,n,,n,,n,
+399,13945,,n,,n,,n,,n,,n,
+400,13999,,n,,n,,n,,n,,n,
+401,14021,,n,,n,,n,,n,,n,
+402,14026,,n,,n,,n,,n,,n,
+403,14065,,n,,n,,n,,n,,n,
+404,14080,,n,,n,,n,,n,,n,
+405,14103,,n,,n,,n,,n,,n,
+406,14109,R1+R2,y,,n,,n,,n,,y,made_up: «NSNorth conference speaker list» The post only says the author will speak at NSNorth; it has no speaker list.
+407,14154,,n,,n,,n,,n,,n,
+408,14247,,n,,n,,n,,n,,n,
+409,14255,,n,,n,,n,,n,,n,
+410,14268,,n,,n,,n,,n,,n,
+411,14289,,n,,n,,n,,n,,n,
+412,14328,,n,,n,,n,,n,,n,
+413,14347,,n,,n,,n,,n,,n,
+414,14378,,n,,n,,n,,n,,n,
+415,14423,,n,,n,,n,,n,,n,
+416,14484,R2,y,R1,y,,n,R1+R2,y,main item or section not identified,y,"made_up: «Geographical features on the Moon» The page lists named surface features of the asteroid Vesta, not the Moon. [check: the features are on the asteroid Vesta, not the Moon] || missing: «Features associated with: Vesta» The page lists named surface features on the asteroid Vesta from the planetary nomenclature gazetteer; the brief calls it a database of Roman festivals and Moon features and never mentions Vesta. [check: same root cause: Vesta is never identified] || wrong_purpose: «» The page lists named surface features on the asteroid Vesta from the planetary nomenclature gazetteer; the brief calls it a database of Roman festivals and Moon features and never mentions Vesta."
+417,14558,,n,,n,,n,,n,,n,
+418,14697,,n,R2,y,,n,,n,main item or section not identified,y,"missing: «Mission Concepcion 4 - San Antonio, Texas ... A full moon rises over San Antonio's Mission Concepcion» The page sells prints of one photograph, which the brief never names. [check: unnamed item: the Mission Concepcion photo is never identified]"
+419,14731,,n,,n,,n,,n,,n,
+420,14781,,n,,n,,n,,n,,n,
+421,14854,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «I would like to shake the hand of the person who invented the gift bag.» The page's only content is this one-line joke, which the brief never mentions."
+422,14881,,n,,n,,n,,n,,n,
+423,14886,,n,,n,,n,,n,,n,
+424,14919,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «list_nodes : Returns some general information about the instances for the given provider.» The page documents salt-cloud functions and commands, but the brief only lists navigation items."
+425,14923,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «Town and residents work with AltaLink on collaborative tower solution» The page is a single news release about the Canmore tower, which the brief never mentions."
+426,14948,,n,,n,,n,,n,,n,
+427,14951,,n,,n,,n,R1+R2,y,,n,"wrong_purpose: «» The site is Stephen and Alisa Walton's missionary blog from Ireland, which hosted a college team; it is not the college's site."
+428,14957,,n,,n,,n,,n,,n,
+429,15265,,n,,n,,n,,n,,n,
+430,15346,,n,,n,,n,,n,,n,
+431,15385,,n,R2,y,R1+R2,y,,n,main item or section not identified,y,"missing: «SALE: Organic Shape Stacking Pebble Rings» The page sells one ring set, which the brief never names, and the brief adds a visibility instruction not in the page text. [check: unnamed item: the pebble ring set is never identified] || leak: «The designer's studio and policies should also be clearly visible.» The brief adds a visibility emphasis that the page text does not state."
+432,15487,,n,,n,,n,,n,,n,
+433,15601,,n,,n,,n,,n,,n,
+434,15621,,n,,n,,n,,n,,n,
+435,15659,,n,,n,,n,,n,,n,
+436,15689,,n,,n,,n,,n,,n,
+437,15713,,n,,n,,n,,n,,n,
+438,15724,,n,,n,,n,,n,,n,
+439,15741,,n,,n,,n,,n,,n,
+440,15788,,n,,n,,n,,n,,n,
+441,15845,,n,,n,,n,,n,,n,
+442,15861,,n,,n,,n,,n,,n,
+443,15864,,n,,n,,n,,n,,n,
+444,15915,,n,,n,,n,,n,,n,
+445,15954,,n,,n,,n,,n,,n,
+446,15971,,n,R1+R2,y,,n,R1,y,main item or section not identified,y,"missing: «New Publication: ""Evolving a learning analytics platform""» The page is a post on Ari Bader-Natal's personal site announcing one paper, not a platform where authors share their work, and the paper itself is never named. || wrong_purpose: «» The page is a post on Ari Bader-Natal's personal site announcing one paper, not a platform where authors share their work, and the paper itself is never named. [check: one paper post on a personal site, not a publishing platform]"
+447,16032,,n,,n,,n,,n,,n,
+448,16150,,n,,n,,n,,n,,n,
+449,16201,,n,,n,,n,,n,,n,
+450,16401,,n,,n,,n,,n,,n,
+451,16461,R1+R2,y,,n,,n,,n,,y,"made_up: «a section about the company's history» The page has no company history, only a description of its scaffolding services."
+452,16490,,n,,n,,n,,n,,n,
+453,16499,,n,,n,,n,,n,,n,
+454,16522,,n,,n,,n,,n,,n,
+455,16526,,n,,n,,n,,n,,n,
+456,16537,,n,,n,,n,,n,,n,
+457,16589,,n,,n,,n,,n,,n,
+458,16596,,n,,n,,n,,n,,n,
+459,16627,,n,,n,,n,,n,,n,
+460,16639,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «MyRobotLab doesn't seem to be able to find it ... Manually Upload the sketch» The page is a forum thread about uploading the MrlComm sketch to Arduino, and the brief lists only site navigation."
+461,16691,,n,,n,,n,,n,,n,
+462,16692,,n,,n,,n,R1,y,,n,"wrong_purpose: «» The page is a business-directory listing for the store on a Vivial directory site, not the store's own website. [check: a directory listing for the store, not the store's own site]"
+463,16773,,n,,n,,n,,n,,n,
+464,16790,,n,,n,,n,,n,,n,
+465,16873,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «I need some advice ... Hey guys. I want to create some software» The page is a single forum thread asking for advice on building music software, which the brief never mentions."
+466,16876,,n,,n,,n,,n,,n,
+467,16888,,n,,n,,n,,n,,n,
+468,16903,,n,,n,,n,,n,,n,
+469,17009,,n,,n,,n,,n,,n,
+470,17068,,n,,n,,n,,n,,n,
+471,17099,,n,,n,,n,,n,,n,
+472,17142,,n,,n,,n,,n,,n,
+473,17268,,n,,n,,n,,n,,n,
+474,17322,,n,,n,,n,,n,,n,
+475,17394,,n,,n,,n,,n,,n,
+476,17501,,n,,n,,n,,n,,n,
+477,17569,,n,,n,,n,,n,,n,
+478,17632,,n,,n,,n,,n,,n,
+479,17633,,n,,n,,n,,n,,n,
+480,17636,,n,,n,,n,,n,,n,
+481,17639,,n,R1+R2,y,,n,,n,main item or section not identified,y,"missing: «A Reaction to the Gospel: ""Did God Tell You That?!?""» The page is a single article about an evangelism conversation during Ramadan, which the brief never mentions."
+482,17655,,n,R1+R2,y,,n,,n,main item or section not identified,y,missing: «Windshield Wipers ... Last weekend we tried to go bowling with some friends.» The page's main post about a bowling outing and a lion-cub video is never mentioned.
+483,17739,,n,,n,,n,,n,,n,
+484,17743,,n,,n,,n,,n,,n,
