@@ -1,11 +1,13 @@
-name: path2_gemma_pt
+# Path 2 base arm.
+name: gemma_pt
 model: google/gemma-3-4b-pt
 dtype: bfloat16           # vLLM refuses fp16 for Gemma 3. Run on an L4 or A100, not a T4.
-max_model_len: 8192       # caps memory on the T4's 16 GB
-briefs: briefs/design2code.jsonl
-prompt_template: prompts/base.txt
+max_model_len: 8192       # caps memory on the GPU
+briefs: briefs/design2code_v3.jsonl
+audit: briefs/design2code_v3_audit.csv   # only pages with in_part0 = y
+prompt_template: prompts/base.txt   # not written yet
+chat: false
 temperature: 1.0
 min_p: 0.0
 max_tokens: 6000
-samples_per_brief: 1
-seed: 0
+seed: 0                   # engine seed; each request also gets its own seed from --batch and the page id
