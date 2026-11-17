@@ -1,0 +1,262 @@
+# Repo map: "Same Prompt, Same Page?"
+
+Every command, function, config, and data file in this repo: what it does, what it reads and writes, and whether it is current. For people and agents. Status lives in `HANDOFF.md`; this file is the reference. The status snapshot at the end is dated, everything above it is structure.
+
+## 0. Ground rules
+
+- Run everything from the repo root, `/Users/Parkj/4901b/final-project/project-repo`, as `.venv/bin/python -m src.<module>`. Running a file directly fails with "No module named src".
+- Set `HF_HUB_OFFLINE=1` for anything that loads DINOv2 (`src.embed`), so it uses the local cache.
+- `data/` is gitignored and lives in the shared Google Drive. Nothing in it can be restored from git.
+- `.env` holds `ANTHROPIC_API_KEY`. Never print, paste, or commit it.
+- Anything that sends to the Anthropic API costs money: `src.generate_claude`, `src.api_briefs`, `scripts/run_sonnet.sh`. Each prints an estimate and asks first; do not pass `--yes` without the owner's go-ahead.
+- Tests are scripts with asserts, not pytest: `.venv/bin/python -m tests.test_<name>`. All 9 pass.
+
+## 1. The pipeline in one picture
+
+```
+Design2Code (484 human pages)
+  └─ src.get_design2code ──> data/design2code/*.html|png, data/pages.jsonl (visible text)
+       └─ brief writer (v4: src.api_briefs) ──> briefs/design2code_v4.jsonl
+            └─ two-rater audit (handcheck/audit/) ──> briefs/design2code_v4_audit.csv (in_part0 = 449 pages)
+                 └─ generators: src.generate (Qwen, Gemma on Colab) / src.generate_claude (Sonnet, Batch API)
+                      ──> data/outputs/<model>/batch<N>/<id>.html + pages.jsonl
+                           └─ src.render ──> data/renders/<set>/<id>.png, <id>_wf.png, render.jsonl
+                                └─ src.embed ──> embeddings.npz (DINOv2 of the wireframes)
+                                     └─ src.score ──> Vendi + mean pair distance, paired tests vs human
+  side tracks:
+  - broken rating of rendered pages: src.blind_rating (build, check, merge) ──> broken.json ──> src.score --exclude
+  - human quality rating: src.make_quality_review ──> data/review/, quality/rater_A.csv, rater_B.csv
+  - eyeball checks: src.contact_sheet
+```
+
+## 2. "I want to..." (task to command)
+
+| I want to | Command | Notes |
+| --- | --- | --- |
+| See which ids are in a trial stage | `.venv/bin/python -m src.generate --config configs/qwen_inst.yaml --sample 150 --print-ids` | No GPU needed. Same order for every model. |
+| Generate Sonnet pages | `scripts/run_sonnet.sh 50 \| 150 \| full` | Costs money, asks first. Writes `data/outputs/sonnet/batch<N>/`. |
+| Generate Qwen or Gemma pages | `notebooks/part0_qwen.ipynb` (T4) or `part0_gemma.ipynb` (L4) on Colab | Cell 7 runs a stage, 8b batch 2 at stage 150, 9 and 10 the full batches. Output goes to Drive `MyDrive/llm-design/outputs/<model>/batch<N>/`; copy it into `data/outputs/` by hand. |
+| Render pages | `.venv/bin/python -m src.render --pages data/outputs/sonnet/batch1 --out data/renders/sonnet_batch1 [--part0 \| --ids a,b,c]` | Skips pages already in `render.jsonl`, so reruns are safe. |
+| Render the human pages | `.venv/bin/python -m src.render --pages data/design2code --out data/renders/human --part0` | |
+| Embed a render folder | `HF_HUB_OFFLINE=1 .venv/bin/python -m src.embed --renders data/renders/sonnet_batch1` | Writes `embeddings.npz` in that folder. |
+| Score sets against human | `.venv/bin/python -m src.score --set human=data/renders/human --set sonnet_b1=data/renders/sonnet_batch1 --ids <ids>` | First `--set` is the reference. Always pass `--ids`: `human` holds extra pages. |
+| Score without broken pages | add `--exclude data/renders/v4_blind/exclude_sonnet_b1.json` | Drops each listed brief from every set. |
+| Look at pages side by side | `.venv/bin/python -m src.contact_sheet --out sheet.png --col "Human=data/renders/human/{id}_wf.png" --col "Sonnet=data/renders/sonnet_batch1/{id}_wf.png" --ids a,b` | One row per id. |
+| Set up a blind broken rating | `.venv/bin/python -m src.blind_rating build --out DIR --ids <ids> --set human=data/renders/human --set sonnet_b1=...` | Same ids for every set. Writes `pages/NNN.png`, `key.json`, `RUBRIC.md`, `chunks.json`. |
+| Check a rater file | `.venv/bin/python -m src.blind_rating check DIR/rater1.jsonl` | Format check, lists unrated pages. |
+| Merge the ratings | `.venv/bin/python -m src.blind_rating merge DIR` | Needs `rater1.jsonl`, `rater2.jsonl`, `verdicts.txt`. Writes `broken.json`. |
+| Audit briefs (show, check, merge) | `python handcheck/audit/show.py 1 20`, `check.py FILE`, `disagree.py A B`, `agreed.py A B`, `merge.py` | `AUDIT=v1\|v2\|v3\|trial\|trial3` picks an older set; default v4. |
+| Check the pipeline still works | `.claude/skills/verify-pipeline/verify.sh doctor`, then `verify.sh run` | 3 pages into `data/verify/<run>/`. `verify.sh clean` removes runs. |
+| Rebuild the human quality-rating folders | `.venv/bin/python -m src.make_quality_review` | Skips sheets that already exist, so it never wipes labels. |
+
+## 3. Code reference: every module and function
+
+### Data prep
+
+**`src/get_design2code.py`**: download Design2Code and pull each page's visible text for the brief writer. CLI `python -m src.get_design2code`. Writes `data/design2code/` and `data/pages.jsonl`.
+- `clean(text)`: normalise whitespace in extracted text.
+- `extract_text(page, html_path)`: Playwright: load a page, run `EXTRACT_JS`, return its visible text.
+- `main()`.
+- Constants: `DATA`, `OUT`, `VIEWPORT` (1280 × 720), `MAX_CHARS` (12,000, a cap for Llama's context; marked `shortcut:`), `EXTRACT_JS`.
+
+**`src/make_quality_review.py`**: set up the human-page quality rating. CLI `python -m src.make_quality_review`. Writes `data/review/<order>_<id>/` and `quality/rater_A.csv`, `rater_B.csv`.
+- `assign(ids)`: shuffle with `SEED` 4902; the first `SHARED` (30) go to both raters, the rest alternate A, B.
+- `main()`.
+
+### Briefs
+
+**`src/write_briefs.py`**: v1 and v2 brief writer (Llama 3.1 8B via Ollama). Superseded as a writer, but its helpers are imported by the newer writers and the audit trial, so it stays. CLI `--config --source page|idea --input --out`.
+- `layout_regex(words)`: one regex for the banned layout and style words.
+- `leaks(rx, text, allowed)`: banned words in a brief, minus those that also appear in the page text.
+- `ask(cfg, prompt, temperature, seed, schema)`: one Ollama call with forced JSON; `None` if cut off.
+- `described(out)`: all brief text the page builder sees, for the leak check.
+- `write_brief(cfg, rx, template, source, mode)`: one brief with retries.
+- `main()`.
+- Constants: `PAGE_SCHEMA`, `IDEA_SCHEMA`, `SCHEMAS`, `PAGE_TYPES`.
+
+**`src/agent_briefs.py`**: v3 writer (Claude Code agent sessions). Superseded, but `api_briefs` imports `choose()`. CLI `prompts|import --config --input --dir [--out --model --keep --allow-missing]`.
+- `valid(out)`: schema and field check of one reply.
+- `choose(replies, rx, source)`: first valid, leak-free reply for a page, or `None`.
+- `main()`.
+
+**`src/api_briefs.py`**: **current v4 writer**, Opus 5.5 through the Message Batches API, one request per page. Costs money. CLI `--dir [--prompts data/brief_prompts --input data/pages.jsonl --config configs/briefs_llama.yaml --only --yes]`.
+- `schema()`: `PAGE_SCHEMA` in structured-output form.
+- `request(n, prompt)`: one batch request.
+- `reply_of(result)`: the parsed brief, or `None` if errored, cut off, or refused.
+- `to_send(d, rows, rx, only)`: pages still needing a clean reply, under the try limit.
+- `main()`.
+
+**`src/sample_handcheck.py`** and **`src/score_handcheck.py`**: the abandoned 50-brief hand check of v1 (replaced by the two-LLM audit on 2026-11-16). Record only.
+- `sample_handcheck`: `draw(ids)`, `main()`. Writes `handcheck/rater_A.csv`, `rater_B.csv`, `claude.csv`, `sample.json`.
+- `score_handcheck`: `load(path)`, `agreement(a, b)`, `main()`. Reads those sheets.
+
+**`handcheck/audit/`** (scripts, run as `python handcheck/audit/<x>.py` from the root):
+- `common.py`: paths for the chosen `AUDIT` version (`BRIEFS`, `CSV`, `RATER`, `KEY`, `VERDICTS`), `raters()`, `described(r)`, `show(n, limit)`.
+- `show.py START END`: print briefs with page text, for rating.
+- `check.py FILE`: validate a rater's jsonl.
+- `disagree.py START END`: briefs where exactly one rater flagged.
+- `agreed.py START END`: briefs where both raters flagged.
+- `merge.py`: raters plus `<v>_verdicts.txt` into `briefs/design2code_<v>_audit.csv`.
+- `trial.py MODEL`, `import_agent_trial.py NAME LABEL`, `blind.py`, `score_trial.py`: the brief-writer trial (record only).
+
+### Generation
+
+**`src/generate.py`**: open models through vLLM (Colab GPU). CLI `--config [--batch N --out DIR --sample N --print-ids]`. Writes `OUT/<name>/batch<N>/<id>.html` and `pages.jsonl` (`id, seed, finish_reason, tokens, reply`). Resumes.
+- `load_briefs(cfg)`: briefs with `in_part0 = y` in the audit, in file order.
+- `brief_text(b)`: the brief as the prompt shows it.
+- `trial_order(briefs)`: the fixed stage order (the 20 pilot briefs first).
+- `seed_for(batch, pid)`: per-request seed from batch and page id.
+- `extract_html(reply)`: the HTML document without fences or chatter.
+- `main()`.
+
+**`src/generate_claude.py`**: Claude through the Message Batches API. Costs money. CLI `--config --batch --out [--sample --yes]`. Writes `pages.jsonl` (`id, finish_reason, tokens, input_tokens, api_batch, reply`) and `api_batches.jsonl` (so a dropped run resumes instead of paying twice).
+- `load_key()`: `ANTHROPIC_API_KEY` from `.env`.
+- `requests_for(cfg, briefs)`: batch requests.
+- `rows_in(log)`: rows already written.
+- `estimate(rows, n)`: dollar estimate for `n` more pages.
+- `record(result, api_batch)`: the `pages.jsonl` line, or `None` to retry.
+- `main()`.
+
+### Evaluation
+
+**`src/render.py`**: screenshot and wireframe per page. CLI `--pages --out [--ids | --part0]`. Per page: `<id>.png` (top 1280 × 2048), `<id>_wf.png` (CSS-injected gray boxes), and a `render.jsonl` line (`id, ok, error, height, text_chars, js_errors, blank, fixed_bars_moved`). Resumes.
+- `serve_locally(route)`: only local files load; any `rick.jpg` gets the Design2Code placeholder.
+- `shot(page, height)`: crop or pad the screenshot to exactly 1280 × 2048.
+- `render(browser, html_path, out, pid)`: one page.
+- `main()`.
+- Constants: `WIDTH, HEIGHT`, `VIEWPORT` (1280 × 720), `PLACEHOLDER`, `TIMEOUT_MS`, `WIREFRAME_JS`, `SETTLE_JS`.
+
+**`src/embed.py`**: DINOv2-small over `<id>_wf.png` for the ok pages. CLI `--renders DIR`. Writes `DIR/embeddings.npz` (`ids`, `vecs` N × 384, unit rows).
+- `device()`, `load_model()`, `pixels(path)`, `embed_paths(model, paths, batch)`, `main()`.
+
+**`src/score.py`**: diversity of sets. CLI `--set name=folder` (repeat; first is the reference) `[--ids --exclude broken.json --boot 2000 --seed 0]`.
+- `vendi(x)`: Vendi score of unit rows (main measure).
+- `pair_distance(x)`: mean 1 − cosine over pairs (check measure).
+- `load(folder, ids)`: vectors for the ids.
+- `compare(ref, other, boot, rng, score)`: difference with a paired bootstrap interval and a paired permutation p.
+- `main()`.
+
+**`src/contact_sheet.py`**: tile images, one row per id, one column per `--col "Label=path/{id}.png"`. CLI `--out --col [--ids]`. `main()`.
+
+### Broken rating
+
+**`src/blind_rating.py`**: blind broken rating of rendered pages. `RUBRIC` (the rater instructions), `CRITERIA` (6 labels), `SEED`.
+- `build(a)`: pool every (set, id), shuffle, write `pages/NNN.png` at 640 × 1024, `key.json`, `RUBRIC.md`, `chunks.json` (default 75 per chunk).
+- `read(path)`: parse a rater jsonl.
+- `check(a)`: format check and unrated pages.
+- `merge(a)`: both-rater flags plus `verdicts.txt` "keep" lines into `broken.json`.
+- `main()`.
+- Not built yet (HANDOFF step 2): per-set id files, reusing v3 human verdicts, adding refused pages automatically.
+
+**`src/calibrate_raters.py`**: the Sonnet-vs-Opus rater check. `python -m src.calibrate_raters build | compare`. Works on `data/renders/v3briefs/calib_sonnet/`.
+- `load(d)`, `build()`, `row(name, ps, opus, son)`, `compare()`, `handcheck(son, opus)`. Write-up: `quality/rater_calibration.md`.
+
+### Tests (`tests/`)
+
+| File | Tests |
+| --- | --- |
+| `test_get_design2code.py` | `src.get_design2code` (Playwright) |
+| `test_write_briefs.py`, `test_agent_briefs.py`, `test_api_briefs.py` | the three brief writers |
+| `test_generate.py` | `src.generate`: 449 pages, pages 9656 and 9948 out |
+| `test_generate_claude.py` | `src.generate_claude` |
+| `test_render.py` | `src.render` (Playwright) |
+| `test_score.py` | `src.score` |
+| `test_blind_rating.py` | `src.blind_rating` |
+| `sample_ideas.jsonl`, `sample_pages.jsonl` | fixtures nothing references |
+
+No tests: `embed`, `contact_sheet`, `make_quality_review`, `sample_handcheck`, `score_handcheck`, `calibrate_raters`.
+
+## 4. Configs, prompts, notebooks, scripts
+
+| File | What | Used by | Status |
+| --- | --- | --- | --- |
+| `configs/sonnet.yaml` | `claude-sonnet-5-5`, max_tokens 32000, API defaults | `src.generate_claude`, `run_sonnet.sh` | Current |
+| `configs/qwen_inst.yaml` | Qwen2.5-Coder-3B-Instruct, fp16, temp 1.0, min-p 0, 6000 tokens | `src.generate`, Qwen notebook | Current (Part 0 and Path 2 instruct arm) |
+| `configs/gemma_it.yaml` | Gemma 3 4B-it, bf16 (L4), same sampling | `src.generate`, Gemma notebook | Current |
+| `configs/qwen_base.yaml`, `gemma_pt.yaml` | Path 2 base arm, `chat: false` | nothing yet | Crash until `prompts/base.txt` exists |
+| `configs/briefs_llama.yaml` | Llama writer config and the banned `layout_words` list | all brief writers (for the word list), tests | Current as the word list |
+| `prompts/instruct.txt` | page-generation prompt | all three generators | Current |
+| `prompts/brief_from_page.txt` | brief prompt from page text | brief writers | Current |
+| `prompts/brief_from_idea.txt` | brief prompt from a WebSight idea | Path 3 | Not used yet |
+| `prompts/base.txt` | base-model prompt | Path 2 base configs | **Missing** |
+| `notebooks/part0_qwen.ipynb`, `part0_gemma.ipynb` | Colab runners | you | Current. Bug: cell 8 uses `pathlib` without importing it |
+| `notebooks/generate.ipynb` | old runner | nothing | Orphaned; its cell 6 skips the trial stages |
+| `scripts/run_sonnet.sh` | Sonnet stages 50, 150, full | you | Current |
+| `.claude/skills/verify-pipeline/` | `verify.sh doctor\|run\|clean`, `features/*.md` recipes | agents | Current, gitignored |
+| `requirements.txt`, `requirements-colab.txt` | local pins; Colab `vllm` + PyYAML | | `anthropic` is missing from `requirements.txt` |
+
+## 5. Data reference
+
+Formats used across the data:
+- **Brief** (`briefs/*_v4.jsonl`): `id, source, page_type, purpose, main_item, content, links, brief, model, mode, seed, attempt, status`.
+- **Audit CSV** (`briefs/*_audit.csv`): `n, id`, per question (`made_up, missing, leak, wrong_purpose`) a verdict and `_raters` column, `missing_kind, fails, status_page, in_part0, evidence`. **`in_part0` is the source of truth for the 449 pages.**
+- **Brief-audit rater line** (`handcheck/audit/v*_rater*.jsonl`): `n, id, made_up, made_up_quote, missing, missing_quote, leak, leak_quote, wrong_purpose, note`.
+- **Broken-rating rater line** (`rater1.jsonl`, `rater2.jsonl`): `n, broken (y/n), criteria [..], where, note`.
+- **`key.json`**: `{"n": [set, id]}`. Unblinds a rating; raters must never open it.
+- **`verdicts.txt`**: one line per one-rater flag, `n keep|drop reason`.
+- **`broken.json` and `exclude_*.json`**: `{"broken": [[set, id], ...]}`. `src.score --exclude` drops each id from every set.
+
+### `briefs/` (git-tracked)
+
+| File | Set | Status |
+| --- | --- | --- |
+| `design2code_v4.jsonl`, `design2code_v4_audit.csv` | v4, Opus 5.5 Batch API | **Current**: 2 fail, 33 status pages, 449 in Part 0 |
+| `design2code_v3.jsonl`, `design2code_v3_audit.csv` | v3, Opus agent sessions | Record (house style) |
+| `design2code_v2.jsonl` | v2, Llama revised | Record (failed audit, no CSV) |
+| `design2code.jsonl`, `design2code_audit.csv` | v1, Llama | Record (failed; no "v1" in the name) |
+
+### `data/` (Drive only)
+
+| Path | What | Written by | Read by |
+| --- | --- | --- | --- |
+| `pages.jsonl` | 484 rows: `id, source, chars, truncated` | `get_design2code` | brief writers |
+| `design2code/` | 484 human `.html` + `.png`, `rick.jpg` | `get_design2code` | `render`, `make_quality_review` |
+| `brief_prompts/` | `N.txt` filled prompts, `schema.json`, `raw/` (v3 agent replies) | `agent_briefs prompts` | `agent_briefs import`, `api_briefs` |
+| `brief_prompts_api/` | `api_batches.jsonl`, `raw/round*.jsonl`, `filter_verdicts.txt` | `api_briefs` | `api_briefs` |
+| `review/<order>_<id>/` | 484 folders for human quality rating | `make_quality_review` | the two raters (via Drive) |
+| `outputs/<model>/batch<N>/` | v4 AI pages: `<id>.html`, `pages.jsonl` (Sonnet adds `api_batches.jsonl`) | generators | `render` |
+| `outputs/<model>/v4briefs_batch{1,2}_150`, `v4briefs_batch1_50` | Qwen and Gemma stage pages (local names; the `_50` folders copy the first 50 of `_150`) | notebooks | `render` |
+| `outputs/<model>/v3briefs_*` | v3 side-experiment pages | generators | record |
+| `renders/human/` | human renders, 452 pages (449 Part 0 + v3-only); always pass `--ids` | `render` | `embed`, `score` |
+| `renders/<model>_batch<N>/` | v4 renders + `embeddings.npz` | `render`, `embed` | `score` |
+| `renders/v4_*_scores.txt` | v4 score outputs (stage 50, stage 150, Sonnet full, stage 150 broken-free, full run of all six sets with repeat checks) | `score` | progress report |
+| `renders/exclude_refused.json` | Sonnet's refused page 2293 | by hand | `score --exclude` |
+| `renders/v4_blind/` | v4 broken rating: `pages/`, `key.json`, `RUBRIC.md`, `chunks.json`, `ids.txt`, `raters.txt`, `rater{1,2}.jsonl` (+ `_cNN` chunks), `verdict_pack/`, `verdicts.txt`, `broken.json`, `exclude_<set>.json` | `blind_rating`, rater agents | `score --exclude` |
+| `renders/v4_blind_rest/` | broken rating of human and both Qwen batches on the other 299 briefs: same files as `v4_blind/`, plus `broken_449_human_qwen.json` (both ratings joined) and `exclude449_qwen_b{1,2}.json` | `blind_rating`, rater agents | `score --exclude` |
+| `renders/v3briefs/` | v3 renders, `analysis.txt`, `sample_sheet.png`, `exclude_2293.json`, `blind/` (v3 rating), `calib_sonnet/` (calibration + `handcheck/sheet.csv`) | various | record |
+| `renders/sheets/` | test contact sheets | `contact_sheet` | eyes |
+| `test_pages/sonnet/`, `test_pages/prompts/` | 10 test Sonnet pages | early test | **`verify-pipeline` skill** (keep) |
+| `verify/<run>/` | verify-pipeline runs | `verify.sh run` | `verify.sh clean` removes |
+| `renders/pilot_blind/`, `renders/test_sonnet/`, `renders/v3briefs_*_batch1/` | pilot leftovers | early runs | nothing |
+
+### `handcheck/` and `quality/`
+
+| Path | What | Status |
+| --- | --- | --- |
+| `handcheck/README.md` | brief rubric, v1 to v3 results | Missing v4 and the house-style finding; says the audit default is v2 (it is v4) |
+| `handcheck/audit/v4_rater{1,2}.jsonl`, `v4_verdicts.txt` | v4 brief audit | Current, merged into the v4 audit CSV |
+| `handcheck/audit/v{1,2,3}_*` | older audits | Record (v2 never got verdicts) |
+| `handcheck/audit/trial*`, `trial_prompts/`, `trial_set.json` | brief-writer trial | Record |
+| `handcheck/rater_A.csv`, `rater_B.csv`, `claude.csv`, `sample.json` | v1 hand check | Abandoned; blank sheets are **not** a task |
+| `quality/README.md` | human-page rubric: professional, dated, broken; refusal rule | Example fields still "(to fill in)" |
+| `quality/rater_A.csv`, `rater_B.csv` | `order, id, folder, shared, label, notes`, 257 rows each, 30 shared | A done, B blank |
+| `quality/rater_calibration.md` | Sonnet-vs-Opus rater calibration write-up | Current |
+
+## 6. Gotchas
+
+- `data/renders/human` has more pages than Part 0. Scoring without `--ids` compares different page sets.
+- `src.blind_rating merge` reads `verdicts.txt`; the verdict pack is a CSV. Convert keep/drop rows to `n keep|drop reason` lines first.
+- The Qwen and Gemma stage pages locally are `v4briefs_*`, but the notebooks resume from Drive `outputs/<model>/batch<N>/`. If Drive lacks the stage pages, the full run regenerates them.
+- Page 2293 (Sonnet refusal) has empty HTML; it counts as broken (`quality/README.md`).
+- Cut off at the 6,000-token cap (`finish_reason` `length`): Gemma batch 1 page 8368 (inside stage 150) and Qwen batch 1 page 4300 (outside stage 150; a repetition loop, "cookies" about 5,500 times). Find more with `grep '"finish_reason": "length"' data/outputs/*/batch*/pages.jsonl`.
+- `.claude/worktrees/` holds stale agent worktrees with old copies of `configs/` and `src/`. Do not read them as current.
+
+## 7. Status snapshot (2026-11-18)
+
+This part goes stale. Check the folders before trusting it.
+
+- Briefs v4: done. All six v4 AI sets (Sonnet, Qwen, Gemma, batches 1 and 2, 449 pages each) generated, rendered, embedded and scored on 449 briefs: `renders/v4_full_scores.txt`.
+- Broken rating: stage 150 for all seven sets in `renders/v4_blind/`; the other 299 briefs for human and both Qwen batches in `renders/v4_blind_rest/` (`broken_449_human_qwen.json` joins both). Broken-free scores: `renders/v4_stage150_brokenfree.txt`, `renders/v4_full_qwen_brokenfree.txt`.
+- Rater calibration done: `quality/rater_calibration.md`.
+- Human quality rating: rater A done, rater B not started.
+- Not started: validity summary, brief-checklist check, `prompts/base.txt` (Path 2 base arm), Path 1, Path 3.
