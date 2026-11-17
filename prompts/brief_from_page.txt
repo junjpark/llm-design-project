@@ -19,7 +19,7 @@ Rules:
 - Do NOT add any content that is not in the page text. If the page says something is missing, empty, coming soon, or not found, say exactly that and do not promise the missing content. A heading that promises content does not count when the page then says nothing was found.
 - For an "error or status notice", say plainly that the page is an error or status page and what its message says.
 - For a "single item", name the item and say in one sentence what it is about.
-- Do NOT describe layout or visual design. Leave out positions, colors, fonts, image sizes, emphasis, and how easy the page is to use. Never use these words unless they appear in the page text: {layout_words}.
+- Do NOT describe layout or visual design. Leave out positions (including where things sit relative to each other, such as above, below, or next to), colors, fonts, image sizes, emphasis, and how easy the page is to use. Never use these words unless they appear in the page text: {layout_words}.
 - Do not describe the look, style, or mood of the page (for example: minimalist, cute, dreamy, elegant, modern, cool). Keep such words only when they are part of the page's own text, such as its name or slogan.
 - Write in plain full sentences.
 

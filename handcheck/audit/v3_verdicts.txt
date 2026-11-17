@@ -1,0 +1,6 @@
+107 leak keep "tabs" names an interface element the page text never mentions
+212 leak keep "fact box" and "search tabs" name interface elements the page text never mentions
+220 leak keep "search tabs" names an interface element the page text never mentions
+299 leak keep "tabs" names an interface element the page text never mentions
+383 leak keep calling the bare numbers 1 2 3 "slides" implies a slideshow
+405 leak keep "Featured app" adds emphasis the page text does not have
