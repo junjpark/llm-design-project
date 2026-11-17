@@ -1,4 +1,4 @@
-# Path 2 base arm.
+# Path 2 base arm: all 449 Part 0 briefs, batches 1 and 2, paired with the Part 0 instruct pages (decided 2026-11-18).
 name: gemma_pt
 model: google/gemma-3-4b-pt
 dtype: bfloat16           # vLLM refuses fp16 for Gemma 3. Run on an L4 or A100, not a T4.

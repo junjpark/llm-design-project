@@ -173,7 +173,7 @@ No tests: `embed`, `contact_sheet`, `make_quality_review`, `sample_handcheck`, `
 | `configs/sonnet.yaml` | `claude-sonnet-5-5`, max_tokens 32000, API defaults | `src.generate_claude`, `run_sonnet.sh` | Current |
 | `configs/qwen_inst.yaml` | Qwen2.5-Coder-3B-Instruct, fp16, temp 1.0, min-p 0, 6000 tokens | `src.generate`, Qwen notebook | Current (Part 0 and Path 2 instruct arm) |
 | `configs/gemma_it.yaml` | Gemma 3 4B-it, bf16 (L4), same sampling | `src.generate`, Gemma notebook | Current |
-| `configs/qwen_base.yaml`, `gemma_pt.yaml` | Path 2 base arm, `chat: false` | nothing yet | Crash until `prompts/base.txt` exists |
+| `configs/qwen_base.yaml`, `gemma_pt.yaml` | Path 2 base arm, `chat: false`, all 449 Part 0 briefs | nothing yet | Crash until `prompts/base.txt` exists |
 | `configs/briefs_llama.yaml` | Llama writer config and the banned `layout_words` list | all brief writers (for the word list), tests | Current as the word list |
 | `prompts/instruct.txt` | page-generation prompt | all three generators | Current |
 | `prompts/brief_from_page.txt` | brief prompt from page text | brief writers | Current |

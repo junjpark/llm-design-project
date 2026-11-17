@@ -1,4 +1,4 @@
-# Path 2 base arm.
+# Path 2 base arm: all 449 Part 0 briefs, batches 1 and 2, paired with the Part 0 instruct pages (decided 2026-11-18).
 name: qwen_base
 model: Qwen/Qwen2.5-Coder-3B
 dtype: float16            # T4 has no bf16
