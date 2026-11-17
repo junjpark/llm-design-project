@@ -4,7 +4,7 @@
 # Usage, from the repo root (needs ANTHROPIC_API_KEY in .env):
 #   scripts/run_sonnet.sh 50      stage 50:  batch 1, first 50 briefs
 #   scripts/run_sonnet.sh 150     stage 150: batch 1, first 150 briefs, plus batch 2 on the same 150 (repeat check)
-#   scripts/run_sonnet.sh full    full run:  batch 1 and batch 2, all 453 briefs each (906 pages in all)
+#   scripts/run_sonnet.sh full    full run:  batch 1 and batch 2, all 449 briefs each (898 pages in all)
 #
 # Stages nest, as in the notebooks: each one only sends the pages that are not done yet. Every step prints
 # how many pages it will send and an estimated cost, and asks before sending. Pages land in data/outputs/sonnet/.

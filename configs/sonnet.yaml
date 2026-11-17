@@ -4,6 +4,6 @@
 name: sonnet
 model: claude-sonnet-5-5
 max_tokens: 32000
-briefs: briefs/design2code_v3.jsonl
-audit: briefs/design2code_v3_audit.csv   # only pages with in_part0 = y
+briefs: briefs/design2code_v4.jsonl
+audit: briefs/design2code_v4_audit.csv   # only pages with in_part0 = y
 prompt_template: prompts/instruct.txt

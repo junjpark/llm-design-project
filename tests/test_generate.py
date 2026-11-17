@@ -6,8 +6,9 @@ from src.generate import brief_text, extract_html, load_briefs, seed_for, trial_
 for name in ("qwen_inst", "gemma_it"):
 	cfg = yaml.safe_load(open(f"configs/{name}.yaml"))
 	briefs = load_briefs(cfg)
-	assert len(briefs) == 453, len(briefs)
+	assert len(briefs) == 449, len(briefs)
 	assert all(b["page_type"] != "error or status notice" or b["id"] == "74" for b in briefs)  # page 11 (id 74) stays in
+	assert not {"9656", "9948"} & {b["id"] for b in briefs}  # the 2 failed v4 briefs (pages 259 and 268) are left out
 	assert "{brief}" in pathlib.Path(cfg["prompt_template"]).read_text()
 
 order = trial_order(briefs)

@@ -4,7 +4,7 @@ Usage (Colab GPU):
 	python -m src.generate --config configs/qwen_inst.yaml --batch 1 --out OUT [--sample 50]
 	python -m src.generate --config configs/qwen_inst.yaml --sample 50 --print-ids   (the ids of a trial stage)
 
-Reads the briefs in the config, keeps the pages the audit marks in_part0 (453 of 484), and writes
+Reads the briefs in the config, keeps the pages the audit marks in_part0 (449 of 484), and writes
 	OUT/<config name>/batch<N>/<id>.html    the extracted page
 	OUT/<config name>/batch<N>/pages.jsonl  one line per page: id, seed, finish_reason, tokens, raw reply
 Pages already in pages.jsonl are skipped, so a run that stops can be restarted.

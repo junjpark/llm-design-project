@@ -3,8 +3,8 @@ name: qwen_base
 model: Qwen/Qwen2.5-Coder-3B
 dtype: float16            # T4 has no bf16
 max_model_len: 8192       # caps memory on the GPU
-briefs: briefs/design2code_v3.jsonl
-audit: briefs/design2code_v3_audit.csv   # only pages with in_part0 = y
+briefs: briefs/design2code_v4.jsonl
+audit: briefs/design2code_v4_audit.csv   # only pages with in_part0 = y
 prompt_template: prompts/base.txt   # not written yet
 chat: false
 temperature: 1.0

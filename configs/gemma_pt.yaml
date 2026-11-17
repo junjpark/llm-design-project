@@ -3,8 +3,8 @@ name: gemma_pt
 model: google/gemma-3-4b-pt
 dtype: bfloat16           # vLLM refuses fp16 for Gemma 3. Run on an L4 or A100, not a T4.
 max_model_len: 8192       # caps memory on the GPU
-briefs: briefs/design2code_v3.jsonl
-audit: briefs/design2code_v3_audit.csv   # only pages with in_part0 = y
+briefs: briefs/design2code_v4.jsonl
+audit: briefs/design2code_v4_audit.csv   # only pages with in_part0 = y
 prompt_template: prompts/base.txt   # not written yet
 chat: false
 temperature: 1.0

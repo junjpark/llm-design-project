@@ -151,7 +151,7 @@ def main():
 	ap.add_argument("--pages", required=True, help="folder of <id>.html files")
 	ap.add_argument("--out", required=True)
 	ap.add_argument("--ids", help="comma-separated ids to render (default: every page in --pages)")
-	ap.add_argument("--part0", action="store_true", help="only the 453 Part 0 pages (in_part0 in the v3 audit)")
+	ap.add_argument("--part0", action="store_true", help="only the 449 Part 0 pages (in_part0 in the v4 audit)")
 	a = ap.parse_args()
 
 	paths = {p.stem: p for p in pathlib.Path(a.pages).glob("*.html")}
@@ -159,7 +159,7 @@ def main():
 	if a.ids:
 		ids = [i for i in a.ids.split(",") if i in paths]
 	if a.part0:
-		keep = {r["id"] for r in csv.DictReader(open("briefs/design2code_v3_audit.csv")) if r["in_part0"] == "y"}
+		keep = {r["id"] for r in csv.DictReader(open("briefs/design2code_v4_audit.csv")) if r["in_part0"] == "y"}
 		ids = [i for i in ids if i in keep]
 	out = pathlib.Path(a.out)
 	out.mkdir(parents=True, exist_ok=True)
