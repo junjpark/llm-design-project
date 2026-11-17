@@ -1,0 +1,482 @@
+{
+ "1": {
+  "writer": "qwen2.5:14b",
+  "n": 437
+ },
+ "2": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 192
+ },
+ "3": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 150
+ },
+ "4": {
+  "writer": "llama3.1:8b",
+  "n": 88
+ },
+ "5": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 351
+ },
+ "6": {
+  "writer": "qwen2.5:14b",
+  "n": 457
+ },
+ "7": {
+  "writer": "gemma3:12b",
+  "n": 192
+ },
+ "8": {
+  "writer": "llama3.1:8b",
+  "n": 364
+ },
+ "9": {
+  "writer": "qwen2.5:14b",
+  "n": 32
+ },
+ "10": {
+  "writer": "llama3.1:8b",
+  "n": 388
+ },
+ "11": {
+  "writer": "qwen2.5:14b",
+  "n": 275
+ },
+ "12": {
+  "writer": "gemma3:12b",
+  "n": 150
+ },
+ "13": {
+  "writer": "llama3.1:8b",
+  "n": 378
+ },
+ "14": {
+  "writer": "gemma3:12b",
+  "n": 101
+ },
+ "15": {
+  "writer": "gemma3:12b",
+  "n": 205
+ },
+ "16": {
+  "writer": "llama3.1:8b",
+  "n": 249
+ },
+ "17": {
+  "writer": "gemma3:12b",
+  "n": 388
+ },
+ "18": {
+  "writer": "llama3.1:8b",
+  "n": 457
+ },
+ "19": {
+  "writer": "llama3.1:8b",
+  "n": 84
+ },
+ "20": {
+  "writer": "gemma3:12b",
+  "n": 249
+ },
+ "21": {
+  "writer": "llama3.1:8b",
+  "n": 109
+ },
+ "22": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 275
+ },
+ "23": {
+  "writer": "qwen2.5:14b",
+  "n": 192
+ },
+ "24": {
+  "writer": "gemma3:12b",
+  "n": 387
+ },
+ "25": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 109
+ },
+ "26": {
+  "writer": "qwen2.5:14b",
+  "n": 198
+ },
+ "27": {
+  "writer": "qwen2.5:14b",
+  "n": 249
+ },
+ "28": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 388
+ },
+ "29": {
+  "writer": "gemma3:12b",
+  "n": 302
+ },
+ "30": {
+  "writer": "qwen2.5:14b",
+  "n": 101
+ },
+ "31": {
+  "writer": "llama3.1:8b",
+  "n": 154
+ },
+ "32": {
+  "writer": "llama3.1:8b",
+  "n": 387
+ },
+ "33": {
+  "writer": "qwen2.5:14b",
+  "n": 284
+ },
+ "34": {
+  "writer": "qwen2.5:14b",
+  "n": 302
+ },
+ "35": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 198
+ },
+ "36": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 88
+ },
+ "37": {
+  "writer": "llama3.1:8b",
+  "n": 192
+ },
+ "38": {
+  "writer": "qwen2.5:14b",
+  "n": 364
+ },
+ "39": {
+  "writer": "llama3.1:8b",
+  "n": 351
+ },
+ "40": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 364
+ },
+ "41": {
+  "writer": "gemma3:12b",
+  "n": 186
+ },
+ "42": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 70
+ },
+ "43": {
+  "writer": "qwen2.5:14b",
+  "n": 98
+ },
+ "44": {
+  "writer": "llama3.1:8b",
+  "n": 297
+ },
+ "45": {
+  "writer": "llama3.1:8b",
+  "n": 100
+ },
+ "46": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 186
+ },
+ "47": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 98
+ },
+ "48": {
+  "writer": "llama3.1:8b",
+  "n": 302
+ },
+ "49": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 448
+ },
+ "50": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 387
+ },
+ "51": {
+  "writer": "llama3.1:8b",
+  "n": 448
+ },
+ "52": {
+  "writer": "qwen2.5:14b",
+  "n": 89
+ },
+ "53": {
+  "writer": "qwen2.5:14b",
+  "n": 387
+ },
+ "54": {
+  "writer": "gemma3:12b",
+  "n": 448
+ },
+ "55": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 89
+ },
+ "56": {
+  "writer": "llama3.1:8b",
+  "n": 205
+ },
+ "57": {
+  "writer": "llama3.1:8b",
+  "n": 198
+ },
+ "58": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 297
+ },
+ "59": {
+  "writer": "qwen2.5:14b",
+  "n": 448
+ },
+ "60": {
+  "writer": "gemma3:12b",
+  "n": 378
+ },
+ "61": {
+  "writer": "llama3.1:8b",
+  "n": 89
+ },
+ "62": {
+  "writer": "gemma3:12b",
+  "n": 351
+ },
+ "63": {
+  "writer": "gemma3:12b",
+  "n": 364
+ },
+ "64": {
+  "writer": "qwen2.5:14b",
+  "n": 185
+ },
+ "65": {
+  "writer": "qwen2.5:14b",
+  "n": 70
+ },
+ "66": {
+  "writer": "gemma3:12b",
+  "n": 417
+ },
+ "67": {
+  "writer": "gemma3:12b",
+  "n": 88
+ },
+ "68": {
+  "writer": "llama3.1:8b",
+  "n": 32
+ },
+ "69": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 302
+ },
+ "70": {
+  "writer": "llama3.1:8b",
+  "n": 185
+ },
+ "71": {
+  "writer": "llama3.1:8b",
+  "n": 70
+ },
+ "72": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 84
+ },
+ "73": {
+  "writer": "llama3.1:8b",
+  "n": 101
+ },
+ "74": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 417
+ },
+ "75": {
+  "writer": "gemma3:12b",
+  "n": 100
+ },
+ "76": {
+  "writer": "qwen2.5:14b",
+  "n": 417
+ },
+ "77": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 457
+ },
+ "78": {
+  "writer": "gemma3:12b",
+  "n": 154
+ },
+ "79": {
+  "writer": "llama3.1:8b",
+  "n": 417
+ },
+ "80": {
+  "writer": "gemma3:12b",
+  "n": 284
+ },
+ "81": {
+  "writer": "qwen2.5:14b",
+  "n": 154
+ },
+ "82": {
+  "writer": "qwen2.5:14b",
+  "n": 388
+ },
+ "83": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 205
+ },
+ "84": {
+  "writer": "gemma3:12b",
+  "n": 457
+ },
+ "85": {
+  "writer": "gemma3:12b",
+  "n": 185
+ },
+ "86": {
+  "writer": "gemma3:12b",
+  "n": 32
+ },
+ "87": {
+  "writer": "qwen2.5:14b",
+  "n": 186
+ },
+ "88": {
+  "writer": "gemma3:12b",
+  "n": 437
+ },
+ "89": {
+  "writer": "llama3.1:8b",
+  "n": 150
+ },
+ "90": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 437
+ },
+ "91": {
+  "writer": "qwen2.5:14b",
+  "n": 150
+ },
+ "92": {
+  "writer": "llama3.1:8b",
+  "n": 284
+ },
+ "93": {
+  "writer": "gemma3:12b",
+  "n": 275
+ },
+ "94": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 32
+ },
+ "95": {
+  "writer": "gemma3:12b",
+  "n": 109
+ },
+ "96": {
+  "writer": "qwen2.5:14b",
+  "n": 84
+ },
+ "97": {
+  "writer": "gemma3:12b",
+  "n": 297
+ },
+ "98": {
+  "writer": "llama3.1:8b",
+  "n": 186
+ },
+ "99": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 100
+ },
+ "100": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 185
+ },
+ "101": {
+  "writer": "qwen2.5:14b",
+  "n": 100
+ },
+ "102": {
+  "writer": "llama3.1:8b",
+  "n": 275
+ },
+ "103": {
+  "writer": "gemma3:12b",
+  "n": 89
+ },
+ "104": {
+  "writer": "llama3.1:8b",
+  "n": 437
+ },
+ "105": {
+  "writer": "gemma3:12b",
+  "n": 198
+ },
+ "106": {
+  "writer": "qwen2.5:14b",
+  "n": 205
+ },
+ "107": {
+  "writer": "gemma3:12b",
+  "n": 70
+ },
+ "108": {
+  "writer": "qwen2.5:14b",
+  "n": 109
+ },
+ "109": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 249
+ },
+ "110": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 154
+ },
+ "111": {
+  "writer": "qwen2.5:14b",
+  "n": 351
+ },
+ "112": {
+  "writer": "gemma3:12b",
+  "n": 84
+ },
+ "113": {
+  "writer": "gemma3:12b",
+  "n": 98
+ },
+ "114": {
+  "writer": "qwen2.5:14b",
+  "n": 88
+ },
+ "115": {
+  "writer": "llama3.1:8b",
+  "n": 98
+ },
+ "116": {
+  "writer": "qwen2.5:14b",
+  "n": 378
+ },
+ "117": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 378
+ },
+ "118": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 101
+ },
+ "119": {
+  "writer": "qwen2.5:14b",
+  "n": 297
+ },
+ "120": {
+  "writer": "claude-opus-5-5 (agent)",
+  "n": 284
+ }
+}

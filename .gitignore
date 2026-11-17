@@ -27,3 +27,7 @@ outputs/
 
 # Claude Code local files (agent worktrees)
 .claude/
+
+# Viewing copies made from committed trial files
+handcheck/audit/*_side_by_side.html
+handcheck/audit/*_briefs.md
