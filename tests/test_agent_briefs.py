@@ -13,4 +13,5 @@ assert choose([leaky, good], rx, "x")[1:] == (2, "retried")
 assert choose([leaky], rx, "x")[2] == "failed"
 assert choose([leaky], rx, "a modern site")[2] == "clean"  # a word from the page text is content
 assert choose([dict(good, links=["sidebar"])], rx, "x")[0]["links"] == []
+assert choose([dict(good, brief="An inviting page.")], rx, "x")[2] == "failed"  # the import's --keep handles reviewed hits
 print("all checks passed")
