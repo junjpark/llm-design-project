@@ -23,6 +23,8 @@ Decide in this order: first check for `broken`, then count the markers.
 
 We judge layout, not content: the wireframe step hides all text and images, so odd or missing words only matter when they leave a hole in the layout.
 
+AI pages only: a page the model refused to write counts as `broken` without rating. Its log line in `pages.jsonl` has `finish_reason` `refusal`, and its HTML file is empty. Like any broken page, it drops its brief from every set in the broken-free check. Decided 2026-11-17 for page 2293, a Facebook login form that Sonnet 5.5 refused in every batch.
+
 ### Dated markers
 
 1. Bevelled or gradient buttons, glossy tabs (the Web 2.0 or jQuery UI look).
