@@ -1,0 +1,9 @@
+# Part 0 frontier generator, through the Anthropic Message Batches API (src/generate_claude.py).
+# API defaults only: Sonnet 5.5 takes no temperature, thinks adaptively by default at effort "high", and its
+# thinking counts toward max_tokens, so max_tokens leaves room for thinking plus a full page.
+name: sonnet
+model: claude-sonnet-5-5
+max_tokens: 32000
+briefs: briefs/design2code_v3.jsonl
+audit: briefs/design2code_v3_audit.csv   # only pages with in_part0 = y
+prompt_template: prompts/instruct.txt
