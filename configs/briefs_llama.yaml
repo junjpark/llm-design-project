@@ -8,6 +8,7 @@ prompts:
 temperature: 0
 seed: 0
 num_ctx: 8192             # Ollama's default context is too short for long page text
+max_tokens: 1000          # the longest good brief so far is about 650 tokens; a reply that hits this cap is stuck repeating itself
 # Fix rules, fixed before any generation. See src/write_briefs.py.
 retry_temperature: 0.7    # a retry at temperature 0 would repeat the same output
 retry_seeds: [1, 2, 3]
@@ -32,6 +33,9 @@ layout_words:
   - gradient
   - full-width
   - centered
+  - center-aligned
+  - left-aligned
+  - right-aligned
   - dark mode
   - light mode
   - on the left
@@ -65,8 +69,73 @@ layout_words:
   - colorful
   - aesthetic
   - visually appealing
+  - attractive
+  - beautiful
+  - stunning
+  - polished
+  - inviting
+  - professional-looking
+  # layout and visual design vocabulary
+  - layout
+  - banner
+  - background
+  - typography
+  - font
+  - fonts
+  - color scheme
+  - colour scheme
+  - palette
+  - whitespace
+  - white space
+  - spacing
+  - overlay
+  - parallax
+  - animated
+  - animation
+  - drop-down
+  - dropdown
+  - pop-up
+  - popup
+  - responsive
+  - mobile-friendly
+  - above the fold
+  - front and center
   # visual emphasis
   - prominent
   - prominently
   - eye-catching
   - striking
+  - highlight
+  - highlights
+  - highlighted
+  - highlighting
+  - emphasize
+  - emphasizes
+  - emphasise
+  - emphasis
+  - spotlight
+  - stand out
+  - stands out
+  - draw attention
+  - attention-grabbing
+  - focal point
+  - clearly visible
+  - clearly displayed
+  - clearly labeled
+  - clearly presented
+  # usability and organization claims
+  - easy to navigate
+  - easy navigation
+  - clear navigation
+  - easy to find
+  - easy to read
+  - easy to use
+  - user-friendly
+  - intuitive
+  - seamless
+  - well-organized
+  - well organized
+  - clear and organized
+  - clean and organized
+  - organized way
+  - at a glance
