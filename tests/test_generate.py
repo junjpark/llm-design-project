@@ -1,7 +1,7 @@
 """Self-check for the parts of src/generate.py that need no GPU. Run from the repo root: python -m tests.test_generate"""
 import pathlib, random
 import yaml
-from src.generate import brief_text, extract_html, load_briefs, seed_for
+from src.generate import brief_text, extract_html, load_briefs, seed_for, trial_order
 
 for name in ("qwen_inst", "gemma_it"):
 	cfg = yaml.safe_load(open(f"configs/{name}.yaml"))
@@ -10,8 +10,12 @@ for name in ("qwen_inst", "gemma_it"):
 	assert all(b["page_type"] != "error or status notice" or b["id"] == "74" for b in briefs)  # page 11 (id 74) stays in
 	assert "{brief}" in pathlib.Path(cfg["prompt_template"]).read_text()
 
-pilot = random.Random(0).sample(briefs, 20)
-assert pilot == random.Random(0).sample(briefs, 20)  # the same pilot pages for every model
+order = trial_order(briefs)
+assert [b["id"] for b in order] == [b["id"] for b in trial_order(load_briefs(cfg))]  # one fixed order, every run
+assert sorted(b["id"] for b in order) == sorted(b["id"] for b in briefs)  # every brief exactly once
+pilot = {b["id"] for b in random.Random(0).sample(briefs, 20)}  # the sample the 20-brief pilot used
+assert {b["id"] for b in order[:20]} == pilot  # the pilot pages count toward every later stage
+assert {b["id"] for b in order[:50]} < {b["id"] for b in order[:150]}  # stages nest
 assert seed_for(1, "74") != seed_for(2, "74") and seed_for(1, "74") == seed_for(1, "74")
 
 b = {"brief": "A page.", "content": ["a"], "links": ["Home"]}

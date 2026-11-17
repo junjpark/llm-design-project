@@ -1,7 +1,8 @@
 """Generate one AI page per brief with an open model through vLLM.
 
 Usage (Colab GPU):
-	python -m src.generate --config configs/part0_qwen_inst.yaml --batch 1 --out OUT [--sample 20]
+	python -m src.generate --config configs/qwen_inst.yaml --batch 1 --out OUT [--sample 50]
+	python -m src.generate --config configs/qwen_inst.yaml --sample 50 --print-ids   (the ids of a trial stage)
 
 Reads the briefs in the config, keeps the pages the audit marks in_part0 (453 of 484), and writes
 	OUT/<config name>/batch<N>/<id>.html    the extracted page
@@ -9,8 +10,12 @@ Reads the briefs in the config, keeps the pages the audit marks in_part0 (453 of
 Pages already in pages.jsonl are skipped, so a run that stops can be restarted.
 
 Each request has its own seed, built from the batch and the page id, so batch 1 and batch 2 are independent
-draws and a rerun of a batch repeats it. --sample N takes a fixed random sample of N pages (the same N pages
-for every model), for pilots.
+draws and a rerun of a batch repeats it.
+
+--sample N runs a trial stage: the first N briefs of one fixed order (trial_order), written into the normal
+batch folder. Stages nest (the first 20 are inside the first 50, and so on) and a page's seed does not depend
+on the stage, so trial pages are real batch pages and the full run only adds the rest. If the prompt or a
+config changes after a stage, delete that batch folder and start again: never mix pages from two setups.
 
 The model sees the brief paragraph plus the content and links lists, filled into the config's prompt template.
 Instruct models get it as a chat message; base models (chat: false) get it as plain text to continue."""
@@ -33,6 +38,16 @@ def brief_text(b):
 	return "\n\n".join(parts)
 
 
+def trial_order(briefs):
+	"""One fixed order of the briefs for trial stages: the 20 pilot briefs first (the sample the 20-brief pilot
+	used), then the rest shuffled. Every model and batch uses the same order."""
+	pilot = random.Random(0).sample(briefs, 20)
+	ids = {b["id"] for b in pilot}
+	rest = [b for b in briefs if b["id"] not in ids]
+	random.Random(1).shuffle(rest)
+	return sorted(pilot, key=briefs.index) + rest
+
+
 def seed_for(batch, pid):
 	return zlib.crc32(f"{batch}:{pid}".encode())  # stable across runs and machines, unlike hash()
 
@@ -51,21 +66,27 @@ def extract_html(reply):
 def main():
 	ap = argparse.ArgumentParser()
 	ap.add_argument("--config", required=True)
-	ap.add_argument("--batch", type=int, required=True)
-	ap.add_argument("--out", required=True)
-	ap.add_argument("--sample", type=int, help="fixed random sample of N briefs, for pilots")
+	ap.add_argument("--batch", type=int)
+	ap.add_argument("--out")
+	ap.add_argument("--sample", type=int, help="trial stage: only the first N briefs of trial_order")
+	ap.add_argument("--print-ids", action="store_true", help="print the stage's ids, comma-separated, and stop")
 	a = ap.parse_args()
 	cfg = yaml.safe_load(open(a.config))
 
 	briefs = load_briefs(cfg)
 	if a.sample:
-		briefs = sorted(random.Random(0).sample(briefs, a.sample), key=lambda b: briefs.index(b))
-	out = pathlib.Path(a.out) / cfg["name"] / (f"pilot{a.sample}_batch{a.batch}" if a.sample else f"batch{a.batch}")
+		briefs = trial_order(briefs)[:a.sample]
+	if a.print_ids:
+		print(",".join(b["id"] for b in briefs))
+		return
+	if a.batch is None or a.out is None:
+		ap.error("--batch and --out are required unless --print-ids")
+	out = pathlib.Path(a.out) / cfg["name"] / f"batch{a.batch}"
 	out.mkdir(parents=True, exist_ok=True)
 	log = out / "pages.jsonl"
 	done = {json.loads(l)["id"] for l in log.open()} if log.exists() else set()
 	todo = [b for b in briefs if b["id"] not in done]
-	print(f"{cfg['name']} batch {a.batch}: {len(briefs)} briefs, {len(todo)} to generate -> {out}")
+	print(f"{cfg['name']} batch {a.batch}: {len(briefs)} briefs{f' (trial stage {a.sample})' if a.sample else ''}, {len(todo)} to generate -> {out}")
 	if not todo:
 		return
 
@@ -86,7 +107,7 @@ def main():
 			f.write(json.dumps({"id": b["id"], "seed": p.seed, "finish_reason": o.finish_reason, "tokens": len(o.token_ids), "reply": o.text}) + "\n")
 	rows = [json.loads(l) for l in log.open()]
 	cut = sum(r["finish_reason"] == "length" for r in rows)
-	print(f"done: {len(rows)} pages, {cut} cut off at max_tokens")
+	print(f"done: {len(rows)} pages in {out.name}, {cut} cut off at max_tokens")
 
 
 if __name__ == "__main__":
