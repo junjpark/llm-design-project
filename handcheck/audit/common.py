@@ -1,9 +1,9 @@
 """Paths shared by the audit scripts. Run every script from the repo root.
-Set AUDIT=v1 or AUDIT=v2 for the earlier brief sets or AUDIT=trial for the blind writer trial (AUDIT=trial3 for its first, three-writer round); the default is v3 (the Opus 5.5 briefs)."""
+Set AUDIT=v1, v2, or v3 for the earlier brief sets or AUDIT=trial for the blind writer trial (AUDIT=trial3 for its first, three-writer round); the default is v4 (Opus 5.5 through the API, one request per page)."""
 import json, os, re
-VERSION = os.environ.get("AUDIT", "v3")
-BRIEFS = {"v1": "briefs/design2code.jsonl", "v2": "briefs/design2code_v2.jsonl", "v3": "briefs/design2code_v3.jsonl", "trial": "handcheck/audit/trial_blind.jsonl", "trial3": "handcheck/audit/trial3_blind.jsonl"}[VERSION]
-CSV = {"v1": "briefs/design2code_audit.csv", "v2": "briefs/design2code_v2_audit.csv", "v3": "briefs/design2code_v3_audit.csv", "trial": "handcheck/audit/trial_audit.csv", "trial3": "handcheck/audit/trial3_audit.csv"}[VERSION]
+VERSION = os.environ.get("AUDIT", "v4")
+BRIEFS = {"v1": "briefs/design2code.jsonl", "v2": "briefs/design2code_v2.jsonl", "v3": "briefs/design2code_v3.jsonl", "v4": "briefs/design2code_v4.jsonl", "trial": "handcheck/audit/trial_blind.jsonl", "trial3": "handcheck/audit/trial3_blind.jsonl"}[VERSION]
+CSV = {"v1": "briefs/design2code_audit.csv", "v2": "briefs/design2code_v2_audit.csv", "v3": "briefs/design2code_v3_audit.csv", "v4": "briefs/design2code_v4_audit.csv", "trial": "handcheck/audit/trial_audit.csv", "trial3": "handcheck/audit/trial3_audit.csv"}[VERSION]
 DIR = "handcheck/audit/"
 RATER = [DIR + f"{VERSION}_rater{i}.jsonl" for i in (1, 2)]
 KEY = DIR + f"{VERSION}_key.json"

@@ -32,7 +32,7 @@ for n, b in enumerate(rows, 1):
 		notes = " ".join(r[i][n]["note"] + " " + r[i][n].get("missing_quote", "") for i in (0, 1) if r[i][n]["missing"] == "y")
 		kind = "status notice dropped" if NOTICE.search(notes) else "main item or section not identified"
 	rec["missing_kind"] = kind
-	rec["fails"] = "y" if "y" in (rec["made_up"], rec["missing"]) else "n"
+	rec["fails"] = "y" if "y" in (rec["made_up"], rec["missing"]) or b.get("status") == "no_reply" else "n"  # no brief at all fails too
 	# A kept page-type flag flips the writer's call: a mislabelled status page is left out, a normal page wrongly labelled status is kept.
 	status = b.get("page_type") == "error or status notice"
 	if rec["wrong_purpose"] == "y" and any(r[i][n]["wrong_purpose"] == "y" and r[i][n]["note"].lower().startswith("page type") for i in (0, 1)):

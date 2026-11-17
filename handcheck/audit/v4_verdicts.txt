@@ -1,0 +1,2 @@
+142 leak keep "as CF15 image tiles" adds a grid layout; the page only says "Click on an image to find out more"
+268 missing keep the page's game, "60th Anniversary of Stanislaw Lem's First Publication", is never named; the brief calls it an unnamed game and lists the title as a link
