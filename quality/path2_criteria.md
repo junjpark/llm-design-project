@@ -118,6 +118,20 @@ Secondary: each arm against human, on the briefs both have valid. If base is lev
   - So if a base arm comes out more varied than its format control, the report must say how often that arm's pages left their brief, since off-brief pages can add layout variety that the brief did not ask for.
   - Brokenness in these small models cannot be reduced within the design: that would take retrying pages, larger models, or a better prompt, and all three are ruled out.
 
+- **2026-11-18, freeze after stage 50.** All four arms have run stage 50 and their gates are logged below. From here on, nothing that shapes the pages changes: the prompt, the generation code, the four base-prompt configs and the Colab requirements. Their git object hashes at the freeze (`git hash-object <file>`, first 12 characters):
+
+  | File | Hash |
+  | --- | --- |
+  | `prompts/base.txt` | `87c1c48d5b13` |
+  | `src/generate.py` | `c4910708974d` |
+  | `configs/qwen_base.yaml` | `dc226259dc85` |
+  | `configs/gemma_pt.yaml` | `98f8490ed331` |
+  | `configs/qwen_inst_baseprompt.yaml` | `9ca003aca881` |
+  | `configs/gemma_it_baseprompt.yaml` | `7b7939312f82` |
+  | `requirements-colab.txt` (vLLM 0.33.0) | `6176395364e8` |
+
+  If any of them must change, every base-prompt page made before the change is deleted and that arm starts again from stage 5. The stage 5 to 50 pages are real batch 1 pages and stay in. Analysis code (`src/path2_gates.py`, `src/validity.py`, rendering, scoring) is not frozen, but the decision rules above are. Stage 150, batch 2 at stage 150, and the two full batches follow.
+
 ## Gate log
 
 | Date | Arm | Stage | Gate | Result |
@@ -135,3 +149,7 @@ From here on, gates are checked with `python -m src.path2_gates --stage N`.
 | 2026-11-18 | `qwen_inst_baseprompt` | 20 | 1, 2, 3 | Pass. 20 / 20 non-blank, 1 cut off (5%). Coverage 0.76 against 0.72. |
 | 2026-11-18 | `gemma_pt` | 20 | 1, 2, 3 | Gate 1 pass. Gate 2 **missed**: 20 / 20 non-blank, 4 / 20 cut off (20%). Gate 3 pass: coverage 0.53 against instruct 0.99 (54%). |
 | 2026-11-18 | `gemma_it_baseprompt` | 20 | 1, 2, 3 | Pass. 20 / 20 non-blank, 0 cut off. Coverage 0.89 against 0.99. |
+| 2026-11-18 | `gemma_pt` | 50 | 1, 2, 3 | Gate 1: checker flagged 48 / 50 plus 1 render error; inspected, all model output, code works. 3288 cut off after emitting unused filler tokens and starting a new copy of the prompt ("A web page built from this brief...") with no `</html>` before it, so the stop could not fire; 16692 is one page with a stray `<!DOCTYPE html>` after `</head>`; 14957 has `<meta http-equiv="refresh">` to another file, so the page navigates away and the renderer records it as failed to load (a broken page). Checker left strict. Gate 2 **missed**, reported only (as decided at stage 20): 49 / 50 non-blank, 6 / 50 cut off (12%). Gate 3 **missed**, reported, not fixed (as the criteria say): coverage 0.44 against instruct 0.96 (46%). Logged with the user's agreement. |
+| 2026-11-18 | `gemma_it_baseprompt` | 50 | 1, 2, 3 | Pass. 50 / 50 mechanics, 0 render errors, 50 / 50 non-blank, 0 cut off. Coverage 0.92 against 0.96. |
+| 2026-11-18 | `qwen_base` | 50 | 1, 2, 3 | Gate 1: checker flagged 49 / 50; inspected, model output, code works: 14957 is cut off and has a garbled `<?xml ...?><!DOCTYPE html PUBLIC` written as text inside a `<p>`, not a second document. Checker left strict. Gate 2 **missed**, reported only (as decided at stage 20): 49 / 50 non-blank (4260, the empty body from stage 5), 9 / 50 cut off (18%); of the 6 new cut-offs, 1 is `<|fim_pad|>` filler again and 5 are long pages. Gate 3 pass: coverage 0.44 against instruct 0.73 (60%). |
+| 2026-11-18 | `qwen_inst_baseprompt` | 50 | 1, 2, 3 | Pass. 50 / 50 mechanics, 0 render errors, 50 / 50 non-blank, 2 / 50 cut off (4%). Coverage 0.76 against 0.73. |
