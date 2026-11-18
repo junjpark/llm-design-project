@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<!--
+A web page built from this brief.
+
+{brief}
+
+The whole page is this single HTML file. All CSS is in a <style> element and any JavaScript in a <script> element; nothing loads fonts, stylesheets, scripts, or images from anywhere else. Every image uses src="rick.jpg".
+-->
+<html>

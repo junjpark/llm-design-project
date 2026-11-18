@@ -18,7 +18,9 @@ on the stage, so trial pages are real batch pages and the full run only adds the
 config changes after a stage, delete that batch folder and start again: never mix pages from two setups.
 
 The model sees the brief paragraph plus the content and links lists, filled into the config's prompt template.
-Instruct models get it as a chat message; base models (chat: false) get it as plain text to continue."""
+Instruct models get it as a chat message; base models (chat: false) get it as plain text to continue. A base
+model's prompt is the start of the HTML file (prompts/base.txt), so its page is the prompt plus the
+continuation, and generation stops at the first </html> (base models otherwise run on into a second page)."""
 import argparse, csv, json, pathlib, random, re, zlib
 import yaml
 
@@ -63,6 +65,11 @@ def extract_html(reply):
 	return (text[:end + len("</html>")] if end != -1 else text).strip()
 
 
+def page_of(cfg, prompt, reply):
+	"""The saved page: base models continue the prompt, so the prompt is the start of their page."""
+	return extract_html(reply) if cfg.get("chat", True) else prompt + reply
+
+
 def main():
 	ap = argparse.ArgumentParser()
 	ap.add_argument("--config", required=True)
@@ -94,16 +101,17 @@ def main():
 	llm = LLM(model=cfg["model"], dtype=cfg["dtype"], max_model_len=cfg["max_model_len"], seed=cfg["seed"], **cfg.get("llm_kwargs", {}))
 	template = pathlib.Path(cfg["prompt_template"]).read_text()
 	prompts = [template.replace("{brief}", brief_text(b)) for b in todo]
-	params = [SamplingParams(temperature=cfg["temperature"], min_p=cfg["min_p"], max_tokens=cfg["max_tokens"], seed=seed_for(a.batch, b["id"])) for b in todo]
+	stop = {} if cfg.get("chat", True) else {"stop": ["</html>"], "include_stop_str_in_output": True}
+	params = [SamplingParams(temperature=cfg["temperature"], min_p=cfg["min_p"], max_tokens=cfg["max_tokens"], seed=seed_for(a.batch, b["id"]), **stop) for b in todo]
 	if cfg.get("chat", True):
 		results = llm.chat([[{"role": "user", "content": p}] for p in prompts], params)
 	else:
 		results = llm.generate(prompts, params)
 
 	with log.open("a") as f:
-		for b, p, r in zip(todo, params, results):
+		for b, prompt, p, r in zip(todo, prompts, params, results):
 			o = r.outputs[0]
-			(out / f"{b['id']}.html").write_text(extract_html(o.text))
+			(out / f"{b['id']}.html").write_text(page_of(cfg, prompt, o.text))
 			f.write(json.dumps({"id": b["id"], "seed": p.seed, "finish_reason": o.finish_reason, "tokens": len(o.token_ids), "reply": o.text}) + "\n")
 	rows = [json.loads(l) for l in log.open()]
 	cut = sum(r["finish_reason"] == "length" for r in rows)

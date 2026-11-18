@@ -1,0 +1,15 @@
+# Path 2 format control: the instruct model given the base prompt as plain text (no chat template). Against the base arm it isolates post-training; against the instruct arm it measures the prompt format (decided 2026-11-18).
+name: gemma_it_baseprompt
+model: google/gemma-3-4b-it
+dtype: bfloat16           # vLLM refuses fp16 for Gemma 3. Run on an L4 or A100, not a T4.
+max_model_len: 8192       # caps memory on the GPU
+briefs: briefs/design2code_v4.jsonl
+audit: briefs/design2code_v4_audit.csv   # only pages with in_part0 = y
+prompt_template: prompts/base.txt
+chat: false
+llm_kwargs:
+  limit_mm_per_prompt: {image: 0}   # Gemma 3 is multimodal; text only frees the vision memory
+temperature: 1.0
+min_p: 0.0
+max_tokens: 6000
+seed: 0                   # engine seed; each request also gets its own seed from --batch and the page id

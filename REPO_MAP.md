@@ -9,7 +9,7 @@ Every command, function, config, and data file in this repo: what it does, what 
 - `data/` is gitignored and lives in the shared Google Drive. Nothing in it can be restored from git.
 - `.env` holds `ANTHROPIC_API_KEY`. Never print, paste, or commit it.
 - Anything that sends to the Anthropic API costs money: `src.generate_claude`, `src.api_briefs`, `scripts/run_sonnet.sh`. Each prints an estimate and asks first; do not pass `--yes` without the owner's go-ahead.
-- Tests are scripts with asserts, not pytest: `.venv/bin/python -m tests.test_<name>`. All 9 pass.
+- Tests are scripts with asserts, not pytest: `.venv/bin/python -m tests.test_<name>`. All 10 pass.
 
 ## 1. The pipeline in one picture
 
@@ -33,6 +33,7 @@ Design2Code (484 human pages)
 
 | I want to | Command | Notes |
 | --- | --- | --- |
+| Generate Path 2 pages | `notebooks/path2_base.ipynb` on Colab, `CONFIG` = `qwen_base`, `qwen_inst_baseprompt` (T4) or `gemma_pt`, `gemma_it_baseprompt` (L4) | Trial stages 5, 20, 50, 150, then the two full batches. Output goes to Drive `outputs/<config>/batch<N>/`. Needs the repo changes pushed to GitHub (Colab clones it). |
 | See which ids are in a trial stage | `.venv/bin/python -m src.generate --config configs/qwen_inst.yaml --sample 150 --print-ids` | No GPU needed. Same order for every model. |
 | Generate Sonnet pages | `scripts/run_sonnet.sh 50 \| 150 \| full` | Costs money, asks first. Writes `data/outputs/sonnet/batch<N>/`. |
 | Generate Qwen or Gemma pages | `notebooks/part0_qwen.ipynb` (T4) or `part0_gemma.ipynb` (L4) on Colab | Cell 7 runs a stage, 8b batch 2 at stage 150, 9 and 10 the full batches. Output goes to Drive `MyDrive/llm-design/outputs/<model>/batch<N>/`; copy it into `data/outputs/` by hand. |
@@ -40,6 +41,7 @@ Design2Code (484 human pages)
 | Render the human pages | `.venv/bin/python -m src.render --pages data/design2code --out data/renders/human --part0` | |
 | Embed a render folder | `HF_HUB_OFFLINE=1 .venv/bin/python -m src.embed --renders data/renders/sonnet_batch1` | Writes `embeddings.npz` in that folder. |
 | Score sets against human | `.venv/bin/python -m src.score --set human=data/renders/human --set sonnet_b1=data/renders/sonnet_batch1 --ids <ids>` | First `--set` is the reference. Always pass `--ids`: `human` holds extra pages. |
+| See validity next to diversity per set | `.venv/bin/python -m src.validity > data/renders/v4_validity.txt` | Render failures, cut-offs, refusals, broken rate and Vendi per set, on 150 and 449 briefs. |
 | Score without broken pages | add `--exclude data/renders/v4_blind/exclude_sonnet_b1.json` | Drops each listed brief from every set. |
 | Look at pages side by side | `.venv/bin/python -m src.contact_sheet --out sheet.png --col "Human=data/renders/human/{id}_wf.png" --col "Sonnet=data/renders/sonnet_batch1/{id}_wf.png" --ids a,b` | One row per id. |
 | Set up a blind broken rating | `.venv/bin/python -m src.blind_rating build --out DIR --ids <ids> --set human=data/renders/human --set sonnet_b1=...` | Same ids for every set. Writes `pages/NNN.png`, `key.json`, `RUBRIC.md`, `chunks.json`. |
@@ -107,6 +109,7 @@ Design2Code (484 human pages)
 - `trial_order(briefs)`: the fixed stage order (the 20 pilot briefs first).
 - `seed_for(batch, pid)`: per-request seed from batch and page id.
 - `extract_html(reply)`: the HTML document without fences or chatter.
+- `page_of(cfg, prompt, reply)`: the saved page. Instruct: `extract_html(reply)`. Base (`chat: false`): prompt plus continuation, since the prompt is the start of the file; base runs also stop at the first `</html>`.
 - `main()`.
 
 **`src/generate_claude.py`**: Claude through the Message Batches API. Costs money. CLI `--config --batch --out [--sample --yes]`. Writes `pages.jsonl` (`id, finish_reason, tokens, input_tokens, api_batch, reply`) and `api_batches.jsonl` (so a dropped run resumes instead of paying twice).
@@ -136,6 +139,10 @@ Design2Code (484 human pages)
 - `compare(ref, other, boot, rng, score)`: difference with a paired bootstrap interval and a paired permutation p.
 - `main()`.
 
+**`src/validity.py`**: validity next to diversity per v4 set (the plan's "never report diversity without validity"). CLI `python -m src.validity`, prints a markdown table for the first 150 briefs (all seven sets rated) and all 449 (human and Qwen rated). Reads `render.jsonl`, the generators' `pages.jsonl`, both blind ratings' `key.json` and `broken.json`, `embeddings.npz`.
+- `jsonl(path)`, `broken_count(name, ids, rated, broken, refused)` (None when some pages were never rated), `main()`.
+- `link_coverage(page, links)`: on-topic check, the share of a brief's link labels in the page's visible text (comments, head, style, script excluded). Path 2 trial gate; baselines in `quality/path2_criteria.md`.
+
 **`src/contact_sheet.py`**: tile images, one row per id, one column per `--col "Label=path/{id}.png"`. CLI `--out --col [--ids]`. `main()`.
 
 ### Broken rating
@@ -162,6 +169,7 @@ Design2Code (484 human pages)
 | `test_render.py` | `src.render` (Playwright) |
 | `test_score.py` | `src.score` |
 | `test_blind_rating.py` | `src.blind_rating` |
+| `test_validity.py` | `src.validity` broken count and link coverage |
 | `sample_ideas.jsonl`, `sample_pages.jsonl` | fixtures nothing references |
 
 No tests: `embed`, `contact_sheet`, `make_quality_review`, `sample_handcheck`, `score_handcheck`, `calibrate_raters`.
@@ -173,13 +181,15 @@ No tests: `embed`, `contact_sheet`, `make_quality_review`, `sample_handcheck`, `
 | `configs/sonnet.yaml` | `claude-sonnet-5-5`, max_tokens 32000, API defaults | `src.generate_claude`, `run_sonnet.sh` | Current |
 | `configs/qwen_inst.yaml` | Qwen2.5-Coder-3B-Instruct, fp16, temp 1.0, min-p 0, 6000 tokens | `src.generate`, Qwen notebook | Current (Part 0 and Path 2 instruct arm) |
 | `configs/gemma_it.yaml` | Gemma 3 4B-it, bf16 (L4), same sampling | `src.generate`, Gemma notebook | Current |
-| `configs/qwen_base.yaml`, `gemma_pt.yaml` | Path 2 base arm, `chat: false`, all 449 Part 0 briefs | nothing yet | Crash until `prompts/base.txt` exists |
+| `configs/qwen_base.yaml`, `gemma_pt.yaml` | Path 2 base arm, `chat: false`, all 449 Part 0 briefs | `src.generate`, `path2_base` notebook | Ready, not run yet |
+| `configs/qwen_inst_baseprompt.yaml`, `gemma_it_baseprompt.yaml` | Path 2 format control: instruct model, base prompt, `chat: false` | `src.generate`, `path2_base` notebook | Ready, not run yet |
 | `configs/briefs_llama.yaml` | Llama writer config and the banned `layout_words` list | all brief writers (for the word list), tests | Current as the word list |
 | `prompts/instruct.txt` | page-generation prompt | all three generators | Current |
 | `prompts/brief_from_page.txt` | brief prompt from page text | brief writers | Current |
 | `prompts/brief_from_idea.txt` | brief prompt from a WebSight idea | Path 3 | Not used yet |
-| `prompts/base.txt` | base-model prompt | Path 2 base configs | **Missing** |
+| `prompts/base.txt` | base-model prompt: `<!DOCTYPE html>`, the brief and the instruct prompt's rules in an HTML comment, then `<html>` for the model to continue | Path 2 base configs | Current (reviewed 2026-11-18) |
 | `notebooks/part0_qwen.ipynb`, `part0_gemma.ipynb` | Colab runners | you | Current. Bug: cell 8 uses `pathlib` without importing it |
+| `notebooks/path2_base.ipynb` | Colab runner for the Path 2 base and format-control arms, one notebook for all four configs (`CONFIG` in cell 1) | you | Current |
 | `notebooks/generate.ipynb` | old runner | nothing | Orphaned; its cell 6 skips the trial stages |
 | `scripts/run_sonnet.sh` | Sonnet stages 50, 150, full | you | Current |
 | `.claude/skills/verify-pipeline/` | `verify.sh doctor\|run\|clean`, `features/*.md` recipes | agents | Current, gitignored |
@@ -220,6 +230,7 @@ Formats used across the data:
 | `renders/human/` | human renders, 452 pages (449 Part 0 + v3-only); always pass `--ids` | `render` | `embed`, `score` |
 | `renders/<model>_batch<N>/` | v4 renders + `embeddings.npz` | `render`, `embed` | `score` |
 | `renders/v4_*_scores.txt` | v4 score outputs (stage 50, stage 150, Sonnet full, stage 150 broken-free, full run of all six sets with repeat checks) | `score` | progress report |
+| `renders/v4_validity.txt` | validity summary per set (render failures, cut-offs, refusals, broken, Vendi) | `validity` | progress report |
 | `renders/exclude_refused.json` | Sonnet's refused page 2293 | by hand | `score --exclude` |
 | `renders/v4_blind/` | v4 broken rating: `pages/`, `key.json`, `RUBRIC.md`, `chunks.json`, `ids.txt`, `raters.txt`, `rater{1,2}.jsonl` (+ `_cNN` chunks), `verdict_pack/`, `verdicts.txt`, `broken.json`, `exclude_<set>.json` | `blind_rating`, rater agents | `score --exclude` |
 | `renders/v4_blind_rest/` | broken rating of human and both Qwen batches on the other 299 briefs: same files as `v4_blind/`, plus `broken_449_human_qwen.json` (both ratings joined) and `exclude449_qwen_b{1,2}.json` | `blind_rating`, rater agents | `score --exclude` |
@@ -241,6 +252,7 @@ Formats used across the data:
 | `quality/README.md` | human-page rubric: professional, dated, broken; refusal rule | Example fields still "(to fill in)" |
 | `quality/rater_A.csv`, `rater_B.csv` | `order, id, folder, shared, label, notes`, 257 rows each, 30 shared | A done, B blank |
 | `quality/rater_calibration.md` | Sonnet-vs-Opus rater calibration write-up | Current |
+| `quality/path2_criteria.md` | Path 2 pre-registration: arms, trial gates, broken-rating scope, decision rules, outcomes | Fixed 2026-11-18; changes only as dated notes |
 
 ## 6. Gotchas
 
@@ -259,4 +271,6 @@ This part goes stale. Check the folders before trusting it.
 - Broken rating: stage 150 for all seven sets in `renders/v4_blind/`; the other 299 briefs for human and both Qwen batches in `renders/v4_blind_rest/` (`broken_449_human_qwen.json` joins both). Broken-free scores: `renders/v4_stage150_brokenfree.txt`, `renders/v4_full_qwen_brokenfree.txt`.
 - Rater calibration done: `quality/rater_calibration.md`.
 - Human quality rating: rater A done, rater B not started.
-- Not started: validity summary, brief-checklist check, `prompts/base.txt` (Path 2 base arm), Path 1, Path 3.
+- Validity summary per set: `renders/v4_validity.txt` (2026-11-18).
+- Path 2 base arm: `prompts/base.txt` written, `generate.py` handles base pages; Colab notebook `notebooks/path2_base.ipynb` ready; no base pages yet (2026-11-18).
+- Not started: brief-checklist check, Path 1, Path 3.

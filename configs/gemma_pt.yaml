@@ -5,7 +5,9 @@ dtype: bfloat16           # vLLM refuses fp16 for Gemma 3. Run on an L4 or A100,
 max_model_len: 8192       # caps memory on the GPU
 briefs: briefs/design2code_v4.jsonl
 audit: briefs/design2code_v4_audit.csv   # only pages with in_part0 = y
-prompt_template: prompts/base.txt   # not written yet
+prompt_template: prompts/base.txt
+llm_kwargs:
+  limit_mm_per_prompt: {image: 0}   # Gemma 3 is multimodal; text only frees the vision memory
 chat: false
 temperature: 1.0
 min_p: 0.0
