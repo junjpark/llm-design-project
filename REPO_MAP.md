@@ -9,7 +9,7 @@ Every command, function, config, and data file in this repo: what it does, what 
 - `data/` is gitignored and lives in the shared Google Drive. Nothing in it can be restored from git.
 - `.env` holds `ANTHROPIC_API_KEY`. Never print, paste, or commit it.
 - Anything that sends to the Anthropic API costs money: `src.generate_claude`, `src.api_briefs`, `scripts/run_sonnet.sh`. Each prints an estimate and asks first; do not pass `--yes` without the owner's go-ahead.
-- Tests are scripts with asserts, not pytest: `.venv/bin/python -m tests.test_<name>`. All 10 pass.
+- Tests are scripts with asserts, not pytest: `.venv/bin/python -m tests.test_<name>`. All 11 pass.
 
 ## 1. The pipeline in one picture
 
@@ -41,6 +41,7 @@ Design2Code (484 human pages)
 | Render the human pages | `.venv/bin/python -m src.render --pages data/design2code --out data/renders/human --part0` | |
 | Embed a render folder | `HF_HUB_OFFLINE=1 .venv/bin/python -m src.embed --renders data/renders/sonnet_batch1` | Writes `embeddings.npz` in that folder. |
 | Score sets against human | `.venv/bin/python -m src.score --set human=data/renders/human --set sonnet_b1=data/renders/sonnet_batch1 --ids <ids>` | First `--set` is the reference. Always pass `--ids`: `human` holds extra pages. |
+| Check the Path 2 trial gates | `.venv/bin/python -m src.path2_gates --stage 20` | After rendering each arm into `data/renders/<arm>_batch1`. |
 | See validity next to diversity per set | `.venv/bin/python -m src.validity > data/renders/v4_validity.txt` | Render failures, cut-offs, refusals, broken rate and Vendi per set, on 150 and 449 briefs. |
 | Score without broken pages | add `--exclude data/renders/v4_blind/exclude_sonnet_b1.json` | Drops each listed brief from every set. |
 | Look at pages side by side | `.venv/bin/python -m src.contact_sheet --out sheet.png --col "Human=data/renders/human/{id}_wf.png" --col "Sonnet=data/renders/sonnet_batch1/{id}_wf.png" --ids a,b` | One row per id. |
@@ -143,6 +144,9 @@ Design2Code (484 human pages)
 - `jsonl(path)`, `broken_count(name, ids, rated, broken, refused)` (None when some pages were never rated), `main()`.
 - `link_coverage(page, links)`: on-topic check, the share of a brief's link labels in the page's visible text (comments, head, style, script excluded). Path 2 trial gate; baselines in `quality/path2_criteria.md`.
 
+**`src/path2_gates.py`**: Path 2 trial gates 1 to 3 (`quality/path2_criteria.md`) for the four base-prompt arms at one stage. CLI `python -m src.path2_gates --stage N [--batch 1]`; render each arm first. Never computes diversity.
+- `mechanics_ok(prompt, page, finish)`: gate 1 for one page. `jsonl(path)`, `main()`.
+
 **`src/contact_sheet.py`**: tile images, one row per id, one column per `--col "Label=path/{id}.png"`. CLI `--out --col [--ids]`. `main()`.
 
 ### Broken rating
@@ -170,6 +174,7 @@ Design2Code (484 human pages)
 | `test_score.py` | `src.score` |
 | `test_blind_rating.py` | `src.blind_rating` |
 | `test_validity.py` | `src.validity` broken count and link coverage |
+| `test_path2_gates.py` | `src.path2_gates` gate 1 page check |
 | `sample_ideas.jsonl`, `sample_pages.jsonl` | fixtures nothing references |
 
 No tests: `embed`, `contact_sheet`, `make_quality_review`, `sample_handcheck`, `score_handcheck`, `calibrate_raters`.

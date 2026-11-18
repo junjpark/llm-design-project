@@ -100,3 +100,7 @@ Secondary: each arm against human, on the briefs both have valid. If base is lev
 | --- | --- | --- | --- | --- |
 | 2026-11-18 | `qwen_base` | 5 | 1, mechanics | Pass. 5 / 5 start with the prompt and stop at one `</html>`; 0 cut off; 4 / 5 show content (4260 empty body, a model result). |
 | 2026-11-18 | `gemma_pt` | 5 | 1, mechanics | Pass. 5 / 5 start with the prompt and stop at one `</html>`; 0 cut off; 5 / 5 show content. |
+| 2026-11-18 | `qwen_inst_baseprompt` | 5 | 1, mechanics | Pass. 5 / 5 start with the prompt; 4 stopped at one `</html>`; page 1895 cut off at 6,000 tokens in a loop repeating the same CSS rules (a model result for gate 2 and the broken rating); 0 render errors. |
+| 2026-11-18 | `gemma_it_baseprompt` | 5 | 1, mechanics | Pass. 5 / 5 start with the prompt and stop at one `</html>`; 0 cut off; 5 / 5 show content. |
+
+From here on, gates are checked with `python -m src.path2_gates --stage N`.
