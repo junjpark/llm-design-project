@@ -92,4 +92,11 @@ Secondary: each arm against human, on the briefs both have valid. If base is lev
 
 ## Changes after this was written
 
-None yet.
+- **2026-11-18, gate 1 wording clarified (no rule changed).** Gate 1 checks the code: the prompt is glued on, generation stops at one `</html>`, and the renderer handles every page without crashing. "All 5 render" means the renderer ran without error, not that every page shows content. A page the model wrote empty or blank is a model result: it counts toward gate 2's non-blank rate and the broken rating, not as a gate 1 failure. Clarified after stage 5, when Qwen base page 4260 came out as a full stylesheet with an empty `<body>` and rendered blank; the renderer reported it correctly. Decided by the user before any later stage ran.
+
+## Gate log
+
+| Date | Arm | Stage | Gate | Result |
+| --- | --- | --- | --- | --- |
+| 2026-11-18 | `qwen_base` | 5 | 1, mechanics | Pass. 5 / 5 start with the prompt and stop at one `</html>`; 0 cut off; 4 / 5 show content (4260 empty body, a model result). |
+| 2026-11-18 | `gemma_pt` | 5 | 1, mechanics | Pass. 5 / 5 start with the prompt and stop at one `</html>`; 0 cut off; 5 / 5 show content. |
