@@ -4,8 +4,9 @@ Usage: python -m src.path2_gates --stage 20 [--batch 1]
 Render each arm first: python -m src.render --pages data/outputs/<arm>/batch1 --out data/renders/<arm>_batch1
 
 Per arm, on the stage's briefs (the first N of src.generate.trial_order):
-	gate 1, mechanics   every page starts with its prompt; every page that stopped normally ends at one </html>
-	                    with no second document; the renderer ran on every page without an error
+	gate 1, mechanics   every page starts with its prompt, holds one document, and ends at its </html> if it has
+	                    one; the renderer ran on every page without an error. vLLM reports finish_reason "stop" both
+	                    for the </html> stop and for the model ending on its own, so a page may stop without </html>
 	gate 2, format      at least 80% of pages render non-blank, at most 10% cut off at the token cap
 	gate 3, on topic    mean link coverage at least half that of the same model's instruct pages on the same briefs
 It never computes a diversity number: the criteria keep diversity out of the trials."""
@@ -17,14 +18,12 @@ from src.validity import link_coverage
 ARMS = {"qwen_base": "qwen_inst", "qwen_inst_baseprompt": "qwen_inst", "gemma_pt": "gemma_it", "gemma_it_baseprompt": "gemma_it"}
 
 
-def mechanics_ok(prompt, page, finish):
-	"""Gate 1 for one page: it starts with its prompt and, if it stopped normally, ends at its only </html>."""
-	if not page.startswith(prompt):
-		return False
-	if finish != "stop":
-		return True  # cut off: no </html> to check; gate 2 counts it
+def mechanics_ok(prompt, page):
+	"""Gate 1 for one page: it starts with its prompt, holds one document, and ends at its </html> if it has one.
+	A page without </html> was cut off or ended by the model; that is a model result for gate 2 and the raters."""
 	low = page.lower()
-	return low.rstrip().endswith("</html>") and low.count("</html>") == 1 and low.count("<!doctype") == 1
+	ends = low.count("</html>") == 0 or (low.count("</html>") == 1 and low.rstrip().endswith("</html>"))
+	return page.startswith(prompt) and low.count("<!doctype") == 1 and ends
 
 
 def jsonl(path):
@@ -53,8 +52,7 @@ def main():
 			continue
 		template = pathlib.Path(cfg["prompt_template"]).read_text()
 		n = len(briefs)
-		mech = sum(mechanics_ok(template.replace("{brief}", brief_text(b)), (out / f"{b['id']}.html").read_text(),
-			gen[b["id"]]["finish_reason"]) for b in briefs)
+		mech = sum(mechanics_ok(template.replace("{brief}", brief_text(b)), (out / f"{b['id']}.html").read_text()) for b in briefs)
 		errors = sum(ren[b["id"]]["error"] is not None for b in briefs)
 		shown = sum(ren[b["id"]]["ok"] and not ren[b["id"]]["blank"] for b in briefs)
 		cut = sum(gen[b["id"]]["finish_reason"] == "length" for b in briefs)

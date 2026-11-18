@@ -94,6 +94,22 @@ Secondary: each arm against human, on the briefs both have valid. If base is lev
 
 - **2026-11-18, gate 1 wording clarified (no rule changed).** Gate 1 checks the code: the prompt is glued on, generation stops at one `</html>`, and the renderer handles every page without crashing. "All 5 render" means the renderer ran without error, not that every page shows content. A page the model wrote empty or blank is a model result: it counts toward gate 2's non-blank rate and the broken rating, not as a gate 1 failure. Clarified after stage 5, when Qwen base page 4260 came out as a full stylesheet with an empty `<body>` and rendered blank; the renderer reported it correctly. Decided by the user before any later stage ran.
 
+- **2026-11-18, gate 1 checker corrected (no rule changed).** vLLM reports `finish_reason` "stop" both when generation hits the `</html>` stop and when the model ends on its own. The first version of `src/path2_gates.py` assumed every "stop" page ends at `</html>`, so at stage 20 it failed Qwen base pages 8659 and 14919. Both start with the prompt and hold one document; the model drifted into gibberish (mixed Japanese text in one, code-like noise in the other) and then ended without `</html>`. The code worked, so this is not a gate 1 failure. Gate 1 now requires: the page starts with its prompt, holds one document, and ends at its `</html>` if it has one. Those two pages are model results and go to the broken rating. Agreed with the user before stage 50.
+- **2026-11-18, gate 2 missed by both base arms at stage 20, recorded as a base-model result, no prompt change.** Qwen base had 3 of 20 pages cut off at the 6,000-token cap (15%) and Gemma pt 4 of 20 (20%), against a limit of 10%. Both format-control arms passed (1 of 20 and 0 of 20). What the 7 cut-off pages are:
+  - 5 are long pages still being written (big tables, long stylesheets, long text). They are not loops: 70% to 95% of their lines are distinct.
+  - 1 (Qwen base 10676) is 6,000 `<|fim_pad|>` tokens, Qwen-Coder base emitting a filler special token.
+  - 1 (Gemma pt 7331) is padded with long, rambling HTML comments.
+
+  Base models write longer pages: median tokens per page are 2,059 for Qwen base and 1,450 for Gemma pt, against 986 and 945 for the instruct models and 668 to 990 for the format-control arms on the same prompt.
+
+  Why this cannot be fixed within the rules:
+  - The only remedy gate 2 allows is one prompt revision aimed at format. These pages are HTML; the format works. The same prompt gives instruct-length pages when an instruct model reads it, so the prompt is not the cause.
+  - Asking for a shorter page would change what the base model writes, not how it is asked. That is tuning one arm's output, which the criteria forbid, and it would also change the format-control arm, which shares the prompt.
+  - Raising the token cap would break the matched settings with the instruct arm, which ran at 6,000. The cap also cannot rise much: the model's context is 8,192 tokens, and prompts take up to about 1,000.
+  - Retrying or replacing cut-off pages is forbidden: bad pages are data.
+
+  What follows: cut-off pages stay in and are counted; most still render their first part, and the raters decide whether each is broken. The 10% limit was set before any base page existed; a miss on 20 pages is a measurement of base models, not of the setup. The real risk is power: if many base pages are broken, fewer than 100 briefs may survive a broken-free comparison, and the criteria already call that result inconclusive. Gate 2 is checked again at stage 50 and reported, not acted on. Decided by the user before stage 50.
+
 ## Gate log
 
 | Date | Arm | Stage | Gate | Result |
@@ -104,3 +120,10 @@ Secondary: each arm against human, on the briefs both have valid. If base is lev
 | 2026-11-18 | `gemma_it_baseprompt` | 5 | 1, mechanics | Pass. 5 / 5 start with the prompt and stop at one `</html>`; 0 cut off; 5 / 5 show content. |
 
 From here on, gates are checked with `python -m src.path2_gates --stage N`.
+
+| Date | Arm | Stage | Gate | Result |
+| --- | --- | --- | --- | --- |
+| 2026-11-18 | `qwen_base` | 20 | 1, 2, 3 | Gate 1 pass (after the checker correction above; 8659 and 14919 ended without `</html>`). Gate 2 **missed**: 19 / 20 non-blank, 3 / 20 cut off (15%). Gate 3 pass: coverage 0.39 against instruct 0.72 (54%). |
+| 2026-11-18 | `qwen_inst_baseprompt` | 20 | 1, 2, 3 | Pass. 20 / 20 non-blank, 1 cut off (5%). Coverage 0.76 against 0.72. |
+| 2026-11-18 | `gemma_pt` | 20 | 1, 2, 3 | Gate 1 pass. Gate 2 **missed**: 20 / 20 non-blank, 4 / 20 cut off (20%). Gate 3 pass: coverage 0.53 against instruct 0.99 (54%). |
+| 2026-11-18 | `gemma_it_baseprompt` | 20 | 1, 2, 3 | Pass. 20 / 20 non-blank, 0 cut off. Coverage 0.89 against 0.99. |
