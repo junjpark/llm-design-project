@@ -89,6 +89,7 @@ Secondary: each arm against human, on the briefs both have valid. If base is lev
 - One base-prompt wording. A different wording could change the base arms; the format control means it affects both of them alike.
 - Post-training is one step here. Path 2 cannot say whether supervised fine-tuning or preference tuning is responsible.
 - Two small models (3B and 4B). Larger models may behave differently.
+- Content fidelity is described, not controlled. Base pages often leave their brief (see the 2026-11-18 note below); their layouts still count.
 
 ## Changes after this was written
 
@@ -109,6 +110,13 @@ Secondary: each arm against human, on the briefs both have valid. If base is lev
   - Retrying or replacing cut-off pages is forbidden: bad pages are data.
 
   What follows: cut-off pages stay in and are counted; most still render their first part, and the raters decide whether each is broken. The 10% limit was set before any base page existed; a miss on 20 pages is a measurement of base models, not of the setup. The real risk is power: if many base pages are broken, fewer than 100 briefs may survive a broken-free comparison, and the criteria already call that result inconclusive. Gate 2 is checked again at stage 50 and reported, not acted on. Decided by the user before stage 50.
+
+- **2026-11-18, brokenness stays layout only; content fidelity is reported, not filtered (no rule changed).** At stage 20 many base pages had a plausible layout but left out much of their brief, for example Gemma pt page 16903 (a list of other towns instead of the brief's tagline and sign-up invitation; link coverage 0.19). Pages under 0.5 link coverage on the 20 stage briefs: human 0, Qwen instruct 5, Qwen format control 4, Qwen base 13, Gemma instruct 0, Gemma format control 2, Gemma pt 8. The broken rubric judges layout, not content, so raters will likely pass such pages. Decided by the user before stage 50 and before any diversity number:
+  - Brokenness keeps the Part 0 rubric and raters, unchanged, so Part 0 and Path 2 are judged alike. The research question is about layout, and diversity is measured on wireframes, which hide all text.
+  - Content fidelity is reported, never used to drop pages: mean link coverage for every set, Part 0 and Path 2, next to the validity numbers (`src/validity.py`, "On brief" column). A content filter only in Path 2 would break consistency with Part 0, where it was not used.
+  - An on-brief sensitivity check (dropping briefs under 0.5 coverage) was considered and not adopted. If one is ever run, it must be labelled as added after results.
+  - So if a base arm comes out more varied than its format control, the report must say how often that arm's pages left their brief, since off-brief pages can add layout variety that the brief did not ask for.
+  - Brokenness in these small models cannot be reduced within the design: that would take retrying pages, larger models, or a better prompt, and all three are ruled out.
 
 ## Gate log
 

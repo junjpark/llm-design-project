@@ -12,6 +12,8 @@ Per set and sample:
 	refused     the model refused (finish_reason "refusal"); counts as broken (quality/README.md)
 	broken      flagged by both raters, plus the one-rater flags the user kept (broken.json), plus refused
 	valid       share of pages not broken
+	on brief    mean link coverage (link_coverage below): content fidelity, reported, never used to drop pages;
+	            brokenness is layout only (quality/path2_criteria.md, 2026-11-18)
 	Vendi       on all pages of the same briefs, so every row puts validity and diversity side by side
 Vendi differences only; their intervals and p-values are in v4_stage150_scores.txt and v4_full_scores.txt."""
 import csv, json
@@ -77,11 +79,12 @@ def main():
 		rated |= {tuple(v) for v in json.load(open(d + "/key.json")).values()}
 		broken |= {tuple(v) for v in json.load(open(d + "/broken.json"))["broken"]}
 	assert broken <= rated
+	links = {b["id"]: b["links"] for b in map(json.loads, open("briefs/design2code_v4.jsonl"))}
 	for title, ids in [("First 150 briefs (stage 150): all seven sets rated", stage),
 			("All 449 Part 0 briefs: human and Qwen rated, Sonnet and Gemma only on the first 150", part0)]:
 		print(f"## {title}\n")
-		print("| Set | Pages | No render | Cut off | Refused | Broken | Valid | Vendi | vs human |")
-		print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+		print("| Set | Pages | No render | Cut off | Refused | Broken | Valid | On brief | Vendi | vs human |")
+		print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
 		human = None
 		for name, (renders, outputs) in SETS.items():
 			ren = jsonl(renders + "/render.jsonl")
@@ -91,10 +94,12 @@ def main():
 			b = broken_count(name, ids, rated, broken, refused)
 			v = vendi(load(renders, ids))
 			human = v if human is None else human
+			html = outputs or "data/design2code"
+			cov = [c for i in ids if (c := link_coverage(open(f"{html}/{i}.html", errors="replace").read(), links[i])) is not None]
 			print(f"| {name} | {len(ids)} | {sum(not ren[i]['ok'] or ren[i]['blank'] for i in ids)} | "
 				f"{fin.count('length')} | {len(refused)} | "
 				+ ("-" if b is None else f"{b} ({b / len(ids):.0%})") + " | "
-				+ ("-" if b is None else f"{1 - b / len(ids):.0%}") + f" | {v:.3f} | "
+				+ ("-" if b is None else f"{1 - b / len(ids):.0%}") + f" | {sum(cov) / len(cov):.2f} | {v:.3f} | "
 				+ ("" if name == "human" else f"{v - human:+.3f}") + " |")
 		print()
 

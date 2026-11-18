@@ -42,7 +42,7 @@ Design2Code (484 human pages)
 | Embed a render folder | `HF_HUB_OFFLINE=1 .venv/bin/python -m src.embed --renders data/renders/sonnet_batch1` | Writes `embeddings.npz` in that folder. |
 | Score sets against human | `.venv/bin/python -m src.score --set human=data/renders/human --set sonnet_b1=data/renders/sonnet_batch1 --ids <ids>` | First `--set` is the reference. Always pass `--ids`: `human` holds extra pages. |
 | Check the Path 2 trial gates | `.venv/bin/python -m src.path2_gates --stage 20` | After rendering each arm into `data/renders/<arm>_batch1`. |
-| See validity next to diversity per set | `.venv/bin/python -m src.validity > data/renders/v4_validity.txt` | Render failures, cut-offs, refusals, broken rate and Vendi per set, on 150 and 449 briefs. |
+| See validity next to diversity per set | `.venv/bin/python -m src.validity > data/renders/v4_validity.txt` | Render failures, cut-offs, refusals, broken rate, on-brief (link coverage) and Vendi per set, on 150 and 449 briefs. |
 | Score without broken pages | add `--exclude data/renders/v4_blind/exclude_sonnet_b1.json` | Drops each listed brief from every set. |
 | Look at pages side by side | `.venv/bin/python -m src.contact_sheet --out sheet.png --col "Human=data/renders/human/{id}_wf.png" --col "Sonnet=data/renders/sonnet_batch1/{id}_wf.png" --ids a,b` | One row per id. |
 | Set up a blind broken rating | `.venv/bin/python -m src.blind_rating build --out DIR --ids <ids> --set human=data/renders/human --set sonnet_b1=...` | Same ids for every set. Writes `pages/NNN.png`, `key.json`, `RUBRIC.md`, `chunks.json`. |
@@ -142,7 +142,7 @@ Design2Code (484 human pages)
 
 **`src/validity.py`**: validity next to diversity per v4 set (the plan's "never report diversity without validity"). CLI `python -m src.validity`, prints a markdown table for the first 150 briefs (all seven sets rated) and all 449 (human and Qwen rated). Reads `render.jsonl`, the generators' `pages.jsonl`, both blind ratings' `key.json` and `broken.json`, `embeddings.npz`.
 - `jsonl(path)`, `broken_count(name, ids, rated, broken, refused)` (None when some pages were never rated), `main()`.
-- `link_coverage(page, links)`: on-topic check, the share of a brief's link labels in the page's visible text (comments, head, style, script excluded). Path 2 trial gate; baselines in `quality/path2_criteria.md`.
+- `link_coverage(page, links)`: on-topic check, the share of a brief's link labels in the page's visible text (comments, head, style, script excluded). Path 2 trial gate 3 and the "On brief" column; reported, never used to drop pages (brokenness is layout only).
 
 **`src/path2_gates.py`**: Path 2 trial gates 1 to 3 (`quality/path2_criteria.md`) for the four base-prompt arms at one stage. CLI `python -m src.path2_gates --stage N [--batch 1]`; render each arm first. Never computes diversity.
 - `mechanics_ok(prompt, page, finish)`: gate 1 for one page. `jsonl(path)`, `main()`.
