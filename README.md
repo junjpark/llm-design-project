@@ -44,10 +44,19 @@ Scores are always compared at the same number of pages and reported per dimensio
 
 **Question:** Does the model reuse one template regardless of content, or adapt to content within a narrow range?
 
-- **Pages:** ~75 prompts (stratified by page type) × 8 samples each, default settings.
-- **Measure:** compare how alike same-prompt pages are (W, *intra-prompt*) with how alike different-prompt pages are (A, *inter-prompt*). Content sensitivity = (W − A) / (1 − A).
+- **Pages:** 100 prompts × 5 samples each, default settings. The 100 are drawn at random (fixed seed) from the audited prompts, and the same 100 are used for every set in Studies 2 and 3.
+- **Measure:** compare how alike same-prompt pages are (W, *intra-prompt*) with how alike different-prompt pages are (A, *inter-prompt*). Content sensitivity = (W − A) / (1 − A). W and A always come from the same set of pages; Study 1 pages are never mixed in.
   - Near 0: the design ignores content, one template plus noise.
   - Near 1: the content fully determines the design.
+- **Which pages each number uses** (per model, per dimension):
+
+  | Number | Pages |
+  | --- | --- |
+  | W | every same-prompt pair among the set's 500 pages (10 pairs per prompt) |
+  | A | every different-prompt pair among the same 500 pages (25 pairs per pair of prompts) |
+  | Vendi, % of human | 1 page per prompt (100 pages), to match the human set's 1 page per prompt |
+
+  *Considered:* computing A on 1 page per prompt (100 pages) instead of all 500. Rejected because the 500 pages already exist for W, so it adds no generation, rendering or embedding; every pair of prompts gets equal weight; and the average is less noisy and doesn't depend on which sample is picked.
 - **Human comparison:** humans have one page per prompt, so use content–design coupling instead: do pages with similar content get similar designs? Computed on the Study 1 pages, for humans and models alike.
 - **Result looks like:** "Colors adapt to content, layouts don't."
 
@@ -57,12 +66,14 @@ Scores are always compared at the same number of pages and reported per dimensio
 
 | Lever | Levels | Pages |
 | --- | --- | --- |
-| Temperature | 3 values, top_p = 1 | the Study 2 prompts × 8 samples |
-| top_p | 3 values, default temperature | the Study 2 prompts × 8 samples |
-| Prompt specificity | 1 sentence · key content as a list · full content | all 484 prompts × 1 sample |
+| Temperature | 3 values, top_p = 1 | the Study 2 prompts × 5 samples |
+| top_p | 3 values, default temperature | the Study 2 prompts × 5 samples |
+| Prompt specificity | 1 sentence · key content as a list · full content | the Study 2 prompts × 5 samples |
 
-- **Measure:** the Study 1 and Study 2 metrics again, at each level.
+- **Measure:** at each level, Vendi as a percentage of human (one sample per prompt vs the human pages for the same 100 prompts) and content sensitivity.
+- One level of each lever is the Study 2 setup (default temperature, default top_p, full content), so those pages are reused. Prompt specificity needs two new prompt sets, the 1-sentence and list versions, audited for design words like the full ones.
 - Temperature and top_p are varied separately, not crossed, since both control randomness. Models that don't allow these settings skip those rows.
+- Shorter prompts carry less content to adapt to, so content sensitivity may drop at 1 sentence for that reason alone. Models are compared with each other at the same level.
 - **Result looks like:** "Raising temperature adds variation between samples but not between contents; shorter prompts don't increase diversity."
 
 ## Making sure the scores are trustworthy
@@ -80,8 +91,9 @@ These checks run once, before the studies.
 2. Build the rendering and feature pipeline
 3. Run the validity checks
 4. Study 1
-5. Study 2
-6. Study 3
+5. Study 2, one model first, to check 100 × 5 is precise enough
+6. Study 2, the other models
+7. Study 3
 
 ## Repo
 
