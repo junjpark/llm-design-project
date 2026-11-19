@@ -1,0 +1,95 @@
+# Style diversity methods
+
+**Status: draft, 2026-11-19.** This doc supersedes `quality/style_track.md` (draft of 2026-11-18). It becomes fixed when both partners approve it, before anyone computes a style diversity number. Every item here is decided.
+
+Part 0 found AI pages less varied than human pages in layout. This track asks the same question for each design component on its own: color, typography, layout, interaction, and decoration. Each component gets its own Vendi score, and layout gets two. Part 0 stays the main result, and no score is merged with another.
+
+## Pages
+
+- **Prompt.** Every Sonnet, Qwen, and Gemma page is generated again with `prompts/instruct.txt`, which now lets models use any font:
+
+	```
+	Write the whole page as a single HTML file. Put all CSS in one <style> element and any JavaScript in a <script> element. Do not link to stylesheets, scripts, or images from anywhere else. For every image, use src="rick.jpg". You may use any fonts you like.
+	```
+
+	The prompt names no font or font service, says nothing about how to load a font, and sets no page-height limit. Two adversarial reviews rejected stricter wordings. One could be read as permission to load a CSS framework. The other banned inline `style=""` attributes, which appear on 24% of Sonnet, 10% of Qwen, and 18% of Gemma pages today.
+- **Pilot.** Before the full run, generate 60 batch-1 briefs per model and compare them with the old-prompt pages on the same briefs. The pilot passes if the inline-style rate stays within about 5 points, external assets other than font links stay near 0, the render-ok rate does not drop, and layout and color Vendi move no more than old batches 1 and 2 differ. The share of pages that declare a non-system font should rise.
+- **Violation check.** A script flags every `<link rel=stylesheet>`, `@import`, and `<script src>`. A link to a font service whose CSS holds only `@font-face` rules is allowed. A page with anything else, such as a CSS framework or an icon-font kit, is generated again once and counts as broken if it fails again.
+- **Broken ratings.** The new pages get their own broken ratings, used as in Part 0.
+- **Rendering.** `src/render.py` keeps its rules: no network access, and `rick.jpg` for every image.
+- **Unchanged.** Part 0's results stay as computed on the old pages. Path 2 and `prompts/base.txt` stay as they are. Human links stay as Design2Code saved them, without `href`. No measure uses the browser's default link style.
+
+## Color
+
+- **Source.** Color comes from a full-page screenshot, cut at the smaller of the page height and 3292 px, the height of the tallest human page. The cap cuts no human page. It removes the runaway tails of AI pages, which are mostly blue placeholders and plain black text. On a long but sound page, the cap changes the histogram by at most 0.03 (L1), while two human pages differ by a median 0.43.
+- **Mask.** Drop the pixels that are media gray `#8a8a8a` on a wireframe of the same rows, plus the pure-blue placeholder pixels. Padding that the page's CSS sets stays. A full-page screenshot has none of the white rows that the old 2048 px clip added.
+- **Feature.** Each page is the distribution of its remaining pixels in CIELAB, stored as quantile vectors along fixed random directions, with one seed for all pages.
+- **Score.** The score is Vendi on an RBF kernel of the sliced-Wasserstein distance d between every pair of pages, k = exp(−d²/(2σ²)). Close colors, such as navy and a lighter navy, count as close.
+	- σ is the median human-to-human distance, computed once and used for every set.
+	- Results are also reported at 0.5σ and 2σ, and a finding must hold at all three. A small σ counts differences in shade. A large σ counts only differences in broad color scheme.
+	- The check measure is the mean sliced-Wasserstein distance over pairs, which does not depend on σ.
+	- `src/score.py` needs a σ option for `vendi`, a mean-distance check, and a `--sigma` override.
+- **Color roles.** Computed styles over the full page give text color and background color (each weighted by area), border colors, gradient stops, button colors, and the contrast of text against its background (the WCAG ratio). Link colors are left out.
+
+## Typography
+
+- **Source.** Playwright reads the computed styles of every visible text run on the loaded page. No screenshot is used. Each run is weighted by its painted text area, the width times the height of its letters.
+- **Font.** The font is the designer's declared choice, meaning the first family in the computed `font-family` stack, whether or not the file loads. The rendered font is ignored.
+	- Names are lowercased, with quotes, hyphens, and spaces removed. `-apple-system` and `BlinkMacSystemFont` become `system-ui`. Bare `Times` and `monospace` mean that no font was set. Icon fonts are dropped.
+	- Fonts are compared by how they look. Each family's look is its Google Fonts tag scores (0 to 100) from `tags/all/families.csv` in the `google/fonts` repo. The tags cover shapes such as Sans/Humanist and Script/Handwritten, and 20 moods such as Calm and Playful. A Sonnet agent later tags the families that Google Fonts lacks.
+- **Other features.** Each run also records size, weight (light, regular, medium, semibold, or bold), italic, uppercase from `text-transform` only, letter-spacing and line-height in em, small caps, `font-stretch`, and underline.
+- **Underline.** An underline counts only when the page's CSS sets it. Before extraction, insert `:where(a){text-decoration:none}` as the first style rule. It removes the browser's default link underline and loses to any rule the page sets. A test on 2026-11-19 confirmed this.
+- **Score.** Vendi and mean pair distance run on the feature vector. The type-scale sheet image is for the demo only.
+
+## Layout
+
+- **Source.** The source is the 1280 × 2048 wireframe from `src/render.py`, rendered from the new pages.
+- **Score.** Part 0's method applies: Vendi and mean pair distance on the DINOv2-small class token.
+- **Cross-check.** A CLIP model gets the same scoring on the same wireframes. The model is UIClip (`biglab/uiclip_jitteredwebsites-2-224-paraphrased`), which was trained on web pages.
+- **Structure score.** A second, separate score detects the named parts of a page from element positions after layout, over the full page. The features are navigation position, hero, number of columns, card grid, sidebar, and footer. Each feature must match a 40-page hand check on at least 34 pages, or it is dropped. DINOv2 sees two pages with the same template but different spacing as different, and the structure score sees them as the same, so it shows whether AI pages share one template. Its score is never merged with the DINOv2 score.
+- **Alignment.** Text alignment is recorded per text run and reported per set, but it is not scored, because the wireframe already shows where text sits.
+
+## Interaction
+
+- **Source.** Playwright reads the page's style rules from `document.styleSheets`. A feature counts only if one of its rules matches an element on the page.
+- **Feature.** Each page gets one yes-or-no entry each for `:hover` rules, `:focus` rules, transitions or animations, and `@media` queries. These change what a visitor experiences, so this score counts toward the design claims.
+- **Score.** Vendi and mean pair distance run on that vector.
+- **Reported, not scored.** CSS variables and `display: grid` change how the code is written, not what a visitor sees.
+
+Share of Part 0 pages whose raw HTML contains each feature (batch 1, old prompt, text search):
+
+| Feature | Human | Sonnet | Qwen | Gemma |
+| --- | --- | --- | --- | --- |
+| `:hover` rules | 96% | 98% | 61% | 67% |
+| `:focus` rules | 74% | 83% | 0% | 0% |
+| Transitions or animations | 69% | 14% | 7% | 0% |
+| `@media` queries | 81% | 86% | 5% | 0% |
+| CSS variables | 22% | 82% | 0% | 0% |
+| `display: grid` | 12% | 68% | 2% | 1% |
+
+## Decoration
+
+This component carries over from the draft, with text shadow added.
+
+- **Source.** Computed styles of visible elements, each weighted by element area, give the features.
+- **Feature.** The features are corner radius, box shadow, text shadow, gradient, border, fill, and full-width bands.
+
+## Scoring rules for every component
+
+- **Vectors.** Histogram-style blocks hold the square roots of shares, scaled to unit length, and each block gets equal weight.
+- **Measures.** Vendi (q = 1) is the main measure and mean pair distance is the check. Both are paired differences from human pages. `src/score.py` gives 2,000-sample paired bootstrap intervals and a paired permutation p.
+- **Finding rule.** A finding needs both measures in the same direction, p < 0.05, both batches, and the broken-free check. Fewer than 100 briefs is inconclusive. Every result is reported.
+- **Era check.** Each claim must also hold against only the human pages rated professional.
+- **Checks before any number.** Extraction repeats exactly. A person checks the masks on 10 pages per set. Changing only a page's CSS colors moves its color vector but not its wireframe vector. Each component reports how its pair distances correlate with layout's.
+
+## Ruled out
+
+- **The type-scale sheet through DINOv2.** A sans-to-serif swap moved cosine by 0.005, less than swapping in another page's sheet (0.015 to 0.023).
+- **Font classifiers and FontCLIP.** They read the rendered face, not the designer's choice.
+- **DiDE's Voronoi palette images.** Every color gets equal area.
+- **SigLIP or CLIP on the screenshot for color.** The vector mixes color with layout and text.
+- **LayoutLMv3.** Its vector follows the words, and each human page shares its words with the matching AI pages.
+- **HTML tag counts.** They measure markup, not layout.
+- **The box-grid measure listed in `HANDOFF.md`.** It was dropped on 2026-11-19.
+
+Scratch scripts produced the numbers in this doc on 2026-11-19. Those scripts are not in the repo.
