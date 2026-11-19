@@ -6,14 +6,19 @@ Part 0 found AI pages less varied than human pages in layout. This track asks th
 
 ## Pages
 
-- **Prompt.** Every Sonnet, Qwen, and Gemma page is generated again with `prompts/instruct.txt`, which now lets models use any font:
+- **Prompt.** Every Sonnet, Qwen, and Gemma page is generated again with `prompts/instruct_v5.txt` (v5), which lets models use any font. `prompts/instruct.txt` keeps the text Part 0 used:
 
 	```
 	Write the whole page as a single HTML file. Put all CSS in one <style> element and any JavaScript in a <script> element. Do not link to stylesheets, scripts, or images from anywhere else. For every image, use src="rick.jpg". You may use any fonts you like.
 	```
 
 	The prompt names no font or font service, says nothing about how to load a font, and sets no page-height limit. Two adversarial reviews rejected stricter wordings. One could be read as permission to load a CSS framework. The other banned inline `style=""` attributes, which appear on 24% of Sonnet, 10% of Qwen, and 18% of Gemma pages today.
-- **Pilot.** Before the full run, generate 60 batch-1 briefs per model and compare them with the old-prompt pages on the same briefs. The pilot passes if the inline-style rate stays within about 5 points, external assets other than font links stay near 0, the render-ok rate does not drop, and layout and color Vendi move no more than old batches 1 and 2 differ. The share of pages that declare a non-system font should rise.
+- **Pilot.** Before the full run, generate the first 60 briefs of the trial order in batch 1 per model (`--sample 60`). The pilot uses the new pages only; no old-prompt page is used anywhere in the style track. Per model, it passes if:
+	- after one retry (violation check below), at most 1 of 60 pages still loads something other than a font stylesheet;
+	- at most 3 of 60 pages fail to render, come out blank, or are cut off at the token cap.
+
+	The share of pages with inline `style=""` attributes and the share that declare a non-system font are reported, not gated. Layout and color stability are judged later, from v5 batch 1 against batch 2 at full size, as in Part 0's repeat check. If a model fails, the run stops for a decision; any prompt change reruns the pilot, and every wording tried is reported.
+- **Stage 150.** After the pilot passes, each model generates the first 150 briefs in batch 1 and batch 2 (the stages nest, so these pages are part of the full run). Every track is then run end to end on them as a shakedown, with no human-versus-AI comparison: extraction repeats exactly, the masks are checked by hand, a CSS-colors-only edit moves color but not the wireframe, every track scores batch 1 against batch 2, and each track's correlation with layout is reported. Problems found here are fixed before the full run; no human-versus-AI number is computed until the full run.
 - **Violation check.** A script flags every `<link rel=stylesheet>`, `@import`, and `<script src>`. A link to a font service whose CSS holds only `@font-face` rules is allowed. A page with anything else, such as a CSS framework or an icon-font kit, is generated again once and counts as broken if it fails again.
 - **Broken ratings.** The new pages get their own broken ratings, used as in Part 0.
 - **Rendering.** `src/render.py` keeps its rules: no network access, and `rick.jpg` for every image.
@@ -22,7 +27,7 @@ Part 0 found AI pages less varied than human pages in layout. This track asks th
 ## Color
 
 - **Source.** Color comes from a full-page screenshot, cut at the smaller of the page height and 3292 px, the height of the tallest human page. The cap cuts no human page. It removes the runaway tails of AI pages, which are mostly blue placeholders and plain black text. On a long but sound page, the cap changes the histogram by at most 0.03 (L1), while two human pages differ by a median 0.43.
-- **Mask.** Drop the pixels that are media gray `#8a8a8a` on a wireframe of the same rows, plus the pure-blue placeholder pixels. Padding that the page's CSS sets stays. A full-page screenshot has none of the white rows that the old 2048 px clip added.
+- **Mask.** Drop only the pixels that `rick.jpg` painted, plus the boxes of `<iframe>` and `<video>` elements, which cannot load without network access. The `rick.jpg` pixels are found in the same page load: every `rick.jpg` is swapped for a color-inverted copy of the same size and the two screenshots are compared. Inverting changes every pixel the image painted and no other pixel. Every other pixel stays, including text, buttons, or blocks in the same blue as `rick.jpg`, SVG icons, embedded images, and CSS backgrounds whose image did not load. The wireframe is not used. Padding that the page's CSS sets stays. A full-page screenshot has none of the white rows that the old 2048 px clip added.
 - **Feature.** Each page is the distribution of its remaining pixels in CIELAB, stored as quantile vectors along fixed random directions, with one seed for all pages.
 - **Score.** The score is Vendi on an RBF kernel of the sliced-Wasserstein distance d between every pair of pages, k = exp(−d²/(2σ²)). Close colors, such as navy and a lighter navy, count as close.
 	- σ is the median human-to-human distance, computed once and used for every set.

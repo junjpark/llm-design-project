@@ -9,7 +9,7 @@ Every command, function, config, and data file in this repo: what it does, what 
 - `data/` is gitignored and lives in the shared Google Drive. Nothing in it can be restored from git.
 - `.env` holds `ANTHROPIC_API_KEY`. Never print, paste, or commit it.
 - Anything that sends to the Anthropic API costs money: `src.generate_claude`, `src.api_briefs`, `scripts/run_sonnet.sh`. Each prints an estimate and asks first; do not pass `--yes` without the owner's go-ahead.
-- Tests are scripts with asserts, not pytest: `.venv/bin/python -m tests.test_<name>`. All 11 pass.
+- Tests are scripts with asserts, not pytest: `.venv/bin/python -m tests.test_<name>`. All 13 pass.
 
 ## 1. The pipeline in one picture
 
@@ -23,6 +23,7 @@ Design2Code (484 human pages)
                            └─ src.render ──> data/renders/<set>/<id>.png, <id>_wf.png, render.jsonl
                                 └─ src.embed ──> embeddings.npz (DINOv2 of the wireframes)
                                      └─ src.score ──> Vendi + mean pair distance, paired tests vs human
+                                └─ src.style ──> style.jsonl, <track>.npz (color, color_roles, typography, interaction, decoration) ──> src.score --vectors
   side tracks:
   - broken rating of rendered pages: src.blind_rating (build, check, merge) ──> broken.json ──> src.score --exclude
   - human quality rating: src.make_quality_review ──> data/review/, quality/rater_A.csv, rater_B.csv
@@ -35,11 +36,14 @@ Design2Code (484 human pages)
 | --- | --- | --- |
 | Generate Path 2 pages | `notebooks/path2_base.ipynb` on Colab, `CONFIG` = `qwen_base`, `qwen_inst_baseprompt` (T4) or `gemma_pt`, `gemma_it_baseprompt` (L4) | Trial stages 5, 20, 50, 150, then the two full batches. Output goes to Drive `outputs/<config>/batch<N>/`. Needs the repo changes pushed to GitHub (Colab clones it). |
 | See which ids are in a trial stage | `.venv/bin/python -m src.generate --config configs/qwen_inst.yaml --sample 150 --print-ids` | No GPU needed. Same order for every model. |
-| Generate Sonnet pages | `scripts/run_sonnet.sh 50 \| 150 \| full` | Costs money, asks first. Writes `data/outputs/sonnet/batch<N>/`. |
-| Generate Qwen or Gemma pages | `notebooks/part0_qwen.ipynb` (T4) or `part0_gemma.ipynb` (L4) on Colab | Cell 7 runs a stage, 8b batch 2 at stage 150, 9 and 10 the full batches. Output goes to Drive `MyDrive/llm-design/outputs/<model>/batch<N>/`; copy it into `data/outputs/` by hand. |
+| Generate Sonnet pages | `scripts/run_sonnet.sh 50 \| 150 \| full` | Costs money, asks first. Writes `data/outputs/sonnet/batch<N>/`. `CONFIG=configs/sonnet_v5.yaml scripts/run_sonnet.sh 60` runs the v5 pilot (batch 1, 60 briefs) into `data/outputs/sonnet_v5/`. |
+| Generate Qwen or Gemma pages | `notebooks/part0_qwen.ipynb` (T4) or `part0_gemma.ipynb` (L4) on Colab | Cell 7 runs a stage, 8b batch 2 at stage 150, 9 and 10 the full batches. Output goes to Drive `MyDrive/llm-design/outputs/<model>/batch<N>/`; copy it into `data/outputs/` by hand. Set `CONFIG` in cell 2 (`qwen_inst` or `qwen_inst_v5`, resp. `gemma_it`, `gemma_it_v5`) to pick the Part 0 or the v5 round. |
+| Check v5 pages for loads that break the self-contained rule | `.venv/bin/python -m src.violations check --pages data/outputs/sonnet_v5/batch1` | Writes `violations.jsonl`. Then `retry --pages DIR --config configs/sonnet_v5.yaml` (writes `retry_audit.csv`, `retry.yaml`, prints the generator command) and, after generating and checking the retry folder, `merge --pages DIR --retry RETRYDIR` (writes `final.jsonl`). |
 | Render pages | `.venv/bin/python -m src.render --pages data/outputs/sonnet/batch1 --out data/renders/sonnet_batch1 [--part0 \| --ids a,b,c]` | Skips pages already in `render.jsonl`, so reruns are safe. |
 | Render the human pages | `.venv/bin/python -m src.render --pages data/design2code --out data/renders/human --part0` | |
 | Embed a render folder | `HF_HUB_OFFLINE=1 .venv/bin/python -m src.embed --renders data/renders/sonnet_batch1` | Writes `embeddings.npz` in that folder. |
+| Extract the style tracks | `.venv/bin/python -m src.style --pages data/design2code --renders data/renders/human` | After `src.render`. Resumable; rebuilds every `<track>.npz` from `style.jsonl`. Typography waits until every font family has tags. |
+| Score a style track | `.venv/bin/python -m src.score --vectors color.npz --set human=... --set ... --ids <ids> [--sigma S]` | Color is Euclidean (RBF Vendi at sigma, 0.5 and 2 sigma); pin sigma from the 449 human pages. |
 | Score sets against human | `.venv/bin/python -m src.score --set human=data/renders/human --set sonnet_b1=data/renders/sonnet_batch1 --ids <ids>` | First `--set` is the reference. Always pass `--ids`: `human` holds extra pages. |
 | Check the Path 2 trial gates | `.venv/bin/python -m src.path2_gates --stage 20` | After rendering each arm into `data/renders/<arm>_batch1`. |
 | See validity next to diversity per set | `.venv/bin/python -m src.validity > data/renders/v4_validity.txt` | Render failures, cut-offs, refusals, broken rate, on-brief (link coverage) and Vendi per set, on 150 and 449 briefs. |
@@ -113,6 +117,11 @@ Design2Code (484 human pages)
 - `page_of(cfg, prompt, reply)`: the saved page. Instruct: `extract_html(reply)`. Base (`chat: false`): prompt plus continuation, since the prompt is the start of the file; base runs also stop at the first `</html>`.
 - `main()`.
 
+**`src/violations.py`**: violation check for the v5 pages (`STYLE_METHODS.md`, "Violation check"). CLI `python -m src.violations check|retry|merge`, standard library only, no network. `check --pages DIR` writes `DIR/violations.jsonl` (`id, ok, loads`; a load is `{kind, url}` with kind `link-stylesheet`, `@import` or `script-src`; font-service CSS is allowed) and prints counts by kind and host. `retry --pages DIR --config C` writes `DIR/retry_audit.csv` (`in_part0 = y` only for flagged ids) and `DIR/retry.yaml` (`name` `<name>_retry`), and prints the unchanged generator's command (retry batch = 10 + N). `merge --pages DIR --retry RETRYDIR` writes `DIR/final.jsonl` (`id, source`: original, retry, or broken); copies no page.
+- `allowed_font_css(url)`: the URL is a stylesheet on a `FONT_CSS` host and path.
+- `imports(css)`, `loads_of(html)`: the `@import` URLs of a CSS text; the disallowed loads of a page. `jsonl(path)`, `check(a)`, `retry(a)`, `merge(a)`, `main()`.
+- Constants: `FONT_CSS` (the allowed font services and paths), `IMPORT`.
+
 **`src/generate_claude.py`**: Claude through the Message Batches API. Costs money. CLI `--config --batch --out [--sample --yes]`. Writes `pages.jsonl` (`id, finish_reason, tokens, input_tokens, api_batch, reply`) and `api_batches.jsonl` (so a dropped run resumes instead of paying twice).
 - `load_key()`: `ANTHROPIC_API_KEY` from `.env`.
 - `requests_for(cfg, briefs)`: batch requests.
@@ -133,10 +142,17 @@ Design2Code (484 human pages)
 **`src/embed.py`**: DINOv2-small over `<id>_wf.png` for the ok pages. CLI `--renders DIR`. Writes `DIR/embeddings.npz` (`ids`, `vecs` N × 384, unit rows).
 - `device()`, `load_model()`, `pixels(path)`, `embed_paths(model, paths, batch)`, `main()`.
 
-**`src/score.py`**: diversity of sets. CLI `--set name=folder` (repeat; first is the reference) `[--ids --exclude broken.json --boot 2000 --seed 0]`.
-- `vendi(x)`: Vendi score of unit rows (main measure).
-- `pair_distance(x)`: mean 1 − cosine over pairs (check measure).
-- `load(folder, ids)`: vectors for the ids.
+**`src/style.py`**: style tracks (`STYLE_METHODS.md`, design in `../style_design.md`). CLI `--pages DIR --renders RDIR`. One extra browser pass per ok page in `render.jsonl` (clock and `Math.random` frozen), never touches `render.py` outputs. Writes `style.jsonl` (raw facts per page, `error` for a page that cannot load, `errors[section]` for one failed section), `<id>_mask.png` (masked pixels magenta), and `color.npz` (Euclidean), `color_roles.npz`, `typography.npz`, `interaction.npz`, `decoration.npz` (cosine, unit rows), each with `ids`, `vecs`, `metric`.
+- `extract(browser, html_path, mask_path)`: one page; color screenshots A and B around the `rick.jpg` swap, then the underline rule and the style read.
+- `color_quantiles(...)`: mask (A != B inside swapped boxes, plus iframe and video) and CIELAB quantiles along 64 fixed directions.
+- `family(raw)`, `font_tags()`, `block(w)`, `join(*blocks)`, `<track>_vector(rec)`, `write_vectors(folder, records)`, `main()`.
+
+**`src/score.py`**: diversity of sets. CLI `--set name=folder` (repeat; first is the reference) `[--ids --exclude broken.json --boot 2000 --seed 0 --vectors embeddings.npz --sigma S]`. The metric comes from each file's `metric` key (none = cosine).
+- `distances(x, euclidean)`: pair distance matrix.
+- `vendi(x, sigma=None)`: Vendi score; cosine kernel on unit rows, or RBF on Euclidean distance with a fixed sigma (main measure).
+- `pair_distance(x, euclidean=False)`: mean pair distance (check measure).
+- `layout_correlation(x, layout, euclidean)`: Spearman correlation of a track's pair distances with layout's.
+- `load(folder, ids, vectors)`: vectors for the ids.
 - `compare(ref, other, boot, rng, score)`: difference with a paired bootstrap interval and a paired permutation p.
 - `main()`.
 
@@ -172,8 +188,10 @@ Design2Code (484 human pages)
 | `test_generate_claude.py` | `src.generate_claude` |
 | `test_render.py` | `src.render` (Playwright) |
 | `test_score.py` | `src.score` |
+| `test_style.py` | `src.style` (Playwright, inline fixture pages) |
 | `test_blind_rating.py` | `src.blind_rating` |
 | `test_validity.py` | `src.validity` broken count and link coverage |
+| `test_violations.py` | `src.violations`: allowed font links, flagged loads, retry files, merge |
 | `test_path2_gates.py` | `src.path2_gates` gate 1 page check |
 | `sample_ideas.jsonl`, `sample_pages.jsonl` | fixtures nothing references |
 
@@ -186,17 +204,19 @@ No tests: `embed`, `contact_sheet`, `make_quality_review`, `sample_handcheck`, `
 | `configs/sonnet.yaml` | `claude-sonnet-5-5`, max_tokens 32000, API defaults | `src.generate_claude`, `run_sonnet.sh` | Current |
 | `configs/qwen_inst.yaml` | Qwen2.5-Coder-3B-Instruct, fp16, temp 1.0, min-p 0, 6000 tokens | `src.generate`, Qwen notebook | Current (Part 0 and Path 2 instruct arm) |
 | `configs/gemma_it.yaml` | Gemma 3 4B-it, bf16 (L4), same sampling | `src.generate`, Gemma notebook | Current |
+| `configs/sonnet_v5.yaml`, `qwen_inst_v5.yaml`, `gemma_it_v5.yaml` | The v5 round: copies of the three Part 0 configs, same v4 briefs, `prompts/instruct_v5.txt`. Pages land in `outputs/<name>/batch<N>/` | `src.generate_claude`, `src.generate`, `run_sonnet.sh` (`CONFIG`), the notebooks (`CONFIG`) | Ready, not run yet |
 | `configs/qwen_base.yaml`, `gemma_pt.yaml` | Path 2 base arm, `chat: false`, all 449 Part 0 briefs | `src.generate`, `path2_base` notebook | Ready, not run yet |
 | `configs/qwen_inst_baseprompt.yaml`, `gemma_it_baseprompt.yaml` | Path 2 format control: instruct model, base prompt, `chat: false` | `src.generate`, `path2_base` notebook | Ready, not run yet |
 | `configs/briefs_llama.yaml` | Llama writer config and the banned `layout_words` list | all brief writers (for the word list), tests | Current as the word list |
-| `prompts/instruct.txt` | page-generation prompt | all three generators | Current |
+| `prompts/instruct.txt` | page-generation prompt of Part 0: no outside fonts, stylesheets, scripts, or images (restored to its text before commit 6057805) | Part 0 configs, Path 2 instruct arm | Current, frozen |
+| `prompts/instruct_v5.txt` | the same prompt with "You may use any fonts you like." (`STYLE_METHODS.md`) | the three `_v5` configs | Current |
 | `prompts/brief_from_page.txt` | brief prompt from page text | brief writers | Current |
 | `prompts/brief_from_idea.txt` | brief prompt from a WebSight idea | Path 3 | Not used yet |
 | `prompts/base.txt` | base-model prompt: `<!DOCTYPE html>`, the brief and the instruct prompt's rules in an HTML comment, then `<html>` for the model to continue | Path 2 base configs | Current (reviewed 2026-11-18) |
-| `notebooks/part0_qwen.ipynb`, `part0_gemma.ipynb` | Colab runners | you | Current. Bug: cell 8 uses `pathlib` without importing it |
+| `notebooks/part0_qwen.ipynb`, `part0_gemma.ipynb` | Colab runners | you | Current. `CONFIG` in cell 2 picks `qwen_inst` or `qwen_inst_v5` (gemma likewise) |
 | `notebooks/path2_base.ipynb` | Colab runner for the Path 2 base and format-control arms, one notebook for all four configs (`CONFIG` in cell 1) | you | Current |
 | `notebooks/generate.ipynb` | old runner | nothing | Orphaned; its cell 6 skips the trial stages |
-| `scripts/run_sonnet.sh` | Sonnet stages 50, 150, full | you | Current |
+| `scripts/run_sonnet.sh` | Sonnet stages 50, 60 (the v5 pilot), 150, full; `CONFIG` env var picks the config (default `configs/sonnet.yaml`) | you | Current |
 | `.claude/skills/verify-pipeline/` | `verify.sh doctor\|run\|clean`, `features/*.md` recipes | agents | Current, gitignored |
 | `requirements.txt`, `requirements-colab.txt` | local pins; Colab `vllm` + PyYAML | | `anthropic` is missing from `requirements.txt` |
 

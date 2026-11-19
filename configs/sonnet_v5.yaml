@@ -1,0 +1,10 @@
+# v5: the same v4 briefs generated again with the any-font prompt (prompts/instruct_v5.txt, see STYLE_METHODS.md).
+# Part 0 frontier generator, through the Anthropic Message Batches API (src/generate_claude.py).
+# API defaults only: Sonnet 5.5 takes no temperature, thinks adaptively by default at effort "high", and its
+# thinking counts toward max_tokens, so max_tokens leaves room for thinking plus a full page.
+name: sonnet_v5
+model: claude-sonnet-5-5
+max_tokens: 32000
+briefs: briefs/design2code_v4.jsonl
+audit: briefs/design2code_v4_audit.csv   # only pages with in_part0 = y
+prompt_template: prompts/instruct_v5.txt
