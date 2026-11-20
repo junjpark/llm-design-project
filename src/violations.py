@@ -14,11 +14,13 @@ check   writes DIR/violations.jsonl, one line per <id>.html: id, ok, loads (list
         whose CSS holds only @font-face rules) is allowed and not listed. Every other load is listed, relative and
         local URLs too: the page must be self-contained. Images are not checked (rick.jpg is the renderer's job).
         Prints the page counts and the loads by kind and by host. Standard library only, no network.
-retry   for the flagged ids, writes DIR/retry_audit.csv (the config's audit CSV with in_part0 = y only for them)
-        and DIR/retry.yaml (the config with name <name>_retry and that audit), then prints the command that
-        generates them again with the unchanged generators. DIR must be named batch<N>. The retry batch is
-        10 + N, so every page gets a new seed (seed_for), and lands in OUT/<name>_retry/batch<10+N>.
-        Run check on that folder too.
+retry   for the flagged ids, writes an audit CSV (the config's audit with in_part0 = y only for them) and a yaml (the
+        config with name <name>_retry and that audit). DIR must be named batch<N>; the retry batch is 10 + N, so
+        every page gets a new seed (seed_for), and lands in OUT/<name>_retry/batch<10+N>. Run check on that folder too.
+        Claude config (src.generate_claude, runs locally): DIR/retry_audit.csv and DIR/retry.yaml, then prints the command.
+        vLLM config (src.generate, Colab only): DIR/colab_retry/b<N>_retry_audit.csv and b<N>_retry.yaml, with audit set
+        to the Drive path DRIVE/colab_retry/b<N>_retry_audit.csv. Prints the steps: upload both files to
+        MyDrive/llm-design/colab_retry/, run the notebook command, download the retry folder into data/outputs.
 merge   writes DIR/final.jsonl, per id: source "original" if the original page is ok, "retry" if the retry page is
         ok, else "broken". Reads the violations.jsonl of both folders. Copies and overwrites no page."""
 import argparse, csv, collections, fnmatch, json, pathlib, re
@@ -32,6 +34,7 @@ FONT_CSS = {  # host: allowed paths (fnmatch). The CSS these serve holds only @f
 	"api.fontshare.com": ["/v2/css"],
 	"fonts.cdnfonts.com": ["/css"],
 }
+DRIVE = "/content/drive/MyDrive/llm-design"  # the Colab notebooks' OUT is DRIVE/outputs
 IMPORT = re.compile(r"@import\s+(?:url\(\s*)?(?:\"([^\"]*)\"|'([^']*)'|([^\"')\s;]+))", re.I)  # a quoted URL may hold ;
 
 
@@ -114,18 +117,30 @@ def retry(a):
 	assert flagged <= {r["id"] for r in rows if r["in_part0"] == "y"}, "a flagged id is not in the audit's Part 0 pages"
 	for r in rows:
 		r["in_part0"] = "y" if r["id"] in flagged else "n"
-	audit = pages / "retry_audit.csv"
+	module = "src.generate_claude" if re.search(r"^model:\s*claude", text, re.M) else "src.generate"
+	colab = module == "src.generate"  # vLLM configs only run in Colab, which cannot see data/
+	dest = pages / "colab_retry" if colab else pages
+	dest.mkdir(exist_ok=True)
+	stem = f"b{batch}_retry" if colab else "retry"
+	audit, yaml = dest / f"{stem}_audit.csv", dest / f"{stem}.yaml"
 	with open(audit, "w", newline="") as f:
 		w = csv.DictWriter(f, reader.fieldnames)
 		w.writeheader()
 		w.writerows(rows)
 	text = re.sub(r"^name:.*", f"name: {name}_retry", text, flags=re.M)
-	text = re.sub(r"^audit:.*", f"audit: {audit}", text, flags=re.M)
-	(pages / "retry.yaml").write_text(text)
-	module = "src.generate_claude" if re.search(r"^model:\s*claude", text, re.M) else "src.generate"
+	text = re.sub(r"^audit:.*", f"audit: {DRIVE + '/colab_retry/' + audit.name if colab else audit}", text, flags=re.M)
+	yaml.write_text(text)
 	out = pages.resolve().parent.parent
-	print(f"{len(flagged)} flagged pages; wrote {audit} and {pages / 'retry.yaml'}. Run, then check the new folder ({out / (name + '_retry') / f'batch{10 + batch}'}):")
-	print(f"python -m {module} --config {pages / 'retry.yaml'} --batch {10 + batch} --out {out}")
+	new = f"{name}_retry/batch{10 + batch}"
+	print(f"{len(flagged)} flagged pages; wrote {audit} and {yaml}.")
+	if not colab:
+		print(f"Run, then check the new folder ({out / new}):")
+		print(f"python -m {module} --config {yaml} --batch {10 + batch} --out {out}")
+		return
+	print("1. Upload those two files (unzipped) directly into MyDrive/llm-design/colab_retry/")
+	print("2. In the notebook, after cells 1-6, run:")
+	print(f"!python -m src.generate --config {DRIVE}/colab_retry/{yaml.name} --batch {10 + batch} --out $OUT")
+	print(f"3. Download outputs/{new} into data/outputs/{new}, then run check on it.")
 
 
 def merge(a):

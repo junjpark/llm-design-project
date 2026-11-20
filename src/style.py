@@ -107,6 +107,9 @@ SWAP_JS = r"""() => {
 # Reads computed styles and style rules; changes nothing. Each section has its own try/catch: a failure lands in
 # errors[section] and the others still return. Values are raw (px, hex, raw family string), rounded to 2 decimals.
 STYLE_JS = r"""() => {
+	// The screenshots already disable animations; the style read must see the same frame on every load, so park every
+	// animation (looping ones included, which finish() cannot end) at its start.
+	for (const a of document.getAnimations()) { try { a.pause(); a.currentTime = 0; } catch (e) {} }
 	const out = {errors: {}};
 	const r2 = x => Math.round(x * 100) / 100;
 	const cv = document.createElement('canvas'); cv.width = cv.height = 1;
@@ -423,7 +426,8 @@ def family(raw):
 	"""First declared family -> key; None for an icon font (run dropped). Lowercase, quotes, hyphens and spaces removed;
 	applesystem, blinkmacsystemfont -> systemui; times, monospace (or nothing) -> none."""
 	m = re.match(r"""\s*(?:"([^"]*)"|'([^']*)'|([^,]*))""", raw)
-	key = norm_family(next(g for g in m.groups() if g is not None))
+	# A whole stack quoted as one name ("Arial, sans-serif") is a quoting slip; its first name is the choice.
+	key = norm_family(next(g for g in m.groups() if g is not None).split(",")[0])
 	if any(i in key for i in ICON_FONTS):
 		return None
 	if key in ("applesystem", "blinkmacsystemfont"):

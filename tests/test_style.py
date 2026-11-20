@@ -15,7 +15,8 @@ assert np.allclose(lab[2], [53.24, 80.09, 67.20], atol=0.05), lab[2]
 
 for raw, want in [('"Open Sans", sans-serif', "opensans"), ("-apple-system, BlinkMacSystemFont", "systemui"), ("BlinkMacSystemFont", "systemui"),
 		("system-ui", "systemui"), ("Times", "none"), ("monospace", "none"), ("'Helvetica-Neue', Arial", "helveticaneue"),
-		('"Font Awesome 5 Free"', None), ("'Material Icons'", None), ("Glyphicons Halflings", None), ("Roboto, sans-serif", "roboto")]:
+		('"Font Awesome 5 Free"', None), ("'Material Icons'", None), ("Glyphicons Halflings", None), ("Roboto, sans-serif", "roboto"),
+		('"Arial, sans-serif"', "arial"), ("'Roboto, Arial', serif", "roboto")]:
 	assert style.family(raw) == want, (raw, style.family(raw), want)
 
 b = style.block([3, 1, 0])
@@ -239,6 +240,9 @@ with sync_playwright() as p:
 	rnd = page("", '<div id="d" style="height:300px"></div><script>d.style.background = "hsl(" + Math.floor(Math.random() * 360) + ",60%,50%)"; setTimeout(() => d.textContent = Date.now(), 300)</script>')
 	r1, r2 = ex(browser, rnd), ex(browser, rnd)
 	assert r1["color"] is not None and r1 == r2, "the same page gave two different records"
+	# A looping CSS animation is read at the same frame every time (Sonnet 10685 was not)
+	spin = page("@keyframes w{from{width:100px;background:#c00;border-radius:0}to{width:900px;background:#00c;border-radius:40px}} .a{height:80px;animation:w 1.3s linear infinite}", '<div class="a"></div>')
+	assert ex(browser, spin)["boxes"] == ex(browser, spin)["boxes"] and ex(browser, spin)["colors"] == ex(browser, spin)["colors"], "an animated page read two different frames"
 
 	# Changing only CSS colors moves the color vector but not the wireframe
 	base = page("nav{background:%s;color:%s;height:60px} h1{color:%s}", '<nav>Menu</nav><h1>Title</h1><p>Some text here</p>')

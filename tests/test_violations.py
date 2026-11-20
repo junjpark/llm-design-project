@@ -46,12 +46,33 @@ with tempfile.TemporaryDirectory() as t:
 	audit.write_text("n,id,in_part0,evidence\n1,1,y,a\n2,2,y,b\n3,3,y,c\n4,4,y,d\n5,5,n,e\n")
 	cfg = t / "m_v5.yaml"
 	cfg.write_text(f"# v5\nname: m_v5\nmodel: some/model\nbriefs: b.jsonl\naudit: {audit}   # only y\nprompt_template: p.txt\n")
-	retry(types.SimpleNamespace(pages=d, config=cfg))
+	vcfg = t / "v_v5.yaml"  # a vLLM config: its retry files are for Colab
+	vcfg.write_text(cfg.read_text().replace("m_v5", "v_v5"))
+	d2 = out / "m" / "batch2"
+	d2.mkdir()
+	(d2 / "violations.jsonl").write_text(json.dumps({"id": "4", "ok": False, "loads": []}) + "\n")
+	retry(types.SimpleNamespace(pages=d, config=vcfg))
+	retry(types.SimpleNamespace(pages=d2, config=vcfg))
+	c = d / "colab_retry"
+	assert sorted(p.name for p in c.iterdir()) == ["b1_retry.yaml", "b1_retry_audit.csv"]  # batch 2 wrote beside batch 1, not here
+	assert sorted(p.name for p in (d2 / "colab_retry").iterdir()) == ["b2_retry.yaml", "b2_retry_audit.csv"]
+	assert not (d / "retry.yaml").exists() and not (d / "retry_audit.csv").exists()
+	drive = "audit: /content/drive/MyDrive/llm-design/colab_retry/b%d_retry_audit.csv\n"
+	text = (c / "b1_retry.yaml").read_text()
+	assert "name: v_v5_retry\n" in text and drive % 1 in text and "model: some/model" in text and "# v5" in text
+	assert drive % 2 in (d2 / "colab_retry" / "b2_retry.yaml").read_text()
+	got = list(csv.DictReader(open(c / "b1_retry_audit.csv")))
+	assert [(r["id"], r["in_part0"]) for r in got] == [("1", "n"), ("2", "y"), ("3", "y"), ("4", "n"), ("5", "n")]
+	assert [r["in_part0"] for r in csv.DictReader(open(d2 / "colab_retry" / "b2_retry_audit.csv"))] == ["n", "n", "n", "y", "n"]
+
+	scfg = t / "s_v5.yaml"  # a Claude config runs locally: unchanged
+	scfg.write_text(cfg.read_text().replace("model: some/model", "model: claude-x").replace("m_v5", "s_v5"))
+	retry(types.SimpleNamespace(pages=d, config=scfg))
 	got = list(csv.DictReader(open(d / "retry_audit.csv")))
 	assert [(r["id"], r["in_part0"]) for r in got] == [("1", "n"), ("2", "y"), ("3", "y"), ("4", "n"), ("5", "n")]
 	assert got[1]["evidence"] == "b"  # the other columns are copied
 	text = (d / "retry.yaml").read_text()
-	assert f"name: m_v5_retry\n" in text and f"audit: {d / 'retry_audit.csv'}\n" in text and "model: some/model" in text and "# v5" in text
+	assert "name: s_v5_retry\n" in text and f"audit: {d / 'retry_audit.csv'}\n" in text and "model: claude-x" in text and "# v5" in text
 
 	r = out / "m_v5_retry" / "batch11"  # the retry folder: page 2 comes back clean, page 3 fails again
 	r.mkdir(parents=True)

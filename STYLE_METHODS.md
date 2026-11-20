@@ -86,7 +86,7 @@ This component carries over from the draft, with text shadow added.
 - **Measures.** Vendi (q = 1) is the main measure and mean pair distance is the check. Both are paired differences from human pages. `src/score.py` gives 2,000-sample paired bootstrap intervals and a paired permutation p.
 - **Finding rule.** A finding needs both measures in the same direction, p < 0.05, both batches, and the broken-free check. Fewer than 100 briefs is inconclusive. Every result is reported.
 - **Era check.** Each claim must also hold against only the human pages rated professional.
-- **Checks before any number.** Extraction repeats exactly. A person checks the masks on 10 pages per set. Changing only a page's CSS colors moves its color vector but not its wireframe vector. Each component reports how its pair distances correlate with layout's.
+- **Checks before any number.** Extraction repeats exactly, except for a measured browser jitter: on a second extraction of all 1,352 human and stage-150 v5 pages (2026-11-20), 1,350 records were identical, and in the other two a few pixels at a `rick.jpg` edge rasterized differently, moving one color vector by 0.002 Lab and one masked share by 0.00001. Color vectors must repeat within 0.01 Lab; every other field must repeat exactly. A person checks the masks on 10 pages per set. Changing only a page's CSS colors moves its color vector but not its wireframe vector. Each component reports how its pair distances correlate with layout's.
 
 ## Ruled out
 
