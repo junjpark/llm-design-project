@@ -26,6 +26,8 @@ TIMEOUT_MS = 15000
 # and every other visible box a thin outline. Colors, photos, fonts, shadows, and backgrounds are gone.
 WIREFRAME_JS = r"""() => {
 	const TEXT = '#d4d4d4', MEDIA = '#8a8a8a', CONTROL = '#b4b4b4', LINE = '#c4c4c4';
+	// A <form> with a field whose name or id is "style" hides form.style behind that field; read the real one.
+	const css = el => typeof el.style?.setProperty === 'function' ? el.style : Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'style').get.call(el);
 	for (const a of document.getAnimations()) { try { a.finish(); } catch (e) {} }
 	const all = [...document.body.querySelectorAll('*')];
 	const media = /^(IMG|SVG|VIDEO|CANVAS|IFRAME|PICTURE|OBJECT|EMBED)$/i;
@@ -67,11 +69,11 @@ WIREFRAME_JS = r"""() => {
 	const RESET = {'color': 'transparent', 'background': 'none', 'box-shadow': 'none', 'text-shadow': 'none',
 		'border-color': 'transparent', 'outline': 'none', 'filter': 'none', '-webkit-text-fill-color': 'transparent'};
 	for (const el of [document.documentElement, document.body, ...all]) {
-		for (const [p, v] of Object.entries(RESET)) el.style.setProperty(p, v, 'important');
+		for (const [p, v] of Object.entries(RESET)) css(el).setProperty(p, v, 'important');
 	}
-	for (const el of [document.documentElement, document.body]) el.style.setProperty('background', '#fff', 'important');
+	for (const el of [document.documentElement, document.body]) css(el).setProperty('background', '#fff', 'important');
 	for (const [el, k] of kind) {
-		const set = (p, v) => el.style.setProperty(p, v, 'important');
+		const set = (p, v) => css(el).setProperty(p, v, 'important');
 		if (k === 'media' || k === 'bgimage') {
 			set('background', MEDIA);
 			if (el.tagName === 'IMG' || el.tagName === 'VIDEO') set('object-position', '-99999px -99999px');
@@ -90,16 +92,18 @@ WIREFRAME_JS = r"""() => {
 # A visitor who scrolls sees the bar at the end of the page instead, so move it there. Bars fixed to the top
 # already sit at the top of the page; elements fixed elsewhere stay where they are.
 SETTLE_JS = r"""() => {
+	// A <form> with a field whose name or id is "style" hides form.style behind that field; read the real one.
+	const css = el => typeof el.style?.setProperty === 'function' ? el.style : Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'style').get.call(el);
 	for (const a of document.getAnimations()) { try { a.finish(); } catch (e) {} }
 	const vh = window.innerHeight, docH = document.documentElement.scrollHeight;
 	const bars = [...document.querySelectorAll('*')].filter(el => getComputedStyle(el).position === 'fixed').map(el => [el, el.getBoundingClientRect()])
 		.filter(([, r]) => r.height > 0 && r.height < vh / 2 && Math.abs(r.bottom - vh) <= 2);
 	for (const [el, r] of bars) {
-		el.style.setProperty('position', 'absolute', 'important');
-		el.style.setProperty('bottom', 'auto', 'important');
-		el.style.setProperty('top', '0px', 'important');
+		css(el).setProperty('position', 'absolute', 'important');
+		css(el).setProperty('bottom', 'auto', 'important');
+		css(el).setProperty('top', '0px', 'important');
 		const parentTop = el.getBoundingClientRect().top + window.scrollY;  // where top:0 lands in this containing block
-		el.style.setProperty('top', `${docH - r.height - parentTop}px`, 'important');
+		css(el).setProperty('top', `${docH - r.height - parentTop}px`, 'important');
 	}
 	return bars.length;
 }"""

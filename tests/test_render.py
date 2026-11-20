@@ -48,3 +48,14 @@ with tempfile.TemporaryDirectory() as d, sync_playwright() as p:
 	assert wf.getpixel((5, 690)) != (196, 196, 196) or wf.getpixel((640, 690)) != (196, 196, 196)  # no footer outline over the text at 660-720
 	assert wf.getpixel((0, 1441)) == (196, 196, 196) or wf.getpixel((0, 1499)) == (196, 196, 196), "the footer is not at the page bottom"
 print("fixed-bar check passed")
+
+# A form field with id "style" hides the form's .style; the wireframe must still run (Path 2 page 14347).
+FORM = """<!DOCTYPE html><html><body><form><input id="style" placeholder="STYLE"><p>Text</p></form></body></html>"""
+with tempfile.TemporaryDirectory() as d, sync_playwright() as p:
+	page = pathlib.Path(d) / "s.html"
+	page.write_text(FORM)
+	browser = p.chromium.launch()
+	rec = render(browser, page, pathlib.Path(d), "s")
+	browser.close()
+	assert rec["ok"] and rec["error"] is None, rec
+print("form-style check passed")
