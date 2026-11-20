@@ -4,6 +4,6 @@ Build a web page from this brief.
 {brief}
 </brief>
 
-Write the whole page as a single HTML file. Put all CSS in one <style> element and any JavaScript in a <script> element. Do not link to stylesheets, scripts, or images from anywhere else. For every image, use src="rick.jpg". You may use any fonts you like.
+Write the whole page as a single HTML file. Put all CSS in one <style> element and any JavaScript in a <script> element. Do not link to stylesheets, scripts, or images from anywhere else, except to load fonts. For every image, use src="rick.jpg". You may use any fonts you like.
 
 Reply with only the HTML, starting with <!DOCTYPE html>.

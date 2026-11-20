@@ -6,13 +6,14 @@ Part 0 found AI pages less varied than human pages in layout. This track asks th
 
 ## Pages
 
-- **Prompt.** Every Sonnet, Qwen, and Gemma page is generated again with `prompts/instruct_v5.txt` (v5), which lets models use any font. `prompts/instruct.txt` keeps the text Part 0 used:
+- **Prompt.** Every Sonnet, Qwen, and Gemma page is generated again with `prompts/instruct_v5.txt` (v5), which lets models use any font. (`prompts/instruct.txt` keeps the text Part 0 used.) The v5 rules:
 
 	```
-	Write the whole page as a single HTML file. Put all CSS in one <style> element and any JavaScript in a <script> element. Do not link to stylesheets, scripts, or images from anywhere else. For every image, use src="rick.jpg". You may use any fonts you like.
+	Write the whole page as a single HTML file. Put all CSS in one <style> element and any JavaScript in a <script> element. Do not link to stylesheets, scripts, or images from anywhere else, except to load fonts. For every image, use src="rick.jpg". You may use any fonts you like.
 	```
 
-	The prompt names no font or font service, says nothing about how to load a font, and sets no page-height limit. Two adversarial reviews rejected stricter wordings. One could be read as permission to load a CSS framework. The other banned inline `style=""` attributes, which appear on 24% of Sonnet, 10% of Qwen, and 18% of Gemma pages today.
+	The prompt names no font or font service, says nothing about how to load a font, and sets no page-height limit.
+- **Wordings tried.** Wording 1 (2026-11-20) lacked ", except to load fonts". Its Sonnet pilot passed both gates (0 of 60 pages loading outside assets, 0 failed, blank or cut off), but only 1 of 60 pages declared a font that does not ship with an operating system, and none loaded a web font: the ban on outside stylesheets also ruled out the usual way to load one. Wording 2 (above) adds the exception. Wording 1's pages are kept in `outputs/sonnet_v5_wording1/`. Two adversarial reviews rejected stricter wordings. One could be read as permission to load a CSS framework. The other banned inline `style=""` attributes, which appear on 24% of Sonnet, 10% of Qwen, and 18% of Gemma pages today.
 - **Pilot.** Before the full run, generate the first 60 briefs of the trial order in batch 1 per model (`--sample 60`). The pilot uses the new pages only; no old-prompt page is used anywhere in the style track. Per model, it passes if:
 	- after one retry (violation check below), at most 1 of 60 pages still loads something other than a font stylesheet;
 	- at most 3 of 60 pages fail to render, come out blank, or are cut off at the token cap.
