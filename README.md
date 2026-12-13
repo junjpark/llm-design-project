@@ -62,19 +62,19 @@ Scores are always compared at the same number of pages and reported per dimensio
 
 ## Study 3: Can the gap be closed?
 
-**Question:** Do the settings a user controls (sampling randomness, prompt detail) bring diversity closer to human levels?
+**Question:** Do the settings a user controls (sampling randomness, asking for design) bring diversity closer to human levels?
 
 | Lever | Levels | Pages |
 | --- | --- | --- |
 | Temperature | 3 values, top_p = 1 | the Study 2 prompts × 5 samples |
 | top_p | 3 values, default temperature | the Study 2 prompts × 5 samples |
-| Prompt specificity | 1 sentence · key content as a list · full content | the Study 2 prompts × 5 samples |
+| Design instruction | none · nudge · brainstorm (wording in `quality/study3_design_instruction.md`) | the Study 2 prompts × 5 samples |
 
 - **Measure:** at each level, Vendi as a percentage of human (one sample per prompt vs the human pages for the same 100 prompts) and content sensitivity.
-- One level of each lever is the Study 2 setup (default temperature, default top_p, full content), so those pages are reused. Prompt specificity needs two new prompt sets, the 1-sentence and list versions, audited for design words like the full ones.
+- One level of each lever is the Study 2 setup (default temperature, default top_p, no design instruction), so those pages are reused. The design instruction adds one fixed paragraph to the prompt: a request for a distinctive design (nudge), or a request to list 5 different visual directions and build direction k, where k cycles through 1 to 5 over a prompt's 5 samples (brainstorm). The paragraph is the same for every brief and names no style. It replaced a prompt-specificity lever (2026-12-14), because cutting content changes what is on the page rather than how it is designed.
 - Temperature and top_p are varied separately, not crossed, since both control randomness. Models that don't allow these settings skip those rows.
-- Shorter prompts carry less content to adapt to, so content sensitivity may drop at 1 sentence for that reason alone. Models are compared with each other at the same level.
-- **Result looks like:** "Raising temperature adds variation between samples but not between contents; shorter prompts don't increase diversity."
+- Models are compared with each other at the same level. Sonnet 5.5 rejects non-default temperature and top_p, so the design instruction is its only lever.
+- **Result looks like:** "Raising temperature adds variation between samples but not between contents; asking for a distinctive design doesn't increase diversity."
 
 ## Making sure the scores are trustworthy
 

@@ -54,6 +54,21 @@ def seed_for(batch, pid):
 	return zlib.crc32(f"{batch}:{pid}".encode())  # stable across runs and machines, unlike hash()
 
 
+DIRECTIONS = 5  # the brainstorm prompt (prompts/instruct_v5_brainstorm.txt) asks for this many directions
+
+
+def direction_for(batch, pid):
+	"""Which listed direction a brainstorm page builds. A brief's batches 1 to 5 take directions 1 to 5 once each,
+	in an order fixed by the page id, so its 5 samples cover every direction; batch 6 starts the order again."""
+	order = random.Random(zlib.crc32(f"direction:{pid}".encode())).sample(range(1, DIRECTIONS + 1), DIRECTIONS)
+	return order[(batch - 1) % DIRECTIONS]
+
+
+def fill_prompt(template, b, batch):
+	"""The prompt for one brief: {brief} becomes the brief text, {k} (brainstorm prompt only) the direction number."""
+	return template.replace("{k}", str(direction_for(batch, b["id"]))).replace("{brief}", brief_text(b))  # {k} first: a brief may contain "{k}"
+
+
 def extract_html(reply):
 	"""The HTML document in a reply, without code fences or chatter around it."""
 	m = re.search(r"```(?:html)?\s*\n(.*?)(?:```|$)", reply, re.S | re.I)
@@ -100,7 +115,7 @@ def main():
 	from vllm import LLM, SamplingParams  # imported here so the helpers above work without a GPU
 	llm = LLM(model=cfg["model"], dtype=cfg["dtype"], max_model_len=cfg["max_model_len"], seed=cfg["seed"], **cfg.get("llm_kwargs", {}))
 	template = pathlib.Path(cfg["prompt_template"]).read_text()
-	prompts = [template.replace("{brief}", brief_text(b)) for b in todo]
+	prompts = [fill_prompt(template, b, a.batch) for b in todo]
 	stop = {} if cfg.get("chat", True) else {"stop": ["</html>"], "include_stop_str_in_output": True}
 	params = [SamplingParams(temperature=cfg["temperature"], min_p=cfg["min_p"], max_tokens=cfg["max_tokens"], seed=seed_for(a.batch, b["id"]), **stop) for b in todo]
 	if cfg.get("chat", True):

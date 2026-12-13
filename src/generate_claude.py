@@ -13,7 +13,7 @@ Pages that error or expire are not written, so running the same command again re
 Before sending, it prints the number of pages and an estimated cost and asks to go on (--yes skips the question)."""
 import argparse, json, os, pathlib, time
 import yaml
-from src.generate import brief_text, extract_html, load_briefs, trial_order
+from src.generate import extract_html, fill_prompt, load_briefs, trial_order
 
 POLL_SECONDS = 60
 
@@ -29,10 +29,10 @@ def load_key():
 	raise SystemExit("ANTHROPIC_API_KEY is not set and not in .env")
 
 
-def requests_for(cfg, briefs):
+def requests_for(cfg, briefs, batch):
 	template = pathlib.Path(cfg["prompt_template"]).read_text()
 	return [{"custom_id": b["id"], "params": {"model": cfg["model"], "max_tokens": cfg["max_tokens"],
-		"messages": [{"role": "user", "content": template.replace("{brief}", brief_text(b))}]}} for b in briefs]
+		"messages": [{"role": "user", "content": fill_prompt(template, b, batch)}]}} for b in briefs]
 
 
 PRICE_IN, PRICE_OUT = 1.00, 5.00  # Sonnet 5.5 batch prices, dollars per million tokens (half of $2 / $10)
@@ -90,7 +90,7 @@ def main():
 		if not a.yes and input(f"send {len(todo)} requests? [y/N] ").strip().lower() != "y":
 			print("nothing sent")
 			return
-		job = client.messages.batches.create(requests=requests_for(cfg, todo))
+		job = client.messages.batches.create(requests=requests_for(cfg, todo, a.batch))
 		pending = [{"api_batch": job.id, "ids": [b["id"] for b in todo]}]
 		with sent.open("a") as f:
 			f.write(json.dumps(pending[0]) + "\n")

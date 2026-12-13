@@ -1,0 +1,7 @@
+# Study 3, design instruction lever, level "nudge": sonnet_v5 with prompts/instruct_v5_nudge.txt. Wording and rules in quality/study3_design_instruction.md.
+name: sonnet_v5_nudge
+model: claude-sonnet-5-5
+max_tokens: 32000
+briefs: briefs/design2code_v4.jsonl
+audit: briefs/design2code_v4_audit.csv   # only pages with in_part0 = y
+prompt_template: prompts/instruct_v5_nudge.txt

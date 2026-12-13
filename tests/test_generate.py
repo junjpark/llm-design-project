@@ -1,7 +1,7 @@
 """Self-check for the parts of src/generate.py that need no GPU. Run from the repo root: python -m tests.test_generate"""
 import pathlib, random
 import yaml
-from src.generate import brief_text, extract_html, load_briefs, page_of, seed_for, trial_order
+from src.generate import DIRECTIONS, brief_text, direction_for, extract_html, fill_prompt, load_briefs, page_of, seed_for, trial_order
 
 for name in ("qwen_inst", "gemma_it", "qwen_base", "gemma_pt", "qwen_inst_baseprompt", "gemma_it_baseprompt"):
 	cfg = yaml.safe_load(open(f"configs/{name}.yaml"))
@@ -34,3 +34,22 @@ assert prompt.startswith("<!DOCTYPE html>\n<!--") and prompt.endswith("-->\n<htm
 assert page_of(base, prompt, "<body>hi</body></html>") == prompt + "<body>hi</body></html>"  # a base page keeps its prompt as its start
 assert page_of({"chat": True}, prompt, f"Sure:\n```html\n{page}\n```") == page  # instruct pages are still extracted from the reply
 print("all checks passed")
+
+# Study 3 design instruction: a brief's 5 batches build each listed direction once; batch 6 repeats batch 1
+for pid in ("74", "341", "12024"):
+	assert sorted(direction_for(n, pid) for n in range(1, DIRECTIONS + 1)) == list(range(1, DIRECTIONS + 1))
+	assert direction_for(6, pid) == direction_for(1, pid)
+assert len({tuple(direction_for(n, b["id"]) for n in range(1, 6)) for b in briefs[:50]}) > 10  # orders differ by brief
+for level in ("nudge", "brainstorm"):
+	for m in ("sonnet", "qwen_inst", "gemma_it"):
+		new, old = (yaml.safe_load(open(f"configs/{m}_v5{s}.yaml")) for s in (f"_{level}", ""))
+		assert {k: v for k, v in new.items() if k not in ("name", "prompt_template")} == {k: v for k, v in old.items() if k not in ("name", "prompt_template")}
+	t5 = pathlib.Path("prompts/instruct_v5.txt").read_text()
+	tl = pathlib.Path(f"prompts/instruct_v5_{level}.txt").read_text()
+	assert t5.split("</brief>")[1].split("Write the whole page")[1].split("Reply")[0] == tl.split("Write the whole page")[1].split("Reply")[0]  # same page rules
+b0 = briefs[0]
+plain = fill_prompt(pathlib.Path("prompts/instruct_v5.txt").read_text(), b0, 3)
+assert brief_text(b0) in plain and "{" not in plain.replace(brief_text(b0), "")
+bs = fill_prompt(pathlib.Path("prompts/instruct_v5_brainstorm.txt").read_text(), b0, 3)
+assert f"build the page in direction {direction_for(3, b0['id'])}." in bs and "{k}" not in bs
+assert extract_html("1. Bold serif editorial\n2. Neon\n3. Pastel\n4. Grid\n5. Mono\n\n" + page) == page  # the directions list is not part of the page

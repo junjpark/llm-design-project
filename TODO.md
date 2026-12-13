@@ -30,16 +30,16 @@ N = number of prompts in Study 1 (449 if we keep the audited set; see decisions)
 | 1 | 3 models | 3 × N = 1,347 | all (Part 0 batch 1) | 0 |
 | 2 | 3 models | 3 × 500 = 1,500 | samples 1–2 (Part 0 batches 1–2) | 900 |
 | 3: temperature | Qwen, Gemma (Sonnet takes no temperature) × 3 values | 2 × 3 × 500 = 3,000 | default value = Study 2 | 2,000 |
-| 3: top_p | Qwen, Gemma, Sonnet if allowed × 3 values | up to 3 × 3 × 500 = 4,500 | default value = Study 2 | 2,000–3,000 |
-| 3: prompt detail | 3 models × 3 levels | 3 × 3 × 500 = 4,500 | full content = Study 2 | 3,000 |
+| 3: top_p | Qwen, Gemma (Sonnet rejects non-default top_p) × 3 values | 2 × 3 × 500 = 3,000 | default value = Study 2 | 2,000 |
+| 3: design instruction | 3 models × 3 levels (none, nudge, brainstorm) | 3 × 3 × 500 = 4,500 | none = Study 2 | 3,000 |
 
-About 8,000–9,000 new pages. Sonnet pages cost money.
+About 8,000 new pages. Sonnet pages cost money.
 
 ## 0. Decide first
 
 - [ ] **484 or 449 prompts for Study 1.** The design doc says 484; the audit dropped 33 error/status pages and 2 failed prompts, and all existing pages use 449.
 - [ ] **Temperature and top_p values.** Include the default (temperature 1.0, top_p 1.0) as one level so Study 2 pages count as that level.
-- [ ] **Sonnet:** its config says Sonnet 5.5 takes no temperature, so it skips that row. Check whether it accepts top_p.
+- [x] **Sonnet:** Sonnet 5.5 rejects non-default temperature and top_p (checked 2026-12-14), so it skips both rows.
 - [ ] **Bootstrap unit:** resample prompts, not pages, so all samples of a prompt stay together.
 - [ ] **Matched page counts:** how to subsample when two sets differ in size (e.g. pooled vs single model).
 - [ ] **Broken pages:** Part 0 rated them; the design doc doesn't mention it. Keep the rating and report with and without broken pages, or drop it?
@@ -49,8 +49,6 @@ About 8,000–9,000 new pages. Sonnet pages cost money.
 - [x] Download Design2Code (`src/get_design2code.py`)
 - [x] Write and audit the content-only prompts (`briefs/design2code_v4.jsonl`, 449 pass)
 - [ ] Draw the 100 Studies 2–3 prompts at random from the audited set (fixed seed, saved to a file); check their page-type mix is close to the full set's
-- [ ] Write the two shorter versions of those 100 for prompt detail: one sentence, key content as a list
-- [ ] Audit the shorter versions for design words with the same check
 
 ## 2. Pipeline (build once, run on every set)
 
@@ -102,8 +100,8 @@ About 8,000–9,000 new pages. Sonnet pages cost money.
 Every set is the 100 prompts × 5 samples. For each lever × level × model: generate → render → 4 embeddings → Vendi (% of human) and content sensitivity. The default level of each lever is the Study 2 set.
 
 - [ ] Temperature: Qwen, Gemma; 2 new values
-- [ ] top_p: Qwen, Gemma (and Sonnet if allowed); 2 new values
-- [ ] Prompt detail: all 3 models; 1-sentence and list levels (full content = Study 2)
+- [ ] top_p: Qwen, Gemma; 2 new values
+- [ ] Design instruction: approve `quality/study3_design_instruction.md`, run its 20-brief check stage, then all 3 models at the nudge and brainstorm levels (none = Study 2)
 - [ ] Results table: lever × level × model × dimension; compare models at the same level
 
 ## 7. Write-up

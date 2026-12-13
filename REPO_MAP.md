@@ -113,6 +113,8 @@ Design2Code (484 human pages)
 - `brief_text(b)`: the brief as the prompt shows it.
 - `trial_order(briefs)`: the fixed stage order (the 20 pilot briefs first).
 - `seed_for(batch, pid)`: per-request seed from batch and page id.
+- `direction_for(batch, pid)`: the brainstorm level's direction k; a brief's batches 1 to 5 take directions 1 to 5 once each, in an order fixed by the id.
+- `fill_prompt(template, b, batch)`: fills `{k}` then `{brief}`; both generators build prompts with it.
 - `extract_html(reply)`: the HTML document without fences or chatter.
 - `page_of(cfg, prompt, reply)`: the saved page. Instruct: `extract_html(reply)`. Base (`chat: false`): prompt plus continuation, since the prompt is the start of the file; base runs also stop at the first `</html>`.
 - `main()`.
@@ -124,7 +126,7 @@ Design2Code (484 human pages)
 
 **`src/generate_claude.py`**: Claude through the Message Batches API. Costs money. CLI `--config --batch --out [--sample --yes]`. Writes `pages.jsonl` (`id, finish_reason, tokens, input_tokens, api_batch, reply`) and `api_batches.jsonl` (so a dropped run resumes instead of paying twice).
 - `load_key()`: `ANTHROPIC_API_KEY` from `.env`.
-- `requests_for(cfg, briefs)`: batch requests.
+- `requests_for(cfg, briefs, batch)`: batch requests.
 - `rows_in(log)`: rows already written.
 - `estimate(rows, n)`: dollar estimate for `n` more pages.
 - `record(result, api_batch)`: the `pages.jsonl` line, or `None` to retry.
@@ -206,11 +208,13 @@ No tests: `embed`, `contact_sheet`, `make_quality_review`, `sample_handcheck`, `
 | `configs/gemma_it.yaml` | Gemma 3 4B-it, bf16 (L4), same sampling | `src.generate`, Gemma notebook | Current |
 | `configs/sonnet_v5.yaml`, `qwen_inst_v5.yaml`, `gemma_it_v5.yaml` | The v5 round: copies of the three Part 0 configs, same v4 briefs, `prompts/instruct_v5.txt`. Pages land in `outputs/<name>/batch<N>/` | `src.generate_claude`, `src.generate`, `run_sonnet.sh` (`CONFIG`), the notebooks (`CONFIG`) | Ready, not run yet |
 | `configs/qwen_inst7b_v5.yaml` | `qwen_inst_v5` with Qwen2.5-Coder-7B-Instruct, bf16 on an L4. Rule in `quality/qwen7b_pilot.md` | `src.generate`, `part0_qwen.ipynb` (`CONFIG`) | Pilot run 2026-12-13: 12 of 50 broken, failed the rule; not used |
+| `configs/<model>_v5_nudge.yaml`, `<model>_v5_brainstorm.yaml` (sonnet, qwen_inst, gemma_it) | Study 3 design instruction lever: the `_v5` config with `prompts/instruct_v5_nudge.txt` or `instruct_v5_brainstorm.txt`; nothing else differs | `src.generate`, `src.generate_claude`, the notebooks (`CONFIG`) | Draft, not run yet |
 | `configs/qwen_base.yaml`, `gemma_pt.yaml` | Path 2 base arm, `chat: false`, all 449 Part 0 briefs | `src.generate`, `path2_base` notebook | Ready, not run yet |
 | `configs/qwen_inst_baseprompt.yaml`, `gemma_it_baseprompt.yaml` | Path 2 format control: instruct model, base prompt, `chat: false` | `src.generate`, `path2_base` notebook | Ready, not run yet |
 | `configs/briefs_llama.yaml` | Llama writer config and the banned `layout_words` list | all brief writers (for the word list), tests | Current as the word list |
 | `prompts/instruct.txt` | page-generation prompt of Part 0: no outside fonts, stylesheets, scripts, or images (restored to its text before commit 6057805) | Part 0 configs, Path 2 instruct arm | Current, frozen |
 | `prompts/instruct_v5.txt` | the same prompt with "You may use any fonts you like." (`STYLE_METHODS.md`) | the three `_v5` configs | Current |
+| `prompts/instruct_v5_nudge.txt`, `instruct_v5_brainstorm.txt` | v5 plus one paragraph: a request for a distinctive design, or for 5 directions and then direction `{k}` | the `_nudge` and `_brainstorm` configs | Draft (`quality/study3_design_instruction.md`) |
 | `prompts/brief_from_page.txt` | brief prompt from page text | brief writers | Current |
 | `prompts/brief_from_idea.txt` | brief prompt from a WebSight idea | Path 3 | Not used yet |
 | `prompts/base.txt` | base-model prompt: `<!DOCTYPE html>`, the brief and the instruct prompt's rules in an HTML comment, then `<html>` for the model to continue | Path 2 base configs | Current (reviewed 2026-11-18) |
@@ -278,6 +282,7 @@ Formats used across the data:
 | `quality/README.md` | human-page rubric: professional, dated, broken; refusal rule | Example fields still "(to fill in)" |
 | `quality/rater_A.csv`, `rater_B.csv` | `order, id, folder, shared, label, notes`, 257 rows each, 30 shared | A done, B blank |
 | `quality/rater_calibration.md` | Sonnet-vs-Opus rater calibration write-up | Current |
+| `quality/study3_design_instruction.md` | Study 3 design instruction lever: levels, exact wording, direction rule, check-stage gates | Draft 2026-12-14, fixed when both partners approve |
 | `quality/qwen7b_pilot.md` | Qwen 7B pilot: switching rule (switch if at most 10 of 50 pilot pages are broken), written before any 7B page, and its outcome (failed, Qwen stays 3B) | Fixed 2026-12-13 |
 | `quality/path2_criteria.md` | Path 2 pre-registration: arms, trial gates, broken-rating scope, decision rules, outcomes | Fixed 2026-11-18; changes only as dated notes |
 

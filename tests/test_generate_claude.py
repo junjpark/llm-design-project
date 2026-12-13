@@ -6,7 +6,7 @@ from src.generate_claude import estimate, record, requests_for
 
 cfg = yaml.safe_load(open("configs/sonnet.yaml"))
 briefs = trial_order(load_briefs(cfg))[:3]
-reqs = requests_for(cfg, briefs)
+reqs = requests_for(cfg, briefs, 1)
 assert [r["custom_id"] for r in reqs] == [b["id"] for b in briefs]
 p = reqs[0]["params"]
 assert set(p) == {"model", "max_tokens", "messages"}  # API defaults: no temperature, thinking, or effort set
