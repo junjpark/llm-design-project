@@ -241,6 +241,7 @@ Formats used across the data:
 | File | Set | Status |
 | --- | --- | --- |
 | `design2code_v4.jsonl`, `design2code_v4_audit.csv` | v4, Opus 5.5 Batch API | **Current**: 2 fail, 33 status pages, 449 in Part 0 |
+| `study23_ids.txt` | the 100 Studies 2–3 briefs: the first 100 of `trial_order`, one id per line (`--sample 100` runs exactly these). Page-type mix against all 449: single item 70% vs 68%, home page 12% vs 12%, list or index 6% vs 10%, other 12% vs 10% (chi-square p ≈ 0.5) | **Current**, drawn 2026-12-14 |
 | `design2code_v3.jsonl`, `design2code_v3_audit.csv` | v3, Opus agent sessions | Record (house style) |
 | `design2code_v2.jsonl` | v2, Llama revised | Record (failed audit, no CSV) |
 | `design2code.jsonl`, `design2code_audit.csv` | v1, Llama | Record (failed; no "v1" in the name) |

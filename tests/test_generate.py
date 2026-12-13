@@ -53,3 +53,6 @@ assert brief_text(b0) in plain and "{" not in plain.replace(brief_text(b0), "")
 bs = fill_prompt(pathlib.Path("prompts/instruct_v5_brainstorm.txt").read_text(), b0, 3)
 assert f"build the page in direction {direction_for(3, b0['id'])}." in bs and "{k}" not in bs
 assert extract_html("1. Bold serif editorial\n2. Neon\n3. Pastel\n4. Grid\n5. Mono\n\n" + page) == page  # the directions list is not part of the page
+
+# Studies 2-3 prompt set: the first 100 briefs of the trial order, so --sample 100 runs exactly these
+assert open("briefs/study23_ids.txt").read().split() == [b["id"] for b in order[:100]]

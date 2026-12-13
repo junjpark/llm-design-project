@@ -23,7 +23,7 @@ At the brainstorm level, the last line becomes "Reply with the 5 numbered direct
 ## Runs
 
 - **Models:** Sonnet 5.5, Qwen2.5-Coder-3B-Instruct and Gemma 3 4B-it, with the v5 settings unchanged (`configs/<model>_v5_nudge.yaml`, `<model>_v5_brainstorm.yaml`; only `name` and `prompt_template` differ, which `tests/test_generate.py` checks).
-- **Pages:** the Studies 2–3 prompt set (100 prompts) × 5 samples, batches 1 to 5, per model and level: 2 levels × 3 models × 500 = 3,000 pages. The none level is the Study 2 set.
+- **Pages:** the Studies 2–3 prompt set (`briefs/study23_ids.txt`, the first 100 of the trial order, so `--sample 100`) × 5 samples, batches 1 to 5, per model and level: 2 levels × 3 models × 500 = 3,000 pages. The none level is the Study 2 set.
 - **Cost:** Sonnet's 1,000 pages cost about $17 at standard prices, about $9 through the Batch API, which `src.generate_claude` uses. The generator prints its own estimate and asks first.
 
 ## Check stage, before the full runs

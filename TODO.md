@@ -48,7 +48,7 @@ About 8,000 new pages. Sonnet pages cost money.
 
 - [x] Download Design2Code (`src/get_design2code.py`)
 - [x] Write and audit the content-only prompts (`briefs/design2code_v4.jsonl`, 449 pass)
-- [ ] Draw the 100 Studies 2–3 prompts at random from the audited set (fixed seed, saved to a file); check their page-type mix is close to the full set's
+- [x] Draw the 100 Studies 2–3 prompts at random from the audited set (fixed seed, saved to a file); check their page-type mix is close to the full set's (`briefs/study23_ids.txt`: the first 100 of the trial order, so `--sample 100` runs them; mix matches, chi-square p ≈ 0.5)
 
 ## 2. Pipeline (build once, run on every set)
 
