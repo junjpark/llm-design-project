@@ -1,0 +1,12 @@
+# Qwen 7B pilot: qwen_inst_v5 with the 7B model. Switching rule in quality/qwen7b_pilot.md.
+name: qwen_inst7b_v5
+model: Qwen/Qwen2.5-Coder-7B-Instruct
+dtype: bfloat16           # 7B does not fit a T4 with room to generate. Run on an L4 or A100.
+max_model_len: 8192       # caps memory on the GPU
+briefs: briefs/design2code_v4.jsonl
+audit: briefs/design2code_v4_audit.csv   # only pages with in_part0 = y
+prompt_template: prompts/instruct_v5.txt
+temperature: 1.0
+min_p: 0.0
+max_tokens: 6000
+seed: 0                   # engine seed; each request also gets its own seed from --batch and the page id

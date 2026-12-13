@@ -37,7 +37,7 @@ Design2Code (484 human pages)
 | Generate Path 2 pages | `notebooks/path2_base.ipynb` on Colab, `CONFIG` = `qwen_base`, `qwen_inst_baseprompt` (T4) or `gemma_pt`, `gemma_it_baseprompt` (L4) | Trial stages 5, 20, 50, 150, then the two full batches. Output goes to Drive `outputs/<config>/batch<N>/`. Needs the repo changes pushed to GitHub (Colab clones it). |
 | See which ids are in a trial stage | `.venv/bin/python -m src.generate --config configs/qwen_inst.yaml --sample 150 --print-ids` | No GPU needed. Same order for every model. |
 | Generate Sonnet pages | `scripts/run_sonnet.sh 50 \| 150 \| full` | Costs money, asks first. Writes `data/outputs/sonnet/batch<N>/`. `CONFIG=configs/sonnet_v5.yaml scripts/run_sonnet.sh 60` runs the v5 pilot (batch 1, 60 briefs) into `data/outputs/sonnet_v5/`. |
-| Generate Qwen or Gemma pages | `notebooks/part0_qwen.ipynb` (T4) or `part0_gemma.ipynb` (L4) on Colab | Cell 7 runs a stage, 8b batch 2 at stage 150, 9 and 10 the full batches. Output goes to Drive `MyDrive/llm-design/outputs/<model>/batch<N>/`; copy it into `data/outputs/` by hand. Set `CONFIG` in cell 2 (`qwen_inst` or `qwen_inst_v5`, resp. `gemma_it`, `gemma_it_v5`) to pick the Part 0 or the v5 round. |
+| Generate Qwen or Gemma pages | `notebooks/part0_qwen.ipynb` (T4; L4 for the 7B) or `part0_gemma.ipynb` (L4) on Colab | Cell 7 runs a stage, 8b batch 2 at stage 150, 9 and 10 the full batches. Output goes to Drive `MyDrive/llm-design/outputs/<model>/batch<N>/`; copy it into `data/outputs/` by hand. Set `CONFIG` in cell 1 for Qwen (`qwen_inst`, `qwen_inst_v5` or `qwen_inst7b_v5`), cell 2 for Gemma (`gemma_it`, `gemma_it_v5`) to pick the Part 0 or the v5 round. |
 | Check v5 pages for loads that break the self-contained rule | `.venv/bin/python -m src.violations check --pages data/outputs/sonnet_v5/batch1` | Writes `violations.jsonl`. Then `retry --pages DIR --config configs/sonnet_v5.yaml` (writes `retry_audit.csv`, `retry.yaml`, prints the generator command; for a Qwen or Gemma config it writes `DIR/colab_retry/b<N>_retry_audit.csv` and `b<N>_retry.yaml` for Drive and prints the Colab steps) and, after generating and checking the retry folder, `merge --pages DIR --retry RETRYDIR` (writes `final.jsonl`). |
 | Render pages | `.venv/bin/python -m src.render --pages data/outputs/sonnet/batch1 --out data/renders/sonnet_batch1 [--part0 \| --ids a,b,c]` | Skips pages already in `render.jsonl`, so reruns are safe. |
 | Render the human pages | `.venv/bin/python -m src.render --pages data/design2code --out data/renders/human --part0` | |
@@ -205,6 +205,7 @@ No tests: `embed`, `contact_sheet`, `make_quality_review`, `sample_handcheck`, `
 | `configs/qwen_inst.yaml` | Qwen2.5-Coder-3B-Instruct, fp16, temp 1.0, min-p 0, 6000 tokens | `src.generate`, Qwen notebook | Current (Part 0 and Path 2 instruct arm) |
 | `configs/gemma_it.yaml` | Gemma 3 4B-it, bf16 (L4), same sampling | `src.generate`, Gemma notebook | Current |
 | `configs/sonnet_v5.yaml`, `qwen_inst_v5.yaml`, `gemma_it_v5.yaml` | The v5 round: copies of the three Part 0 configs, same v4 briefs, `prompts/instruct_v5.txt`. Pages land in `outputs/<name>/batch<N>/` | `src.generate_claude`, `src.generate`, `run_sonnet.sh` (`CONFIG`), the notebooks (`CONFIG`) | Ready, not run yet |
+| `configs/qwen_inst7b_v5.yaml` | `qwen_inst_v5` with Qwen2.5-Coder-7B-Instruct, bf16 on an L4. Rule in `quality/qwen7b_pilot.md` | `src.generate`, `part0_qwen.ipynb` (`CONFIG`) | Pilot, not run yet |
 | `configs/qwen_base.yaml`, `gemma_pt.yaml` | Path 2 base arm, `chat: false`, all 449 Part 0 briefs | `src.generate`, `path2_base` notebook | Ready, not run yet |
 | `configs/qwen_inst_baseprompt.yaml`, `gemma_it_baseprompt.yaml` | Path 2 format control: instruct model, base prompt, `chat: false` | `src.generate`, `path2_base` notebook | Ready, not run yet |
 | `configs/briefs_llama.yaml` | Llama writer config and the banned `layout_words` list | all brief writers (for the word list), tests | Current as the word list |
@@ -213,7 +214,7 @@ No tests: `embed`, `contact_sheet`, `make_quality_review`, `sample_handcheck`, `
 | `prompts/brief_from_page.txt` | brief prompt from page text | brief writers | Current |
 | `prompts/brief_from_idea.txt` | brief prompt from a WebSight idea | Path 3 | Not used yet |
 | `prompts/base.txt` | base-model prompt: `<!DOCTYPE html>`, the brief and the instruct prompt's rules in an HTML comment, then `<html>` for the model to continue | Path 2 base configs | Current (reviewed 2026-11-18) |
-| `notebooks/part0_qwen.ipynb`, `part0_gemma.ipynb` | Colab runners | you | Current. `CONFIG` in cell 2 picks `qwen_inst` or `qwen_inst_v5` (gemma likewise) |
+| `notebooks/part0_qwen.ipynb`, `part0_gemma.ipynb` | Colab runners | you | Current. `CONFIG` picks the config: cell 1 in the Qwen notebook (`qwen_inst`, `qwen_inst_v5`, `qwen_inst7b_v5`), cell 2 in the Gemma one |
 | `notebooks/path2_base.ipynb` | Colab runner for the Path 2 base and format-control arms, one notebook for all four configs (`CONFIG` in cell 1) | you | Current |
 | `notebooks/generate.ipynb` | old runner | nothing | Orphaned; its cell 6 skips the trial stages |
 | `scripts/run_sonnet.sh` | Sonnet stages 50, 60 (the v5 pilot), 150, full; `CONFIG` env var picks the config (default `configs/sonnet.yaml`) | you | Current |
@@ -277,6 +278,7 @@ Formats used across the data:
 | `quality/README.md` | human-page rubric: professional, dated, broken; refusal rule | Example fields still "(to fill in)" |
 | `quality/rater_A.csv`, `rater_B.csv` | `order, id, folder, shared, label, notes`, 257 rows each, 30 shared | A done, B blank |
 | `quality/rater_calibration.md` | Sonnet-vs-Opus rater calibration write-up | Current |
+| `quality/qwen7b_pilot.md` | Qwen 7B pilot: switching rule (switch if at most 10 of 50 pilot pages are broken), written before any 7B page | Fixed 2026-12-13 |
 | `quality/path2_criteria.md` | Path 2 pre-registration: arms, trial gates, broken-rating scope, decision rules, outcomes | Fixed 2026-11-18; changes only as dated notes |
 
 ## 6. Gotchas
