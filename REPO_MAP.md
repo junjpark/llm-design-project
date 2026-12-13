@@ -205,7 +205,7 @@ No tests: `embed`, `contact_sheet`, `make_quality_review`, `sample_handcheck`, `
 | `configs/qwen_inst.yaml` | Qwen2.5-Coder-3B-Instruct, fp16, temp 1.0, min-p 0, 6000 tokens | `src.generate`, Qwen notebook | Current (Part 0 and Path 2 instruct arm) |
 | `configs/gemma_it.yaml` | Gemma 3 4B-it, bf16 (L4), same sampling | `src.generate`, Gemma notebook | Current |
 | `configs/sonnet_v5.yaml`, `qwen_inst_v5.yaml`, `gemma_it_v5.yaml` | The v5 round: copies of the three Part 0 configs, same v4 briefs, `prompts/instruct_v5.txt`. Pages land in `outputs/<name>/batch<N>/` | `src.generate_claude`, `src.generate`, `run_sonnet.sh` (`CONFIG`), the notebooks (`CONFIG`) | Ready, not run yet |
-| `configs/qwen_inst7b_v5.yaml` | `qwen_inst_v5` with Qwen2.5-Coder-7B-Instruct, bf16 on an L4. Rule in `quality/qwen7b_pilot.md` | `src.generate`, `part0_qwen.ipynb` (`CONFIG`) | Pilot, not run yet |
+| `configs/qwen_inst7b_v5.yaml` | `qwen_inst_v5` with Qwen2.5-Coder-7B-Instruct, bf16 on an L4. Rule in `quality/qwen7b_pilot.md` | `src.generate`, `part0_qwen.ipynb` (`CONFIG`) | Pilot run 2026-12-13: 12 of 50 broken, failed the rule; not used |
 | `configs/qwen_base.yaml`, `gemma_pt.yaml` | Path 2 base arm, `chat: false`, all 449 Part 0 briefs | `src.generate`, `path2_base` notebook | Ready, not run yet |
 | `configs/qwen_inst_baseprompt.yaml`, `gemma_it_baseprompt.yaml` | Path 2 format control: instruct model, base prompt, `chat: false` | `src.generate`, `path2_base` notebook | Ready, not run yet |
 | `configs/briefs_llama.yaml` | Llama writer config and the banned `layout_words` list | all brief writers (for the word list), tests | Current as the word list |
@@ -278,7 +278,7 @@ Formats used across the data:
 | `quality/README.md` | human-page rubric: professional, dated, broken; refusal rule | Example fields still "(to fill in)" |
 | `quality/rater_A.csv`, `rater_B.csv` | `order, id, folder, shared, label, notes`, 257 rows each, 30 shared | A done, B blank |
 | `quality/rater_calibration.md` | Sonnet-vs-Opus rater calibration write-up | Current |
-| `quality/qwen7b_pilot.md` | Qwen 7B pilot: switching rule (switch if at most 10 of 50 pilot pages are broken), written before any 7B page | Fixed 2026-12-13 |
+| `quality/qwen7b_pilot.md` | Qwen 7B pilot: switching rule (switch if at most 10 of 50 pilot pages are broken), written before any 7B page, and its outcome (failed, Qwen stays 3B) | Fixed 2026-12-13 |
 | `quality/path2_criteria.md` | Path 2 pre-registration: arms, trial gates, broken-rating scope, decision rules, outcomes | Fixed 2026-11-18; changes only as dated notes |
 
 ## 6. Gotchas
