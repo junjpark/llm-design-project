@@ -1,0 +1,15 @@
+# Study 3 sampling lever (top_p = 0.95), quality/study3_sampling.md. Same as qwen_inst_v5.yaml except name and top_p.
+# v5: the same v4 briefs generated again with the any-font prompt (prompts/instruct_v5.txt, see STYLE_METHODS.md).
+# Part 0 and Path 2 share the instruct runs: Part 0's AI sets for this model are Path 2's instruct arm.
+name: qwen_inst_v5_topp095
+model: Qwen/Qwen2.5-Coder-3B-Instruct
+dtype: float16            # T4 has no bf16
+max_model_len: 8192       # caps memory on the GPU
+briefs: briefs/design2code_v4.jsonl
+audit: briefs/design2code_v4_audit.csv   # only pages with in_part0 = y
+prompt_template: prompts/instruct_v5.txt
+temperature: 1.0
+top_p: 0.95
+min_p: 0.0
+max_tokens: 6000
+seed: 0                   # engine seed; each request also gets its own seed from --batch and the page id

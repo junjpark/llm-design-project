@@ -1,0 +1,16 @@
+# Study 3 sampling lever (temperature = 1.3), quality/study3_sampling.md. Same as gemma_it_v5.yaml except name and temperature.
+# v5: the same v4 briefs generated again with the any-font prompt (prompts/instruct_v5.txt, see STYLE_METHODS.md).
+# Part 0 and Path 2 share the instruct runs: Part 0's AI sets for this model are Path 2's instruct arm.
+name: gemma_it_v5_temp13
+model: google/gemma-3-4b-it
+dtype: bfloat16           # vLLM refuses fp16 for Gemma 3. Run on an L4 or A100, not a T4.
+max_model_len: 8192       # caps memory on the GPU
+briefs: briefs/design2code_v4.jsonl
+audit: briefs/design2code_v4_audit.csv   # only pages with in_part0 = y
+prompt_template: prompts/instruct_v5.txt
+llm_kwargs:
+  limit_mm_per_prompt: {image: 0}   # Gemma 3 is multimodal; text only frees the vision memory
+temperature: 1.3
+min_p: 0.0
+max_tokens: 6000
+seed: 0                   # engine seed; each request also gets its own seed from --batch and the page id

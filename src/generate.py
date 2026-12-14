@@ -50,6 +50,11 @@ def trial_order(briefs):
 	return sorted(pilot, key=briefs.index) + rest
 
 
+def sampling(cfg):
+	"""vLLM SamplingParams from a config. top_p defaults to 1.0 (vLLM's own default), so configs without it run as before."""
+	return {"temperature": cfg["temperature"], "top_p": cfg.get("top_p", 1.0), "min_p": cfg["min_p"], "max_tokens": cfg["max_tokens"]}
+
+
 def seed_for(batch, pid):
 	return zlib.crc32(f"{batch}:{pid}".encode())  # stable across runs and machines, unlike hash()
 
@@ -117,7 +122,7 @@ def main():
 	template = pathlib.Path(cfg["prompt_template"]).read_text()
 	prompts = [fill_prompt(template, b, a.batch) for b in todo]
 	stop = {} if cfg.get("chat", True) else {"stop": ["</html>"], "include_stop_str_in_output": True}
-	params = [SamplingParams(temperature=cfg["temperature"], min_p=cfg["min_p"], max_tokens=cfg["max_tokens"], seed=seed_for(a.batch, b["id"]), **stop) for b in todo]
+	params = [SamplingParams(**sampling(cfg), seed=seed_for(a.batch, b["id"]), **stop) for b in todo]
 	if cfg.get("chat", True):
 		results = llm.chat([[{"role": "user", "content": p}] for p in prompts], params)
 	else:

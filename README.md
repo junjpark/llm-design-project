@@ -67,8 +67,8 @@ Scores are always compared at the same number of pages and reported per dimensio
 
 | Lever | Levels | Pages |
 | --- | --- | --- |
-| Temperature | 3 values, top_p = 1 | the Study 2 prompts × 5 samples |
-| top_p | 3 values, default temperature | the Study 2 prompts × 5 samples |
+| Temperature | 0.7 · 1.0 · 1.3, top_p = 1 (values and gates in `quality/study3_sampling.md`) | the Study 2 prompts × 5 samples |
+| top_p | 0.8 · 0.95 · 1.0, temperature = 1.0 | the Study 2 prompts × 5 samples |
 | Design instruction | none · nudge · brainstorm (wording in `quality/study3_design_instruction.md`) | the Study 2 prompts × 5 samples |
 
 - **Measure:** at each level, Vendi as a percentage of human (one sample per prompt vs the human pages for the same 100 prompts) and content sensitivity.

@@ -1,7 +1,7 @@
 """Self-check for the parts of src/generate.py that need no GPU. Run from the repo root: python -m tests.test_generate"""
 import pathlib, random
 import yaml
-from src.generate import DIRECTIONS, brief_text, direction_for, extract_html, fill_prompt, load_briefs, page_of, seed_for, trial_order
+from src.generate import DIRECTIONS, brief_text, direction_for, extract_html, fill_prompt, load_briefs, page_of, sampling, seed_for, trial_order
 
 for name in ("qwen_inst", "gemma_it", "qwen_base", "gemma_pt", "qwen_inst_baseprompt", "gemma_it_baseprompt"):
 	cfg = yaml.safe_load(open(f"configs/{name}.yaml"))
@@ -47,6 +47,15 @@ for level in ("nudge", "brainstorm"):
 	t5 = pathlib.Path("prompts/instruct_v5.txt").read_text()
 	tl = pathlib.Path(f"prompts/instruct_v5_{level}.txt").read_text()
 	assert t5.split("</brief>")[1].split("Write the whole page")[1].split("Reply")[0] == tl.split("Write the whole page")[1].split("Reply")[0]  # same page rules
+LEVERS = {"temp07": ("temperature", 0.7), "temp13": ("temperature", 1.3), "topp080": ("top_p", 0.8), "topp095": ("top_p", 0.95)}
+for m in ("qwen_inst", "gemma_it"):
+	old = yaml.safe_load(open(f"configs/{m}_v5.yaml"))
+	assert sampling(old) == {"temperature": 1.0, "top_p": 1.0, "min_p": 0.0, "max_tokens": 6000}  # the Study 2 level of both levers
+	for s, (k, v) in LEVERS.items():
+		new = yaml.safe_load(open(f"configs/{m}_v5_{s}.yaml"))
+		assert new["name"] == f"{m}_v5_{s}"
+		assert {x: y for x, y in new.items() if x not in ("name", k)} == {x: y for x, y in old.items() if x not in ("name", k)}
+		assert sampling(new) == {**sampling(old), k: v}  # one setting moves, the other stays at 1.0
 b0 = briefs[0]
 plain = fill_prompt(pathlib.Path("prompts/instruct_v5.txt").read_text(), b0, 3)
 assert brief_text(b0) in plain and "{" not in plain.replace(brief_text(b0), "")

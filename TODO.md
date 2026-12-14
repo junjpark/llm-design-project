@@ -38,7 +38,7 @@ About 8,000 new pages. Sonnet pages cost money.
 ## 0. Decide first
 
 - [ ] **484 or 449 prompts for Study 1.** The design doc says 484; the audit dropped 33 error/status pages and 2 failed prompts, and all existing pages use 449.
-- [ ] **Temperature and top_p values.** Include the default (temperature 1.0, top_p 1.0) as one level so Study 2 pages count as that level.
+- [x] **Temperature and top_p values:** temperature 0.7, 1.0, 1.3 and top_p 0.8, 0.95, 1.0; 1.0 is the Study 2 level of both (2026-12-14, `quality/study3_sampling.md`).
 - [x] **Sonnet:** Sonnet 5.5 rejects non-default temperature and top_p (checked 2026-12-14), so it skips both rows.
 - [ ] **Bootstrap unit:** resample prompts, not pages, so all samples of a prompt stay together.
 - [ ] **Matched page counts:** how to subsample when two sets differ in size (e.g. pooled vs single model).
@@ -99,8 +99,7 @@ About 8,000 new pages. Sonnet pages cost money.
 
 Every set is the 100 prompts × 5 samples. For each lever × level × model: generate → render → 4 embeddings → Vendi (% of human) and content sensitivity. The default level of each lever is the Study 2 set.
 
-- [ ] Temperature: Qwen, Gemma; 2 new values
-- [ ] top_p: Qwen, Gemma; 2 new values
+- [ ] Temperature (0.7, 1.3) and top_p (0.8, 0.95), Qwen and Gemma: approve `quality/study3_sampling.md`, run its 160-page check stage (notebook cell 12) and broken rating, then the full runs
 - [ ] Design instruction: approve `quality/study3_design_instruction.md`, run its 20-brief check stage, then all 3 models at the nudge and brainstorm levels (none = Study 2)
 - [ ] Results table: lever × level × model × dimension; compare models at the same level
 
