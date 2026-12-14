@@ -99,7 +99,7 @@ About 8,000 new pages. Sonnet pages cost money.
 
 Every set is the 100 prompts × 5 samples. For each lever × level × model: generate → render → 4 embeddings → Vendi (% of human) and content sensitivity. The default level of each lever is the Study 2 set.
 
-- [ ] Temperature (0.7, 1.3) and top_p (0.8, 0.95), Qwen and Gemma: approve `quality/study3_sampling.md`, run its 160-page check stage (notebook cell 12) and broken rating, then the full runs
+- [ ] Temperature (0.7, 1.3) and top_p (0.8, 0.95), Qwen and Gemma: check stage passed all gates (2026-12-14, `quality/study3_sampling.md`); approve the doc, run the 4,000-page full runs (notebook cell 13), then violations, retry, render and broken rating
 - [ ] Design instruction: approve `quality/study3_design_instruction.md`, run its 20-brief check stage, then all 3 models at the nudge and brainstorm levels (none = Study 2)
 - [ ] Results table: lever × level × model × dimension; compare models at the same level
 

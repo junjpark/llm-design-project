@@ -33,9 +33,22 @@ The first 20 briefs of the trial order, batch 1, for each model and new value: 2
 
 If a gate fails, the run stops for a decision. If temperature 1.3 fails gate 1 or 3, the next value tried is 1.2, with a new check stage; every value tried is reported. A page that fails a gate is model output and is reported.
 
+### Check-stage results (2026-12-14)
+
+All gates passed. Gate 1: no page cut off. Gate 2: one reply with no HTML (Qwen temperature 1.3, brief 16639: 22 tokens of gibberish). Gate 3: the raters agreed on 146 of 160 pages; the user kept 6 and dropped 8 of the 14 one-rater flags. Broken pages, of 20:
+
+| Level | Qwen | Gemma |
+|---|---|---|
+| temperature 0.7 | 7 | 3 |
+| temperature 1.3 | 11 | 4 |
+| top_p 0.8 | 7 | 2 |
+| top_p 0.95 | 7 | 2 |
+
+Projected common brief set: temperature 64.6, top_p 82.8 (minimum 50). Temperature 1.3 stays; no 1.2 run. Ratings are in `data/renders/study3_sampling_check_blind/` (`broken.json`, `verdicts.txt`).
+
 ## Full runs
 
-The 100 Studies 2–3 briefs (`briefs/study23_ids.txt`, `--sample 100`) × 5 samples (batches 1 to 5) for each model and new value: 2 models × 4 values × 500 = 4,000 pages, free on Colab. The check stage's 20 pages are the first 20 of batch 1 and are kept (the stages nest). Violation check, retry, render and broken rating as for the Study 2 batches.
+The 100 Studies 2–3 briefs (`briefs/study23_ids.txt`, `--sample 100`) × 5 samples (batches 1 to 5) for each model and new value: 2 models × 4 values × 500 = 4,000 pages, free on Colab (notebook cell 13). The check stage's 20 pages are the first 20 of batch 1 and are kept (the stages nest). Violation check, retry, render and broken rating as for the Study 2 batches.
 
 ## Scoring and reporting
 
