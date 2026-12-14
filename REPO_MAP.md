@@ -284,6 +284,7 @@ Formats used across the data:
 | `quality/rater_A.csv`, `rater_B.csv` | `order, id, folder, shared, label, notes`, 257 rows each, 30 shared | A done, B blank |
 | `quality/rater_calibration.md` | Sonnet-vs-Opus rater calibration write-up | Current |
 | `quality/study3_design_instruction.md` | Study 3 design instruction lever: levels, exact wording, direction rule, check-stage gates | Draft 2026-12-14, fixed when both partners approve |
+| `quality/study23_broken_rule.md` | Studies 2–3 broken-page rule: drop pages not briefs, common brief sets (87 for W and A, 83 for Vendi in Study 2), 50-brief minimum, with the per-model counts | Draft 2026-12-14, fixed when both partners approve |
 | `quality/qwen7b_pilot.md` | Qwen 7B pilot: switching rule (switch if at most 10 of 50 pilot pages are broken), written before any 7B page, and its outcome (failed, Qwen stays 3B) | Fixed 2026-12-13 |
 | `quality/path2_criteria.md` | Path 2 pre-registration: arms, trial gates, broken-rating scope, decision rules, outcomes | Fixed 2026-11-18; changes only as dated notes |
 

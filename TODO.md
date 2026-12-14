@@ -42,7 +42,7 @@ About 8,000 new pages. Sonnet pages cost money.
 - [x] **Sonnet:** Sonnet 5.5 rejects non-default temperature and top_p (checked 2026-12-14), so it skips both rows.
 - [ ] **Bootstrap unit:** resample prompts, not pages, so all samples of a prompt stay together.
 - [ ] **Matched page counts:** how to subsample when two sets differ in size (e.g. pooled vs single model).
-- [ ] **Broken pages:** Part 0 rated them; the design doc doesn't mention it. Keep the rating and report with and without broken pages, or drop it?
+- [ ] **Broken pages:** keep the rating and report every number with all pages and broken-free (broken-free is interpreted). Study 1 drops a broken brief from every set; Studies 2–3 drop single pages, with a common brief set and a 50-brief minimum: approve `quality/study23_broken_rule.md` (draft 2026-12-14).
 
 ## 1. Prompts
 
