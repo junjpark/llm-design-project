@@ -18,8 +18,8 @@ retry   for the flagged ids, writes an audit CSV (the config's audit with in_par
         config with name <name>_retry and that audit). DIR must be named batch<N>; the retry batch is 10 + N, so
         every page gets a new seed (seed_for), and lands in OUT/<name>_retry/batch<10+N>. Run check on that folder too.
         Claude config (src.generate_claude, runs locally): DIR/retry_audit.csv and DIR/retry.yaml, then prints the command.
-        vLLM config (src.generate, Colab only): DIR/colab_retry/b<N>_retry_audit.csv and b<N>_retry.yaml, with audit set
-        to the Drive path DRIVE/colab_retry/b<N>_retry_audit.csv. Prints the steps: upload both files to
+        vLLM config (src.generate, Colab only): DIR/colab_retry/<name>_b<N>_retry_audit.csv and <name>_b<N>_retry.yaml, with audit set
+        to the Drive path DRIVE/colab_retry/<name>_b<N>_retry_audit.csv. Prints the steps: upload both files to
         MyDrive/llm-design/colab_retry/, run the notebook command, download the retry folder into data/outputs.
 merge   writes DIR/final.jsonl, per id: source "original" if the original page is ok, "retry" if the retry page is
         ok, else "broken". Reads the violations.jsonl of both folders. Copies and overwrites no page."""
@@ -121,7 +121,7 @@ def retry(a):
 	colab = module == "src.generate"  # vLLM configs only run in Colab, which cannot see data/
 	dest = pages / "colab_retry" if colab else pages
 	dest.mkdir(exist_ok=True)
-	stem = f"b{batch}_retry" if colab else "retry"
+	stem = f"{name}_b{batch}_retry" if colab else "retry"  # the name keeps configs apart in the one Drive folder
 	audit, yaml = dest / f"{stem}_audit.csv", dest / f"{stem}.yaml"
 	with open(audit, "w", newline="") as f:
 		w = csv.DictWriter(f, reader.fieldnames)

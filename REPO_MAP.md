@@ -9,7 +9,7 @@ Every command, function, config, and data file in this repo: what it does, what 
 - `data/` is gitignored and lives in the shared Google Drive. Nothing in it can be restored from git.
 - `.env` holds `ANTHROPIC_API_KEY`. Never print, paste, or commit it.
 - Anything that sends to the Anthropic API costs money: `src.generate_claude`, `src.api_briefs`, `scripts/run_sonnet.sh`. Each prints an estimate and asks first; do not pass `--yes` without the owner's go-ahead.
-- Tests are scripts with asserts, not pytest: `.venv/bin/python -m tests.test_<name>`. All 13 pass.
+- Tests are scripts with asserts, not pytest: `.venv/bin/python -m tests.test_<name>`. All 14 pass.
 
 ## 1. The pipeline in one picture
 
@@ -37,14 +37,15 @@ Design2Code (484 human pages)
 | Generate Path 2 pages | `notebooks/path2_base.ipynb` on Colab, `CONFIG` = `qwen_base`, `qwen_inst_baseprompt` (T4) or `gemma_pt`, `gemma_it_baseprompt` (L4) | Trial stages 5, 20, 50, 150, then the two full batches. Output goes to Drive `outputs/<config>/batch<N>/`. Needs the repo changes pushed to GitHub (Colab clones it). |
 | See which ids are in a trial stage | `.venv/bin/python -m src.generate --config configs/qwen_inst.yaml --sample 150 --print-ids` | No GPU needed. Same order for every model. |
 | Generate Sonnet pages | `scripts/run_sonnet.sh 50 \| 150 \| full` | Costs money, asks first. Writes `data/outputs/sonnet/batch<N>/`. `CONFIG=configs/sonnet_v5.yaml scripts/run_sonnet.sh 60` runs the v5 pilot (batch 1, 60 briefs) into `data/outputs/sonnet_v5/`. |
-| Generate Qwen or Gemma pages | `notebooks/part0_qwen.ipynb` (T4; L4 for the 7B) or `part0_gemma.ipynb` (L4) on Colab | Cell 7 runs a stage, 8b batch 2 at stage 150, 9 and 10 the full batches, 11 batches 3 to 5 on the 100 Studies 2–3 briefs (v5 configs only), 12 the Study 3 sampling check stage (20 briefs at each new temperature and top_p), 13 its full runs (100 briefs, batches 1 to 5). Output goes to Drive `MyDrive/llm-design/outputs/<model>/batch<N>/`; copy it into `data/outputs/` by hand. Set `CONFIG` in cell 1 for Qwen (`qwen_inst`, `qwen_inst_v5` or `qwen_inst7b_v5`), cell 2 for Gemma (`gemma_it`, `gemma_it_v5`) to pick the Part 0 or the v5 round. |
-| Check v5 pages for loads that break the self-contained rule | `.venv/bin/python -m src.violations check --pages data/outputs/sonnet_v5/batch1` | Writes `violations.jsonl`. Then `retry --pages DIR --config configs/sonnet_v5.yaml` (writes `retry_audit.csv`, `retry.yaml`, prints the generator command; for a Qwen or Gemma config it writes `DIR/colab_retry/b<N>_retry_audit.csv` and `b<N>_retry.yaml` for Drive and prints the Colab steps) and, after generating and checking the retry folder, `merge --pages DIR --retry RETRYDIR` (writes `final.jsonl`). |
+| Generate Qwen or Gemma pages | `notebooks/part0_qwen.ipynb` (T4; L4 for the 7B) or `part0_gemma.ipynb` (L4) on Colab | Cell 7 runs a stage, 8b batch 2 at stage 150, 9 and 10 the full batches, 11 batches 3 to 5 on the 100 Studies 2–3 briefs (v5 configs only), 12 the Study 3 sampling check stage (20 briefs at each new temperature and top_p), 13 its full runs (100 briefs, batches 1 to 5), 14 the Study 3 design instruction check stage (20 briefs at nudge and brainstorm, then `src.design_gates`), 15 its full runs (100 briefs, batches 1 to 5). Output goes to Drive `MyDrive/llm-design/outputs/<model>/batch<N>/`; copy it into `data/outputs/` by hand. Set `CONFIG` in cell 1 for Qwen (`qwen_inst`, `qwen_inst_v5` or `qwen_inst7b_v5`), cell 2 for Gemma (`gemma_it`, `gemma_it_v5`) to pick the Part 0 or the v5 round. |
+| Check v5 pages for loads that break the self-contained rule | `.venv/bin/python -m src.violations check --pages data/outputs/sonnet_v5/batch1` | Writes `violations.jsonl`. Then `retry --pages DIR --config configs/sonnet_v5.yaml` (writes `retry_audit.csv`, `retry.yaml`, prints the generator command; for a Qwen or Gemma config it writes `DIR/colab_retry/<name>_b<N>_retry_audit.csv` and `<name>_b<N>_retry.yaml` for Drive and prints the Colab steps) and, after generating and checking the retry folder, `merge --pages DIR --retry RETRYDIR` (writes `final.jsonl`). |
 | Render pages | `.venv/bin/python -m src.render --pages data/outputs/sonnet/batch1 --out data/renders/sonnet_batch1 [--part0 \| --ids a,b,c]` | Skips pages already in `render.jsonl`, so reruns are safe. |
 | Render the human pages | `.venv/bin/python -m src.render --pages data/design2code --out data/renders/human --part0` | |
 | Embed a render folder | `HF_HUB_OFFLINE=1 .venv/bin/python -m src.embed --renders data/renders/sonnet_batch1` | Writes `embeddings.npz` in that folder. |
 | Extract the style tracks | `.venv/bin/python -m src.style --pages data/design2code --renders data/renders/human` | After `src.render`. Resumable; rebuilds every `<track>.npz` from `style.jsonl`. Typography waits until every font family has tags. |
 | Score a style track | `.venv/bin/python -m src.score --vectors color.npz --set human=... --set ... --ids <ids> [--sigma S]` | Color is Euclidean (RBF Vendi at sigma, 0.5 and 2 sigma); pin sigma from the 449 human pages. |
 | Score sets against human | `.venv/bin/python -m src.score --set human=data/renders/human --set sonnet_b1=data/renders/sonnet_batch1 --ids <ids>` | First `--set` is the reference. Always pass `--ids`: `human` holds extra pages. |
+| Check the Study 3 design instruction gates | `.venv/bin/python -m src.design_gates data/outputs/sonnet_v5_nudge/batch1 data/outputs/sonnet_v5_brainstorm/batch1` | After the check stage (Colab cell 14 runs it for Qwen and Gemma). Gates in `quality/study3_design_instruction.md`. |
 | Check the Path 2 trial gates | `.venv/bin/python -m src.path2_gates --stage 20` | After rendering each arm into `data/renders/<arm>_batch1`. |
 | See validity next to diversity per set | `.venv/bin/python -m src.validity > data/renders/v4_validity.txt` | Render failures, cut-offs, refusals, broken rate, on-brief (link coverage) and Vendi per set, on 150 and 449 briefs. |
 | Score without broken pages | add `--exclude data/renders/v4_blind/exclude_sonnet_b1.json` | Drops each listed brief from every set. |
@@ -120,7 +121,7 @@ Design2Code (484 human pages)
 - `page_of(cfg, prompt, reply)`: the saved page. Instruct: `extract_html(reply)`. Base (`chat: false`): prompt plus continuation, since the prompt is the start of the file; base runs also stop at the first `</html>`.
 - `main()`.
 
-**`src/violations.py`**: violation check for the v5 pages (`STYLE_METHODS.md`, "Violation check"). CLI `python -m src.violations check|retry|merge`, standard library only, no network. `check --pages DIR` writes `DIR/violations.jsonl` (`id, ok, loads`; a load is `{kind, url}` with kind `link-stylesheet`, `@import` or `script-src`; font-service CSS is allowed) and prints counts by kind and host. `retry --pages DIR --config C` writes `DIR/retry_audit.csv` (`in_part0 = y` only for flagged ids) and `DIR/retry.yaml` (`name` `<name>_retry`), and prints the unchanged generator's command (retry batch = 10 + N); for a vLLM config (Colab only) it writes `DIR/colab_retry/b<N>_retry_audit.csv` and `b<N>_retry.yaml` instead, with `audit` set to the Drive path (constant `DRIVE`), and prints the upload/run/download steps. `merge --pages DIR --retry RETRYDIR` writes `DIR/final.jsonl` (`id, source`: original, retry, or broken); copies no page.
+**`src/violations.py`**: violation check for the v5 pages (`STYLE_METHODS.md`, "Violation check"). CLI `python -m src.violations check|retry|merge`, standard library only, no network. `check --pages DIR` writes `DIR/violations.jsonl` (`id, ok, loads`; a load is `{kind, url}` with kind `link-stylesheet`, `@import` or `script-src`; font-service CSS is allowed) and prints counts by kind and host. `retry --pages DIR --config C` writes `DIR/retry_audit.csv` (`in_part0 = y` only for flagged ids) and `DIR/retry.yaml` (`name` `<name>_retry`), and prints the unchanged generator's command (retry batch = 10 + N); for a vLLM config (Colab only) it writes `DIR/colab_retry/<name>_b<N>_retry_audit.csv` and `<name>_b<N>_retry.yaml` instead, with `audit` set to the Drive path (constant `DRIVE`), and prints the upload/run/download steps. `merge --pages DIR --retry RETRYDIR` writes `DIR/final.jsonl` (`id, source`: original, retry, or broken); copies no page.
 - `allowed_font_css(url)`: the URL is a stylesheet on a `FONT_CSS` host and path.
 - `imports(css)`, `loads_of(html)`: the `@import` URLs of a CSS text; the disallowed loads of a page. `jsonl(path)`, `check(a)`, `retry(a)`, `merge(a)`, `main()`.
 - Constants: `FONT_CSS` (the allowed font services and paths), `IMPORT`.
@@ -163,6 +164,8 @@ Design2Code (484 human pages)
 - `jsonl(path)`, `broken_count(name, ids, rated, broken, refused)` (None when some pages were never rated), `main()`.
 - `link_coverage(page, links)`: on-topic check, the share of a brief's link labels in the page's visible text (comments, head, style, script excluded). Path 2 trial gate 3 and the "On brief" column; reported, never used to drop pages (brokenness is layout only).
 
+**`src/design_gates.py`**: check-stage gates for the Study 3 design instruction lever (`quality/study3_design_instruction.md`). CLI `python -m src.design_gates DIR...`, one batch folder each: cut off at max_tokens (at most 1 in 10), no HTML document (at most 1 in 20) and, for a `_brainstorm` config, 5 numbered directions before the HTML (at least 9 in 10). Prints pass or FAIL per gate. Reads `pages.jsonl` only.
+
 **`src/path2_gates.py`**: Path 2 trial gates 1 to 3 (`quality/path2_criteria.md`) for the four base-prompt arms at one stage. CLI `python -m src.path2_gates --stage N [--batch 1]`; render each arm first. Never computes diversity.
 - `mechanics_ok(prompt, page, finish)`: gate 1 for one page. `jsonl(path)`, `main()`.
 
@@ -195,6 +198,7 @@ Design2Code (484 human pages)
 | `test_blind_rating.py` | `src.blind_rating` |
 | `test_validity.py` | `src.validity` broken count and link coverage |
 | `test_violations.py` | `src.violations`: allowed font links, flagged loads, retry files, merge |
+| `test_design_gates.py` | `src.design_gates`: direction-list and HTML checks, gate limits |
 | `test_path2_gates.py` | `src.path2_gates` gate 1 page check |
 | `sample_ideas.jsonl`, `sample_pages.jsonl` | fixtures nothing references |
 

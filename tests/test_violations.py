@@ -54,16 +54,16 @@ with tempfile.TemporaryDirectory() as t:
 	retry(types.SimpleNamespace(pages=d, config=vcfg))
 	retry(types.SimpleNamespace(pages=d2, config=vcfg))
 	c = d / "colab_retry"
-	assert sorted(p.name for p in c.iterdir()) == ["b1_retry.yaml", "b1_retry_audit.csv"]  # batch 2 wrote beside batch 1, not here
-	assert sorted(p.name for p in (d2 / "colab_retry").iterdir()) == ["b2_retry.yaml", "b2_retry_audit.csv"]
+	assert sorted(p.name for p in c.iterdir()) == ["v_v5_b1_retry.yaml", "v_v5_b1_retry_audit.csv"]  # batch 2 wrote beside batch 1, not here
+	assert sorted(p.name for p in (d2 / "colab_retry").iterdir()) == ["v_v5_b2_retry.yaml", "v_v5_b2_retry_audit.csv"]
 	assert not (d / "retry.yaml").exists() and not (d / "retry_audit.csv").exists()
-	drive = "audit: /content/drive/MyDrive/llm-design/colab_retry/b%d_retry_audit.csv\n"
-	text = (c / "b1_retry.yaml").read_text()
+	drive = "audit: /content/drive/MyDrive/llm-design/colab_retry/v_v5_b%d_retry_audit.csv\n"
+	text = (c / "v_v5_b1_retry.yaml").read_text()
 	assert "name: v_v5_retry\n" in text and drive % 1 in text and "model: some/model" in text and "# v5" in text
-	assert drive % 2 in (d2 / "colab_retry" / "b2_retry.yaml").read_text()
-	got = list(csv.DictReader(open(c / "b1_retry_audit.csv")))
+	assert drive % 2 in (d2 / "colab_retry" / "v_v5_b2_retry.yaml").read_text()
+	got = list(csv.DictReader(open(c / "v_v5_b1_retry_audit.csv")))
 	assert [(r["id"], r["in_part0"]) for r in got] == [("1", "n"), ("2", "y"), ("3", "y"), ("4", "n"), ("5", "n")]
-	assert [r["in_part0"] for r in csv.DictReader(open(d2 / "colab_retry" / "b2_retry_audit.csv"))] == ["n", "n", "n", "y", "n"]
+	assert [r["in_part0"] for r in csv.DictReader(open(d2 / "colab_retry" / "v_v5_b2_retry_audit.csv"))] == ["n", "n", "n", "y", "n"]
 
 	scfg = t / "s_v5.yaml"  # a Claude config runs locally: unchanged
 	scfg.write_text(cfg.read_text().replace("model: some/model", "model: claude-x").replace("m_v5", "s_v5"))
