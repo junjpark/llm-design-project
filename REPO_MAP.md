@@ -52,7 +52,7 @@ Design2Code (484 human pages)
 | Look at pages side by side | `.venv/bin/python -m src.contact_sheet --out sheet.png --col "Human=data/renders/human/{id}_wf.png" --col "Sonnet=data/renders/sonnet_batch1/{id}_wf.png" --ids a,b` | One row per id. |
 | Set up a blind broken rating | `.venv/bin/python -m src.blind_rating build --out DIR --ids <ids> --set human=data/renders/human --set sonnet_b1=...` | Same ids for every set. Writes `pages/NNN.png`, `key.json`, `RUBRIC.md`, `chunks.json`. |
 | Check a rater file | `.venv/bin/python -m src.blind_rating check DIR/rater1.jsonl` | Format check, lists unrated pages. |
-| Merge the ratings | `.venv/bin/python -m src.blind_rating merge DIR` | Needs `rater1.jsonl`, `rater2.jsonl`, `verdicts.txt`. Writes `broken.json`. |
+| Merge the ratings | `.venv/bin/python -m src.blind_rating merge DIR` | Needs `rater1.jsonl`, `rater2.jsonl`, `verdicts.txt`. Writes `broken.json`. A `drop` line for a page both raters flagged also removes it (a reviewed screenshot artifact). |
 | Audit briefs (show, check, merge) | `python handcheck/audit/show.py 1 20`, `check.py FILE`, `disagree.py A B`, `agreed.py A B`, `merge.py` | `AUDIT=v1\|v2\|v3\|trial\|trial3` picks an older set; default v4. |
 | Check the pipeline still works | `.claude/skills/verify-pipeline/verify.sh doctor`, then `verify.sh run` | 3 pages into `data/verify/<run>/`. `verify.sh clean` removes runs. |
 | Rebuild the human quality-rating folders | `.venv/bin/python -m src.make_quality_review` | Skips sheets that already exist, so it never wipes labels. |

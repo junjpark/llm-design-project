@@ -24,7 +24,7 @@ At the brainstorm level, the last line becomes "Reply with the 5 numbered direct
 
 - **Models:** Sonnet 5.5, Qwen2.5-Coder-3B-Instruct and Gemma 3 4B-it, with the v5 settings unchanged (`configs/<model>_v5_nudge.yaml`, `<model>_v5_brainstorm.yaml`; only `name` and `prompt_template` differ, which `tests/test_generate.py` checks).
 - **Pages:** the Studies 2–3 prompt set (`briefs/study23_ids.txt`, the first 100 of the trial order, so `--sample 100`) × 5 samples, batches 1 to 5, per model and level: 2 levels × 3 models × 500 = 3,000 pages. The none level is the Study 2 set.
-- **Cost:** Sonnet's 1,000 pages cost about $22 through the Batch API, which `src.generate_claude` uses (the 1,198 Sonnet v5 pages average about 980 input and 4,200 output tokens, $0.022 a page), about $44 at standard prices. The generator prints its own estimate and asks first; for a new config it assumes 3,000 output tokens a page, so its first estimate is about a quarter low.
+- **Cost:** Sonnet's 1,000 pages cost about $35 through the Batch API, which `src.generate_claude` uses. The check stage measured it: nudge pages average about 5,400 output tokens ($0.028 a page) and brainstorm pages about 8,300 ($0.042), against 4,200 for the none level. The generator prints its own estimate and asks first; it bases that on the pages already in the folder, or 3,000 output tokens a page for an empty one.
 
 ## Check stage, before the full runs
 

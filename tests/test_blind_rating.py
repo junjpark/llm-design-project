@@ -14,4 +14,10 @@ assert not (d / "broken.json").exists()  # one-rater flags 2 and 4 still need ve
 (d / "verdicts.txt").write_text("2 keep the hole is real\n4 drop a deliberate gap\n")
 merge(argparse.Namespace(dir=d))
 assert json.load(open(d / "broken.json"))["broken"] == [["gemma", "341"], ["qwen", "341"]]  # agreed 1 plus kept 2
+(d / "verdicts.txt").write_text("1 drop screenshot artifact\n2 keep the hole is real\n4 drop a deliberate gap\n")
+merge(argparse.Namespace(dir=d))
+assert json.load(open(d / "broken.json"))["broken"] == [["gemma", "341"]]  # a drop verdict overrules an agreed flag
+(d / "verdicts.txt").write_text("1 keep reviewed\n2 keep the hole is real\n4 drop a deliberate gap\n")
+merge(argparse.Namespace(dir=d))
+assert json.load(open(d / "broken.json"))["broken"] == [["gemma", "341"], ["qwen", "341"]]  # keep on an agreed flag changes nothing
 print("all checks passed")

@@ -12,7 +12,8 @@ it), DIR/RUBRIC.md is the broken rule, and DIR/chunks.json splits the numbers in
 Raters write DIR/rater1.jsonl and DIR/rater2.jsonl, one line per page:
 	{"n": 12, "broken": "y"|"n", "criteria": [...], "where": "...", "note": "..."}
 merge keeps a page as broken when both raters say so. A page only one rater flags needs a line in DIR/verdicts.txt,
-"n keep|drop reason", after someone checks it against the screenshot. When every flag is settled, merge writes
+"n keep|drop reason", after someone checks it against the screenshot. A "drop" line for a page both raters flagged
+removes it too (for a flag someone reviewed, such as a screenshot artifact). When every flag is settled, merge writes
 DIR/broken.json ({"broken": [[set, id], ...]}), which src.score --exclude reads."""
 import argparse, collections, json, pathlib, random, sys
 from PIL import Image
@@ -115,6 +116,10 @@ def merge(a):
 	pending = [n for n in one if verdicts.get(n) not in ("keep", "drop")]
 	both_n = sum(r1[n]["broken"] == r2[n]["broken"] for n in key)
 	print(f"raters agree on {both_n} of {len(key)} pages; {len(agreed)} broken by both, {len(one)} flagged by one rater")
+	overruled = [n for n in agreed if verdicts.get(n) == "drop"]  # a reviewed agreed flag, e.g. a screenshot artifact
+	if overruled:
+		agreed = [n for n in agreed if n not in overruled]
+		print(f"{len(overruled)} pages broken by both are dropped by a verdict line: {overruled}")
 	if pending:
 		print(f"{len(pending)} one-rater flags need a verdict line in verdicts.txt: {pending}")
 		return
