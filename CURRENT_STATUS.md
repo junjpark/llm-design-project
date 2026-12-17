@@ -27,16 +27,98 @@ The main Study 3 results, broken-free:
 ## Contents
 
 - [The project asks whether LLM web pages vary less than human pages, and why](#the-project-asks-whether-llm-web-pages-vary-less-than-human-pages-and-why)
+  - [Research question](#research-question)
+  - [Why the question is worth asking](#why-the-question-is-worth-asking)
+  - [Setup](#setup)
+  - [Three studies](#three-studies)
+  - [How the plan changed](#how-the-plan-changed)
+  - [Where the docs and the code disagree](#where-the-docs-and-the-code-disagree)
 - [Pages generated and briefs used](#pages-generated-and-briefs-used)
+  - [Briefs](#briefs)
+  - [Prompts and configs](#prompts-and-configs)
+  - [Pages](#pages)
+  - [Older page sets not used by the current studies](#older-page-sets-not-used-by-the-current-studies)
+  - [Commands that produce the counts](#commands-that-produce-the-counts)
 - [Study 1 in detail: is there a gap?](#study-1-in-detail-is-there-a-gap)
+  - [Human set: 449 Design2Code pages](#human-set-449-design2code-pages)
+  - [Content-only briefs and their audit](#content-only-briefs-and-their-audit)
+  - [Generation prompt: `prompts/instruct_v5.txt`](#generation-prompt-promptsinstruct_v5txt)
+  - [Models and settings](#models-and-settings)
+  - [Rendering](#rendering)
+  - [Broken-page rating](#broken-page-rating)
+  - [Measure](#measure)
 - [Study 2 in detail: why is there a gap? (design and status only)](#study-2-in-detail-why-is-there-a-gap-design-and-status-only)
+  - [The question](#the-question)
+  - [The pages](#the-pages)
+  - [The measures](#the-measures)
+  - [The broken-page rule](#the-broken-page-rule)
+  - [The human comparison](#the-human-comparison)
+  - [Status](#status)
+  - [Decision log](#decision-log)
 - [Study 3 in detail: can the gap be closed?](#study-3-in-detail-can-the-gap-be-closed)
+  - [Lever 1: sampling (Qwen and Gemma only)](#lever-1-sampling-qwen-and-gemma-only)
+  - [Lever 2: design instruction (all three models)](#lever-2-design-instruction-all-three-models)
+  - [Check stage and its gates](#check-stage-and-its-gates)
+  - [Rules check and Colab retries](#rules-check-and-colab-retries)
+  - [Broken-page rating](#broken-page-rating-1)
 - [How design is measured: six tracks, each scored on its own](#how-design-is-measured-six-tracks-each-scored-on-its-own)
+  - [What replaced the README plan](#what-replaced-the-readme-plan)
+  - [The tracks at a glance](#the-tracks-at-a-glance)
+  - [Layout](#layout)
+  - [Color](#color)
+  - [Color roles](#color-roles)
+  - [Typography](#typography)
+  - [Interaction](#interaction)
+  - [Decoration](#decoration)
+  - [Shared vector rules](#shared-vector-rules)
+  - [Validity checks the tracks were built to pass](#validity-checks-the-tracks-were-built-to-pass)
 - [How every score is calculated](#how-every-score-is-calculated)
+  - [The Vendi score counts distinct designs](#the-vendi-score-counts-distinct-designs)
+  - [sigma is fixed once per run](#sigma-is-fixed-once-per-run)
+  - [Study 1: `src.score` compares paired sets](#study-1-srcscore-compares-paired-sets)
+  - [Studies 2-3: `src.score23` scores five pages per brief](#studies-2-3-srcscore23-scores-five-pages-per-brief)
+  - [Why Vendi intervals use half-samples](#why-vendi-intervals-use-half-samples)
+  - [Commands to reproduce a table](#commands-to-reproduce-a-table)
+  - [Tests](#tests)
 - [Study 1 results: Vendi scores](#study-1-results-vendi-scores)
+  - [What existed before this run](#what-existed-before-this-run)
+  - [Pages and briefs](#pages-and-briefs)
+  - [Broken-free set](#broken-free-set)
+  - [Commands](#commands)
+  - [How to read the tables](#how-to-read-the-tables)
+  - [Batch 1, all pages](#batch-1-all-pages)
+  - [Batch 1, broken-free (interpreted)](#batch-1-broken-free-interpreted)
+  - [Batch 2, all pages (repeat)](#batch-2-all-pages-repeat)
+  - [Batch 2, broken-free (repeat, interpreted)](#batch-2-broken-free-repeat-interpreted)
+  - [Color at 0.5 sigma and 2 sigma](#color-at-05-sigma-and-2-sigma)
+  - [Finding rule applied](#finding-rule-applied)
+  - [Human baseline](#human-baseline)
+  - [Claude Sonnet 5.5](#claude-sonnet-55)
+  - [Qwen2.5-Coder-3B-Instruct](#qwen25-coder-3b-instruct)
+  - [Gemma 3 4B-it](#gemma-3-4b-it)
+  - [Caveats](#caveats)
 - [Study 3 results: Vendi and content sensitivity](#study-3-results-vendi-and-content-sensitivity)
+  - [How the tables were made](#how-the-tables-were-made)
+  - [Design instruction, broken-free (main table)](#design-instruction-broken-free-main-table)
+  - [Design instruction, all pages](#design-instruction-all-pages)
+  - [Sampling: Vendi, broken-free (main table)](#sampling-vendi-broken-free-main-table)
+  - [Sampling: Vendi, all pages](#sampling-vendi-all-pages)
+  - [Sampling: content sensitivity, all pages (used for interpretation)](#sampling-content-sensitivity-all-pages-used-for-interpretation)
+  - [Sampling: content sensitivity, broken-free (reported, not interpreted)](#sampling-content-sensitivity-broken-free-reported-not-interpreted)
+  - [Broken rates behind the sets](#broken-rates-behind-the-sets)
+  - [What the numbers say](#what-the-numbers-say)
 - [Submission requirements](#submission-requirements)
+  - [Deadline status](#deadline-status)
+  - [Course requirements](#course-requirements)
+  - [The other two PDFs](#the-other-two-pdfs)
+  - [New requirement: ACL-style research paper](#new-requirement-acl-style-research-paper)
+  - [Checklist for the final submission](#checklist-for-the-final-submission)
+  - [Sources and fetch notes](#sources-and-fetch-notes)
 - [Open issues found while writing this document](#open-issues-found-while-writing-this-document)
+  - [Results and data](#results-and-data)
+  - [Code and method](#code-and-method)
+  - [Docs out of date](#docs-out-of-date)
+  - [Submission](#submission)
 
 ## The project asks whether LLM web pages vary less than human pages, and why
 
@@ -76,6 +158,8 @@ Study 2 is the partner's study. This document does not report its results.
 - `README.md:18` says a fixed model wrote the briefs at temperature 0. `src/api_briefs.py:12-13` says the model runs with the API defaults.
 - `README.md:39` says Study 1 uses 484 prompts and 3 to 4 models. Study 1 now uses the 449 audited briefs and 3 models.
 - The README's dimension table (layout, aesthetic, typography, components) predates the style tracks in `src/style.py` and `STYLE_METHODS.md`. The track list above follows the code.
+
+[Back to contents](#contents)
 
 ## Pages generated and briefs used
 
@@ -262,6 +346,8 @@ for f in ['briefs/design2code_v3_audit.csv', 'briefs/design2code_v4_audit.csv']:
 "
 ```
 
+[Back to contents](#contents)
+
 ## Study 1 in detail: is there a gap?
 
 **Question.** Given the same content, are one model's pages as varied in design as the human pages the content came from? Study 1 compares one page per brief, once per design track. Scores are in the results section.
@@ -330,6 +416,8 @@ Pages both raters flag are broken. The user decided each one-rater flag from the
 
 The plan reports Vendi as % of human, but `src/score.py` prints the scores and their difference, not the ratio. The current Study 1 table (`data/renders/v5_scores/SUMMARY.md`, 2026-12-13) predates the half-sample switch. The era check (professional human pages only) cannot run: `quality/rater_B.csv` has 0 of 257 labels.
 
+[Back to contents](#contents)
+
 ## Study 2 in detail: why is there a gap? (design and status only)
 
 Study 2's scores, findings and write-up belong to the user's partner. This section covers only the design and which inputs exist.
@@ -393,6 +481,8 @@ Counts come from `ls`, `key.json` lengths, and `np.load` of each `.npz` file's i
 | Drop pages, common brief sets | drop briefs. Per-model brief sets. Exactly 2 ok pages per brief. | Dropping briefs keeps 15 for Qwen. Per-model sets let content explain a model gap. 2 pages leave W one pair. |
 | Vendi averaged over 200 random draws | first ok sample. Batch 1 only. Pooled pages. | Uses all ok pages and matches human's one page per brief. |
 | Coupling for the human comparison | not recorded | Humans have one page per brief, so no same-brief pairs. |
+
+[Back to contents](#contents)
 
 ## Study 3 in detail: can the gap be closed?
 
@@ -469,6 +559,8 @@ For reference, the baseline breaks 37.8% (Qwen) and 15.4% (Gemma), per `quality/
 
 **Open problem.** `study3_sampling_final_broken.json` leaves out the check stage's 43 broken pages (first 20 briefs of batch 1). None of its entries come from the check folder. The check folder labels sets `qwen_temp07`, not `qwen_inst_v5_temp07_b1`, so `src.score23 --broken` cannot match them either. The sampling rows above include them. A sampling score built with the REPO_MAP command treats those 43 pages as ok. Also stale: REPO_MAP says the sampling full runs are "not done".
 
+[Back to contents](#contents)
+
 ## How design is measured: six tracks, each scored on its own
 
 Each page becomes one vector per track, and Vendi says how many distinct designs a set holds on that track. Tracks are never merged. One number would hide what converges ("same fonts" or "same template"). Also, the human pages lost their web fonts and background images in Design2Code's capture, and each track handles that on its own terms.
@@ -544,6 +636,8 @@ README's "Making sure the scores are trustworthy" asks that each track move only
 - **Exact repeat.** `tests/test_style.py:257-263` asserts identical records for a page that uses `Math.random`, timers and a looping animation. On real pages, 1,350 of 1,352 records repeated exactly. The other two moved by at most 0.002 Lab at a `rick.jpg` edge (`STYLE_METHODS.md`).
 - **Layout correlation.** For any vector file other than `embeddings.npz`, `src/score.py:143-149` prints the Spearman correlation of each set's pair distances with layout's (`layout_correlation`, `src/score.py:63`). A value near 1 would mean the track adds nothing beyond layout.
 - I found no test for the section-shuffle or font-swap checks, and no saved run of the content-sensitivity check (`grep -rn -i "shuffle" tests`).
+
+[Back to contents](#contents)
 
 ## How every score is calculated
 
@@ -684,6 +778,8 @@ Sampling sets (for example `--set qwen_temp07=qwen_inst_v5_temp07:qwen_inst_v5_t
 ### Tests
 
 `.venv/bin/python -m tests.test_score` and `.venv/bin/python -m tests.test_score23` both print "all checks passed" (exit 0, run 2026-12-18). `test_score` covers the Vendi cases, `compare()`, `half_interval()`, the RBF kernel, fixed sigma and the argument errors. `test_score23` checks W and A against a brute-force pair loop (with bootstrap weights) and the `pages()` rules.
+
+[Back to contents](#contents)
 
 ## Study 1 results: Vendi scores
 
@@ -880,6 +976,8 @@ Broken-free, Gemma is the least varied model on layout, color, typography and in
 - The README plan also lists a pooled-models score and content–design coupling for Study 1. Neither was computed here, and no script in `src/` computes the pooled score (checked with `grep -n pool src/score.py`).
 - The UIClip layout cross-check and the structure score in `STYLE_METHODS.md` have no outputs in the Study 1 render folders, and no module in `src/` mentions UIClip (checked with `grep -rli uiclip src/`). Only `embeddings.npz` is scored for layout.
 
+[Back to contents](#contents)
+
 ## Study 3 results: Vendi and content sensitivity
 
 ### How the tables were made
@@ -1074,6 +1172,8 @@ Qwen `none` also loses 5 pages whose retry was never rendered. Qwen nudge, brain
 
 **Sampling.** Broken-free sampling Vendi uses 65 briefs: layout 1.835, color 5.625, color roles 10.990, interaction 2.876, decoration 1.310. No sampling level moves Qwen or Gemma closer to human on any track. Both stay between 41.5% and 57.7% on color and color roles, and between 49.7% and 58.5% on interaction. Qwen at temperature 1.3 moves away from human on layout (94.5% to 84.0%). The human denominator changes with the brief set (color 5.519 all pages, 5.771 design broken-free, 5.625 sampling broken-free). A percentage from one block should not be compared with one from another.
 
+[Back to contents](#contents)
+
 ## Submission requirements
 
 This section lists what the course, the team's own documents, and the ACL sources require for the final submission. Today is 2026-12-18. Sources are the three PDFs in `/Users/Parkj/4901b/final-project/`, the repo at `/Users/Parkj/4901b/final-project/project-repo`, and the ACL pages listed at the end. Items marked "inferred" are not stated in any source.
@@ -1207,6 +1307,8 @@ Status key: **Present** means the file or item exists now. **Partial** means som
 - Failed fetches, both HTTP 404: `https://raw.githubusercontent.com/acl-org/acl-style-files/master/latex/acl_latex.tex` and `https://github.com/acl-org/acl-style-files/tree/master/latex`. The `latex/` folder path did not resolve, so the template was read from the repo root.
 - Not verified: `\citet` and `\citep` usage, and whether `acl.sty` sits at the repo root.
 
+[Back to contents](#contents)
+
 ## Open issues found while writing this document
 
 The section agents checked the docs against the code and data. These items need a decision or a fix. None has been changed yet.
@@ -1240,3 +1342,5 @@ The section agents checked the docs against the code and data. These items need 
 
 17. The course deadlines in `COMP4901B_Course_Project_Overview.pdf` (demo Nov 24-26, final Dec 4) have passed. The new 6-page ACL paper has no due date in any source, and the overview's grading weights disagree (25% vs a 20% milestone total). Confirm both with the instructor.
 18. `data/` (6 GB) lives in Google Drive and is gitignored, so a reader of the repo cannot reach the pages.
+
+[Back to contents](#contents)
