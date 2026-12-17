@@ -17,3 +17,13 @@ ricksanchez,"name invented by the model (v5 Qwen) from the rick.jpg image rule; 
 handwritten,"name invented by the model (v5 Qwen); @font-face src is rick.jpg"
 officialsans,"name invented by the model (v5 Qwen); no such typeface, its Google Fonts URL names a family Google does not have"
 funnyfont,"name invented by the model (v5 Qwen); no such typeface"
+rickfont,name invented by the model (v5 Qwen); no such typeface
+ricksfont,name invented by the model (v5 Qwen); no such typeface
+rickroll,name invented by the model (v5 Qwen); no such typeface
+myfontsregular,name invented by the model (v5 Qwen); no such typeface
+yourfont,name invented by the model (v5 Qwen); no such typeface
+mycustomfont,name invented by the model (v5 Gemma); no such typeface
+handwriting,name invented by the model (v5 Qwen); no such typeface
+quixote,not on Google Fonts and the page loads no source for it
+randolesse,name invented by the model (v5 Qwen); its Google Fonts URL names a family Google does not have
+notocjkkr,malformed name ('Noto CJK KR'); the family is Noto Sans CJK KR and names are not corrected

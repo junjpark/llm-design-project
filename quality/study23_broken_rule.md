@@ -25,7 +25,7 @@ Sources: `data/renders/v5_blind/broken.json` (batches 1 and 2) and `data/renders
    - W: the mean similarity of each brief's same-brief pairs, then the mean over briefs, so a brief with 2 ok pages weighs as much as one with 5.
    - A: every different-brief pair among the ok pages of those briefs, each pair of briefs weighted equally.
    - W and A are means of pairs, so their expected value does not depend on how many pages go in. The "same number of pages" rule in the README is for Vendi, whose value grows with the number of pages.
-3. **Vendi as a percentage of human.** Per brief, the model's first ok sample (lowest batch number), as if a user regenerated a broken page. A brief counts when the human page is ok and every model compared has an ok page: **83 briefs** for Study 2, the same briefs for every model. 23 of Qwen's 83 pages and 12 of Gemma's come from batches 2 to 5; every Sonnet page is from batch 1. (Batch 1 only would leave 55 briefs.)
+3. **Vendi as a percentage of human.** One ok page per brief, to match the human set's one page per brief, drawn at random from the brief's ok pages; Vendi is averaged over 200 such draws. A brief counts when the human page is ok and every model compared has an ok page: **83 briefs** for Study 2, the same briefs for every model. (Changed 2026-12-15, before any Study 2 or 3 score: the draft took each model's first ok sample. The samples are drawn alike, so the first is no better than any other, and it used 1 of up to 5 pages per brief; the average uses them all and removes the luck of which sample came first.)
 4. **Minimum.** A broken-free result counts only if its common brief set has at least 50 briefs. Below that it is reported as too few briefs, not interpreted.
 5. **Report both.** Every number is reported with all pages and broken-free, and the broken-free number is the one interpreted, as in Study 1. Each set's broken rate is reported as a result of its own.
 6. **Bootstrap.** Confidence intervals resample briefs, not pages, so all pages of a brief stay together.
@@ -37,6 +37,8 @@ Sources: `data/renders/v5_blind/broken.json` (batches 1 and 2) and `data/renders
 - **A separate brief set per model:** more briefs per model, but each model keeps a different subset (Qwen keeps the briefs it finds easy), so a difference between models could come from the content instead of the model.
 - **Exactly 2 ok pages per brief, subsampled:** equal page counts, but W would rest on one pair per brief, which is too noisy.
 - **Vendi on batch 1 only:** 55 common briefs instead of 83, with no gain: a later sample is drawn from the same model and prompt.
+- **Vendi on each brief's first ok sample:** the 2026-12-14 draft. Fair but noisy, since it scores one fixed draw and drops the other ok pages.
+- **Vendi on all ok pages pooled:** not comparable with human's one page per brief, because Vendi grows with the number of pages and same-brief pages are partly alike.
 
 ## Known effect
 

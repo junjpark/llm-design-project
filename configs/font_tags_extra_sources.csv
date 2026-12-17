@@ -1,0 +1,170 @@
+family,twin,method,reason
+arial,Arimo,clone,metric-compatible clone
+helveticaneue,Inter,closest,"neo-grotesque like Helvetica, closest Google sans"
+verdana,Open Sans,closest,"wide humanist sans, closest Google sans"
+georgia,Gelasio,clone,metric-compatible clone
+sansserif,Inter,generic,sans-serif shows Helvetica on macOS; closest Google neo-grotesque
+systemui,Inter,generic,San Francisco system face; Inter is its closest Google match
+helvetica,Inter,closest,"neo-grotesque like Helvetica, closest Google sans"
+trebuchetms,Fira Sans,closest,humanist sans like Trebuchet
+timesnewroman,Tinos,clone,metric-compatible clone
+sourcesanspro,Source Sans 3,renamed,renamed to Source Sans 3
+couriernew,Cousine,clone,metric-compatible clone
+proximanova,Montserrat,closest,"geometric sans, Montserrat is the usual Google match"
+lucidagrande,Noto Sans,closest,wide humanist sans (Lucida/Vera lineage)
+segoeui,Open Sans,closest,humanist UI sans like Segoe UI
+menlo,Source Code Pro,closest,humanist sans monospace like Menlo/Monaco (Vera Mono lineage)
+uimonospace,Roboto Mono,generic,SF Mono face; Roboto Mono is the closest Google mono
+opensanscondensed,Open Sans,renamed,Open Sans Condensed folded into Open Sans width axis
+tahoma,PT Sans,closest,narrow humanist sans like Tahoma
+sfmonoregular,Roboto Mono,generic,SF Mono face; Roboto Mono is the closest Google mono
+droidserif,Noto Serif,renamed,Noto Serif is Droid Serif successor
+consolas,Inconsolata,closest,humanist monospace like Consolas
+uisansserif,Inter,generic,San Francisco system face; Inter is its closest Google match
+helveticaneuelight,Inter,closest,"neo-grotesque like Helvetica, closest Google sans"
+linuxlibertine,Libertinus Serif,closest,Libertinus is the maintained fork of Linux Libertine
+droidsans,Noto Sans,renamed,Noto Sans is Droid Sans successor
+muli,Mulish,renamed,renamed to Mulish
+dejavuserif,Noto Serif,closest,wide sturdy transitional serif
+dejavumathtexgyre,Noto Sans,closest,Latin glyphs are DejaVu Sans
+aktivgrotesk,Inter,closest,Helvetica-style neo-grotesque
+sourceserifpro,Source Serif 4,renamed,renamed to Source Serif 4
+calibri,Carlito,clone,metric-compatible clone
+algerian,,judgment,decorative engraved all-caps Roman with inline cuts
+monaco,Source Code Pro,closest,humanist sans monospace like Menlo/Monaco (Vera Mono lineage)
+lucidasans,Noto Sans,closest,wide humanist sans (Lucida/Vera lineage)
+palatino,Crimson Text,closest,old-style book serif
+brandongrotesque,Figtree,closest,geometric-humanist sans
+centurygothic,Questrial,closest,wide geometric sans like Avant Garde/Century Gothic
+avenirnextltw01regular,Mulish,closest,Avenir-like geometric-humanist sans
+avenirnextltw01bold,Mulish,closest,Avenir-like geometric-humanist sans
+.sfnstextmedium,Inter,generic,San Francisco system face; Inter is its closest Google match
+palatinolinotype,Crimson Text,closest,old-style book serif
+gillsans,Cabin,closest,humanist sans in the Johnston/Gill tradition
+korolev,Open Sans,closest,unidentified face; neutral humanist sans guess
+arltblanca,Gelasio,closest,unidentified custom serif; page falls back to Georgia
+arltgris,Gelasio,closest,unidentified custom serif; page falls back to Georgia
+1883sans,Open Sans,closest,unidentified face; neutral humanist sans guess
+baskerville,Libre Baskerville,closest,"Baskerville revival, transitional serif"
+dejavusans,Noto Sans,closest,wide humanist sans (Lucida/Vera lineage)
+avantgarde,Questrial,closest,wide geometric sans like Avant Garde/Century Gothic
+specter,Open Sans,closest,unidentified face; neutral humanist sans guess
+impact,Anton,closest,condensed heavy grotesque like Impact
+camingodosweb,Fira Sans,closest,"humanist sans by Carrois, like Fira Sans"
+lucidaconsole,Source Code Pro,closest,humanist sans monospace like Menlo/Monaco (Vera Mono lineage)
+bookmanoldstyle,Merriweather,closest,sturdy wide old-style serif like Bookman
+franklingothdemi,Libre Franklin,closest,Franklin Gothic style grotesque
+trebuchet,Fira Sans,closest,humanist sans like Trebuchet
+museosanscyrl,Lato,closest,humanist sans like Museo Sans
+circular,DM Sans,closest,geometric sans like Circular
+osrc,Open Sans,page,@font-face src OpenSans-Light/Regular.woff2
+serif,Tinos,generic,serif shows Times on macOS; Tinos is the Times-metric Google font
+neuehaasgroteskdisplay,Inter,closest,Helvetica-style neo-grotesque
+gotham,Montserrat,closest,"geometric sans, Montserrat is the usual Google match"
+cursive,Italianno,generic,cursive shows Apple Chancery on macOS; formal chancery script
+impressbt,Anton,closest,bold condensed display sans; unidentified
+avenirltstd85heavy,Mulish,closest,Avenir-like geometric-humanist sans
+avenirltstd35light,Mulish,closest,Avenir-like geometric-humanist sans
+avenirltstd55roman,Mulish,closest,Avenir-like geometric-humanist sans
+avenirltstd65medium,Mulish,closest,Avenir-like geometric-humanist sans
+freighttextpro,Newsreader,closest,warm text serif
+freightsanspro,Source Sans 3,closest,humanist sans
+metropolis,Montserrat,closest,geometric sans like Gotham/Montserrat; @font-face src Metropolis-Regular.woff
+cambria,Caladea,clone,metric-compatible clone
+optima,Belleza,closest,flared humanist sans like Optima
+century,Source Serif 4,closest,transitional text serif
+cornerstone,Open Sans,closest,unidentified face; neutral humanist sans guess
+arialnarrow,Roboto Condensed,closest,condensed grotesque
+mordscript,Bilbo Swash Caps,page,@font-face src bilboswashcaps-regular-webfont
+main,Tinos,page,@font-face src LiberationSerif-Regular (Tinos = Liberation Serif)
+arialblack,Archivo Black,closest,heavy grotesque like Arial Black
+bentonsanscondregular,Roboto Condensed,closest,condensed grotesque
+gillsansmt,Cabin,closest,humanist sans in the Johnston/Gill tradition
+bentonsansregular,Libre Franklin,closest,Franklin Gothic style grotesque
+ltcglobegothic,Libre Franklin,closest,Franklin Gothic style grotesque
+futurapt,Jost,closest,Futura-style geometric sans
+myfirstfont,Noto Sans,closest,@font-face src HacenSaudiArabia (Arabic sans)
+whitneybook,Open Sans,closest,warm humanist sans like Whitney
+whitneymedium,Open Sans,closest,warm humanist sans like Whitney
+whitneybold,Open Sans,closest,warm humanist sans like Whitney
+osaka,Noto Sans JP,closest,Japanese system gothic with sans Latin
+typewriter,Special Elite,closest,"@font-face src MyUnderwood.ttf, typewriter face"
+hcogotham,Montserrat,closest,"geometric sans, Montserrat is the usual Google match"
+computermodernserif,Old Standard TT,closest,Computer Modern is a Modern (Didone-style) serif; @font-face src cmunrm
+rosesarered,Indie Flower,closest,casual handwriting face (@font-face roses-are-ff0000.woff)
+lucida,Noto Sans,closest,wide humanist sans (Lucida/Vera lineage)
+canadatypegibson,Cabin,closest,humanist sans in the Johnston/Gill tradition
+museosans,Lato,closest,humanist sans like Museo Sans
+museoslab,Zilla Slab,closest,humanist slab serif
+nimbussans,Inter,closest,Helvetica-style neo-grotesque
+keplerstd,Source Serif 4,closest,transitional text serif
+dincondensed,Barlow Condensed,closest,DIN-style condensed sans
+iosevka,Roboto Mono,closest,slender sans monospace
+pxgrotesk,Inter,closest,unidentified neutral grotesque sans guess
+terminal,VT323,closest,Windows Terminal raster monospace; pixel mono
+centuryschoolbook,Source Serif 4,closest,transitional text serif
+kinomt,Josefin Sans,closest,light geometric display sans; unidentified
+courier,Courier Prime,closest,typewriter slab monospace like Courier
+mslinedraw,VT323,closest,terminal-style monospace; unidentified
+erie,Open Sans,closest,unidentified face; neutral humanist sans guess
+charcoal,Rubik,closest,Mac Charcoal: bold slightly rounded grotesque
+fritzquad,Marcellus,closest,flared glyphic Roman
+desdemona,DM Sans,closest,unidentified; geometric sans guess
+zapchance,Italianno,closest,chancery italic script
+braggadocio,,judgment,heavy deco display sans with uneven letter widths
+sonoma,Open Sans,closest,unidentified face; neutral humanist sans guess
+carleton,Open Sans,closest,unidentified face; neutral humanist sans guess
+nerberolinamt,DM Sans,closest,unidentified; geometric sans guess
+newyork,Source Serif 4,closest,transitional text serif
+britannicbold,Archivo Black,closest,bold geometric sans
+widelatin,,judgment,extra-wide heavy Clarendon-style display; no wide Google twin
+motor,Open Sans,closest,unidentified face; neutral humanist sans guess
+micro,Open Sans,closest,unidentified face; neutral humanist sans guess
+gvterminal,VT323,closest,terminal-style monospace; unidentified
+albertusextrabold,Marcellus,closest,flared glyphic Roman
+minionweb,Crimson Text,closest,old-style book serif
+aapex,Open Sans,closest,unidentified face; neutral humanist sans guess
+lincoln,Open Sans,closest,unidentified face; neutral humanist sans guess
+dawncastle,Open Sans,closest,unidentified face; neutral humanist sans guess
+sonomaitalic,Open Sans,closest,unidentified face; neutral humanist sans guess
+cartonormal,Jost,closest,Futura-style geometric sans
+neuzeitgrotesklight,Barlow,closest,DIN-like narrow geometric grotesque
+effra,Open Sans,closest,humanist UI sans like Segoe UI
+gentiumbookbasic,Gentium Book Plus,renamed,Gentium Book Basic succeeded by Gentium Book Plus
+condensed,Roboto Condensed,page,@font-face src robotocondensed-regular-webfont
+italic,Open Sans,page,@font-face src OpenSans-Italic-webfont
+regular,Open Sans,page,@font-face src OpenSans-Regular-webfont
+avenirnext,Mulish,closest,Avenir-like geometric-humanist sans
+athelas,Crimson Text,closest,old-style book serif
+minionpro,Crimson Text,closest,old-style book serif
+geneva,Inter,closest,Helvetica-style neo-grotesque
+computermodern,Old Standard TT,closest,Computer Modern is a Modern (Didone-style) serif; @font-face src cmunrm
+calendasplus,Crimson Text,closest,old-style book serif
+lftetica,Inter,closest,unidentified neutral grotesque sans guess
+bellopro,Kaushan Script,closest,connected brush script (Bello)
+ffmetawebpro,Fira Sans,closest,FF Meta humanist sans; Fira Sans descends from it
+sfprodisplay,Inter,generic,San Francisco system face; Inter is its closest Google match
+hkgrotesk,Hanken Grotesk,renamed,HK Grotesk renamed Hanken Grotesk
+clashdisplay,Bricolage Grotesque,closest,bold quirky display grotesque
+bureaugrotcondcebook,Roboto Condensed,closest,condensed grotesque
+ffmetascwebpro,Fira Sans,closest,FF Meta humanist sans; Fira Sans descends from it
+markerfelt,Patrick Hand,closest,casual felt-tip handwriting
+proximanovabold,Montserrat,closest,"geometric sans, Montserrat is the usual Google match"
+proximanovaregular,Montserrat,closest,"geometric sans, Montserrat is the usual Google match"
+aauxpro,Inter,closest,unidentified neutral grotesque sans guess
+arsmaquettepro,DM Sans,closest,unidentified; geometric sans guess
+ghandiserifwf,Noto Serif,closest,serif; family not identified
+interui,Inter,renamed,Inter UI was the earlier name of Inter
+callunabold,Source Serif 4,closest,transitional text serif
+callunaregular,Source Serif 4,closest,transitional text serif
+callunaitalic,Source Serif 4,closest,transitional text serif
+helveticatextbook,Inter,closest,"neo-grotesque like Helvetica, closest Google sans"
+garamond,EB Garamond,closest,Garamond revival
+spartan,League Spartan,renamed,renamed to League Spartan
+notosanscjkkr,Noto Sans KR,renamed,"same typeface, Google name"
+notosanscjkjp,Noto Sans JP,renamed,"same typeface, Google name"
+avenir,Mulish,closest,Avenir-like geometric-humanist sans
+sfmono,Roboto Mono,generic,SF Mono face; Roboto Mono is the closest Google mono
+cambriamath,Caladea,clone,Cambria Math text glyphs are Cambria; metric-compatible clone
+charter,Charis SIL,closest,Charis SIL is built from Bitstream Charter
+arialroundedmt,Varela Round,closest,rounded sans like Arial Rounded

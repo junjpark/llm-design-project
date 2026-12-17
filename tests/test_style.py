@@ -1,7 +1,7 @@
 """Self-check for src/style.py. Run from the repo root: python -m tests.test_style
 Pure helpers first (colors, fonts, vectors, files), then small inline pages in Chromium: the rick.jpg mask,
 repeatability, selectors, reduced motion, section failures and the track files."""
-import csv, io, pathlib, shutil, tempfile, time
+import contextlib, csv, io, pathlib, shutil, tempfile, time
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -62,11 +62,12 @@ COLORS = {"background": {"#ffffff": 800.0, "#336699": 200.0}, "border": {}, "gra
 REC = {"id": "1", "error": None, "errors": {}, "height": 1000, "masked": 0.0, "color": [1.0] * 2048, "runs": [RUN, {**RUN, "family": "FontAwesome"}, {**RUN, "link": True, "color": "#0000ee"}],
 	"boxes": BOXES, "colors": COLORS, "interaction": {"hover": True, "focus": False, "motion": False, "media": False, "vars": False, "grid": False}}
 unit = lambda v: abs(np.linalg.norm(v) - 1) < 1e-9
-tags = {"opensans": np.array([60.0, 40.0, 0.0])}
-assert unit(style.typography_vector(REC, tags)) and len(style.typography_vector(REC, tags)) == 38
-assert style.typography_vector({**REC, "runs": [{**RUN, "family": "FontAwesome"}]}, tags) is None  # icon fonts are dropped
-assert style.typography_vector({**REC, "runs": None}, tags) is None
-assert unit(style.typography_vector({**REC, "runs": [{**RUN, "family": "Times", "lh": "normal"}]}, tags))
+tags, mds = {"opensans": np.array([60.0, 40.0, 0.0])}, {"opensans": np.array([30.0, 70.0])}   # 3 shape tags, 2 moods
+tv = lambda rec, unknown=frozenset(): style.typography_vector(rec, tags, mds, unknown)
+assert unit(tv(REC)) and len(tv(REC)) == 4 + 3 + 34
+assert tv({**REC, "runs": [{**RUN, "family": "FontAwesome"}]}) is None  # icon fonts are dropped
+assert tv({**REC, "runs": None}) is None
+assert unit(tv({**REC, "runs": [{**RUN, "family": "Times", "lh": "normal"}]}))
 roles = style.color_roles_vector(REC)
 assert unit(roles) and len(roles) == 5 * (style.COLOR_BINS + 1) + len(style.CONTRAST_EDGES) + 2
 assert not np.allclose(roles, style.color_roles_vector({**REC, "runs": [{**RUN, "color": "#ffffff"}]}))  # white on white is low contrast: a different block
@@ -76,16 +77,18 @@ assert style.interaction_vector({**REC, "interaction": {**REC["interaction"], "h
 assert unit(style.decoration_vector(REC)) and len(style.decoration_vector(REC)) == 4 + 5 * 2 + 2
 assert style.decoration_vector({**REC, "boxes": {**BOXES, "area": 0.0}}) is None and style.decoration_vector({**REC, "boxes": None}) is None
 
-# font_tags: plain rows win over axis rows, axis-only families are averaged, dropped groups vanish, extras override, bad rows raise
+# font_tags: plain rows win over axis rows, axis-only families are averaged, dropped groups (Expressive too) vanish, extras override, bad rows raise
 with tempfile.TemporaryDirectory() as d:
 	f1, f2 = pathlib.Path(d) / "a.csv", pathlib.Path(d) / "b.csv"
 	f1.write_text("""Open Sans,,/Sans/Humanist,80
-Open Sans,,/Expressive/Calm,20
+Open Sans,,/Serif/Old,20
+Open Sans,,/Expressive/Calm,60
 Open Sans,,/Quality/Fully Hinted,99
-Open Sans,wght@400,/Expressive/Calm,90
-Roboto,,/Expressive/Calm,50
-"Axis Only",wght@400,/Expressive/Calm,40
-"Axis Only","ROND,wght@0,400",/Expressive/Calm,20
+Open Sans,wght@400,/Serif/Old,90
+Roboto,,/Serif/Old,50
+Arial,,/Expressive/Loud,1
+"Axis Only",wght@400,/Serif/Old,40
+"Axis Only","ROND,wght@0,400",/Serif/Old,20
 "Axis Only",wght@400,/Sans/Humanist,10
 Hinted Only,,/Quality/Fully Hinted,50
 """)
@@ -94,12 +97,14 @@ Hinted Only,,/Quality/Fully Hinted,50
 	style.TAG_FILES = [f1, pathlib.Path(d) / "missing.csv"]
 	try:
 		t = style.font_tags()
-		assert sorted(t) == ["axisonly", "opensans", "roboto"], sorted(t)  # a family with no kept tag is left out
-		# tag order: /Expressive/Calm, /Sans/Humanist (the Quality tag is not in it)
-		assert t["opensans"].tolist() == [20, 80] and t["roboto"].tolist() == [50, 0] and t["axisonly"].tolist() == [30, 5], t
+		assert sorted(t) == ["axisonly", "opensans", "roboto"], sorted(t)  # a family with no kept tag (Arial: Expressive only) is left out
+		# tag order: /Sans/Humanist, /Serif/Old (the Expressive and Quality tags are not in it)
+		assert t["opensans"].tolist() == [80, 20] and t["roboto"].tolist() == [0, 50] and t["axisonly"].tolist() == [5, 30], t
 		style.TAG_FILES = [f1, f2]  # the extras file replaces Roboto's whole row set and adds a tag
 		t = style.font_tags()
-		assert t["roboto"].tolist() == [0, 0, 70] and t["opensans"].tolist() == [20, 80, 0] and len(t["axisonly"]) == 3, t
+		assert t["roboto"].tolist() == [0, 0, 70] and t["opensans"].tolist() == [80, 20, 0] and len(t["axisonly"]) == 3, t
+		f2.write_text("Zero,,/Sans/Humanist,0\n")
+		assert "zero" not in style.font_tags()  # all-zero shape scores count as lacking
 		for bad in ("Roboto,,/Sans/Humanist\n", "Roboto,,/Sans/Humanist,high\n", "Roboto,,/Sans/Humanist,5,6\n", "\n"):
 			f2.write_text("Roboto,,/Sans/Humanist,5\n" + bad)
 			try:
@@ -109,15 +114,22 @@ Hinted Only,,/Quality/Fully Hinted,50
 	finally:
 		style.TAG_FILES = old
 
-# the real file: every row parses, 1,950 families (no two share a normalized name), the vector spans the kept tags
+# the real file: every row parses, 1,950 families (no two share a normalized name), the vector spans the kept shape tags
 rows = list(csv.reader(open("configs/font_tags.csv", newline="")))
-kept = [r for r in rows if r[2].strip("/").split("/")[0] in style.TAG_GROUPS]
+kept = [r for r in rows if r[2].strip("/").split("/")[0] in style.SHAPE_GROUPS]
 assert len({style.norm_family(r[0]) for r in rows}) == len({r[0] for r in rows}) == 1950
-t = style.font_tags()
-# 5 families have no kept tag at all (only Quality, ...): they get no vector, so write_vectors reports them as missing
-assert len(t) == len({style.norm_family(r[0]) for r in kept}) == 1945, len(t)
-assert {len(v) for v in t.values()} == {len({r[2] for r in kept})}
+t = style.read_tags(pathlib.Path("configs/font_tags.csv"))  # this file alone; the extras file adds arial, georgia, ...
+# families with no kept tag at all (only Quality, Expressive, ...) get no vector, so write_vectors reports them as missing
+assert len(t) == len({style.norm_family(r[0]) for r in kept}) == 1815, len(t)  # 135 of the 1,950 have only Expressive or Quality tags
+assert {len(v) for v in style.font_tags().values()} == {len({r[2] for r in kept})}
 assert {"opensans", "roboto", "playfairdisplay"} <= set(t) and not {"arial", "georgia"} & set(t)
+
+# the extras file (164 twins, then 5 from the full v5 run): every family in the sources table is tagged, every non-judgment twin is a Google family in font_tags.csv
+ft = style.font_tags()
+src = list(csv.DictReader(open("configs/font_tags_extra_sources.csv", newline="")))
+# three twins' rows are Expressive only, so their shape (and mood) comes from the raters (font_shape_extra.csv) once merged
+assert len(src) == 169 and {style.norm_family(r["family"]) for r in src} - set(ft) <= {"arial", "fritzquad", "albertusextrabold"}
+assert all(style.norm_family(r["twin"]) in {style.norm_family(x[0]) for x in rows} for r in src if r["method"] != "judgment")  # (Arimo, Marcellus have no shape tag)
 
 # name cleaning, extra icon fonts, unknown families
 tg = {"opensans": np.array([60.0, 40.0, 0.0])}
@@ -128,17 +140,23 @@ assert c("avenirltstd85heavy", {"avenir": tg["opensans"]}) == "avenir" and c("av
 assert c("proximanovabold", {"proximanovabold": tg["opensans"]}) == "proximanovabold"  # a key that has tags is kept
 assert c("opensanscondensed") == "opensanscondensed" and c("dincondensed") == "dincondensed" and c("regular") == "regular"
 assert c("timesnewroman") == "timesnewroman" and c("none") == "none" and c(None) is None
-assert style.typography_vector({**REC, "runs": [{**RUN, "family": "open_sansbold"}]}, tags) is not None  # no KeyError: cleaned to opensans
+assert tv({**REC, "runs": [{**RUN, "family": "open_sansbold"}]}) is not None  # no KeyError: cleaned to opensans
 for icon in ("Socicon", "Socialico", "picto"):
-	assert style.typography_vector({**REC, "runs": [{**RUN, "family": icon}]}, tags) is None, icon
-look = lambda v: v[:4] * np.sqrt(10)  # the look block of the joined 10-block vector: 3 tags + "no font set"
+	assert tv({**REC, "runs": [{**RUN, "family": icon}]}) is None, icon
+look = lambda v: v[:4] * np.sqrt(11)  # the shape block of the joined 11-block vector: 3 tags + "no font set"
+mood = lambda v: v[4:7] * np.sqrt(11)  # the mood block: 2 moods + "no font set"
 two = {**REC, "runs": [RUN, {**RUN, "family": "jyjz", "size": 40.0, "weight": 700, "area": 300.0}]}
-v0, v1 = style.typography_vector(two, {**tags, "jyjz": np.array([0.0, 0.0, 1.0])}), style.typography_vector(two, tags, {"jyjz"})
-assert unit(v1) and len(v1) == len(v0) == 38
-assert np.allclose(look(v1), np.sqrt([0.6, 0.4, 0, 0])) and np.allclose(v0[4:], v1[4:])  # unknown run: out of the look block, still in size, weight, ...
-assert not np.allclose(v1[4:], style.typography_vector({**REC, "runs": [RUN]}, tags)[4:])
-all_unknown = style.typography_vector({**REC, "runs": [{**RUN, "family": "jyjz"}]}, tags, {"jyjz"})
-assert all_unknown is not None and not look(all_unknown).any()
+v0 = style.typography_vector(two, {**tags, "jyjz": np.array([0.0, 0.0, 1.0])}, {**mds, "jyjz": np.array([1.0, 0.0])})
+v1 = tv(two, {"jyjz"})
+assert unit(v1) and len(v1) == len(v0) == 41
+assert np.allclose(look(v1), np.sqrt([0.6, 0.4, 0, 0])) and np.allclose(mood(v1), np.sqrt([0.3, 0.7, 0]))
+assert not np.allclose(look(v0), look(v1)) and not np.allclose(mood(v0), mood(v1)) and np.allclose(v0[7:], v1[7:])  # unknown run: out of both font blocks, still in size, weight, ...
+assert not np.allclose(v1[7:], tv({**REC, "runs": [RUN]})[7:])
+# a no-font run lands in the "no font set" bin of both blocks
+nf = tv({**REC, "runs": [{**RUN, "family": "Times"}]})
+assert np.allclose(look(nf), [0, 0, 0, 1]) and np.allclose(mood(nf), [0, 0, 1])
+all_unknown = tv({**REC, "runs": [{**RUN, "family": "jyjz"}]}, {"jyjz"})
+assert all_unknown is not None and not look(all_unknown).any() and not mood(all_unknown).any()
 with tempfile.TemporaryDirectory() as d:
 	f = pathlib.Path(d) / "u.csv"
 	old = style.UNKNOWN_FILE
@@ -309,7 +327,7 @@ with sync_playwright() as p:
 	hurt = {"id": "9", **rec}
 	assert rec["error"] is None and list(rec["errors"]) == ["runs"] and rec["runs"] is None, rec["errors"]
 	assert rec["color"] and rec["boxes"] and rec["colors"] and rec["interaction"]
-	assert style.typography_vector(rec, tags) is None and style.color_roles_vector(rec) is None
+	assert tv(rec) is None and style.color_roles_vector(rec) is None
 	assert style.color_vector(rec) is not None and style.interaction_vector(rec) is not None and style.decoration_vector(rec) is not None
 
 	# A page that cannot load gets `error` and nothing else
@@ -330,16 +348,57 @@ for name, ids in [("color_roles", ["1", "2", "3"]), ("interaction", ["1", "2", "
 	z = np.load(outdir / f"{name}.npz")
 	assert z["ids"].tolist() == ids and str(z["metric"]) == "cosine" and np.allclose(np.linalg.norm(z["vecs"], axis=1), 1, atol=1e-5), name
 assert np.load(outdir / "typography.npz")["ids"].tolist() == ["1", "2", "3"]  # these pages set no font, so no tags are missing
+
+# An Arial-like family: only Expressive tags in font_tags, so its shape must come from font_shape_extra and its moods from font_moods
+arial = [{**good[0], "runs": [{**good[0]["runs"][0], "family": "Arial"}]}]
+(tmp / "gt.csv").write_text("Arial,,/Expressive/Loud,1\nArial,,/Expressive/Vintage,20\nRoboto,,/Sans/Humanist,60\n")
+(tmp / "se.csv").write_text("arial,,/Sans/Neo Grotesque,90\narial,,/Sans/Humanist,10\n")
+(tmp / "fm.csv").write_text("family,Calm,Loud\nArial,40,20.5\nroboto,0,0\n")  # roboto's all-zero moods count as lacking
+old_files = style.TAG_FILES, style.MOODS_FILE
+style.TAG_FILES, style.MOODS_FILE = [tmp / "gt.csv", tmp / "none.csv"], tmp / "fm.csv"
+try:
+	assert sorted(style.font_tags()) == ["roboto"] and sorted(style.font_moods()) == ["arial"] and style.font_moods()["arial"].tolist() == [40, 20.5]
+	shown = io.StringIO()
+	with contextlib.redirect_stdout(shown):
+		style.write_vectors(outdir, arial)
+	assert not (outdir / "typography.npz").exists() and "arial: 1 (shape)" in shown.getvalue(), shown.getvalue()
+	style.TAG_FILES = [tmp / "gt.csv", tmp / "se.csv"]  # read last: adds Arial's shape
+	assert sorted(style.font_tags()) == ["arial", "roboto"]
+	style.write_vectors(outdir, arial)
+	z = np.load(outdir / "typography.npz")
+	assert z["ids"].tolist() == ["1"] and z["vecs"].shape[1] == 3 + 3 + 34 and abs(np.linalg.norm(z["vecs"][0]) - 1) < 1e-5  # 2 shape tags, 2 moods
+	(outdir / "typography.npz").unlink()
+	style.MOODS_FILE = tmp / "none.csv"  # no mood file: no mood scores, so no typography
+	assert style.font_moods() == {}
+	shown = io.StringIO()
+	with contextlib.redirect_stdout(shown):
+		style.write_vectors(outdir, arial)
+	assert not (outdir / "typography.npz").exists() and "arial: 1 (mood)" in shown.getvalue(), shown.getvalue()
+	style.MOODS_FILE = tmp / "fm.csv"
+	for bad in ("Arial,40\n", "Arial,40,x\n", "Arial,40,101\n", ",1,2\n", "\n"):
+		(tmp / "fm.csv").write_text("family,Calm,Loud\nroboto,1,1\n" + bad)
+		try:
+			style.font_moods(); raise SystemExit(f"a bad mood row was accepted: {bad!r}")
+		except ValueError as e:
+			assert f"{tmp / 'fm.csv'}:3" in str(e), e
+finally:
+	style.TAG_FILES, style.MOODS_FILE = old_files
+
 withfont = [{**good[0], "runs": [{**good[0]["runs"][0], "family": "Zzz Missing Sans"}]}]
-(outdir / "typography.npz").unlink()
+(outdir / "typography.npz").unlink(missing_ok=True)
 style.write_vectors(outdir, withfont)
 assert not (outdir / "typography.npz").exists(), "typography was written while Zzz Missing Sans has no tags"
 style.font_tags = lambda: {"zzzmissingsans": np.array([1.0, 2.0])}
+shown = io.StringIO()
+with contextlib.redirect_stdout(shown):
+	style.write_vectors(outdir, withfont)
+assert not (outdir / "typography.npz").exists() and "zzzmissingsans: 1 (mood)" in shown.getvalue(), "typography was written while the font has no mood scores"
+style.font_moods = lambda: {"zzzmissingsans": np.array([3.0, 4.0, 5.0])}
 style.write_vectors(outdir, withfont)
 z = np.load(outdir / "typography.npz")
 assert z["ids"].tolist() == ["1"] and abs(np.linalg.norm(z["vecs"][0]) - 1) < 1e-5 and str(z["metric"]) == "cosine"
+assert z["vecs"].shape[1] == 3 + 4 + 34
 (outdir / "typography.npz").unlink()
-style.font_tags = lambda: {"zzzmissingsans": np.array([1.0, 2.0])}
 (tmp / "unk.csv").write_text("family,reason\nzzzother,test\n")  # the run "Zzz Other" normalizes to zzzother: unknown, so not missing
 style.UNKNOWN_FILE = tmp / "unk.csv"
 unk = [{**good[0], "runs": [{**good[0]["runs"][0], "family": "Zzz Missing Sans"}, {**good[0]["runs"][0], "family": "Zzz Other"}]}]

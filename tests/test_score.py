@@ -2,7 +2,7 @@
 import contextlib, io, pathlib, sys, tempfile
 import numpy as np
 from src import score
-from src.score import compare, layout_correlation, pair_distance, vendi
+from src.score import compare, half_interval, layout_correlation, pair_distance, vendi
 
 rng = np.random.default_rng(0)
 same = np.tile([[1.0, 0, 0]], (10, 1))
@@ -16,6 +16,9 @@ diff, (lo, hi), p = compare(spread, tight, 500, rng)
 assert diff < 0 and hi < 0 and p < 0.05, (diff, lo, hi, p)  # a tight cluster is clearly less diverse
 diff, (lo, hi), p = compare(spread, spread, 200, rng)
 assert diff == 0 and p > 0.5  # a set against itself shows no difference
+# half_interval centres on the estimate, not on the draws: draws 0..100 (mean 50) around an estimate of 7.
+lo, hi = half_interval(7.0, np.arange(101.0))
+assert abs(lo - (7 - 47.5)) < 1e-9 and abs(hi - (7 + 47.5)) < 1e-9, (lo, hi)
 # The check keeps how far apart pages are: a tight copy of a spread-out set scores far lower on both measures.
 assert pair_distance(tight) < 0.1 * pair_distance(spread)
 assert abs(pair_distance(same)) < 1e-9 and abs(pair_distance(np.eye(10)) - 1) < 1e-9

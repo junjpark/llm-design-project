@@ -4,7 +4,7 @@ This check tests whether each brief is a fair stand-in for its human page: it ke
 
 ## What replaced the hand check
 
-The original plan was a 50-brief hand check by the two partners. Instead, two independent Claude raters rate all 484 briefs, and Claude verifies their flags. That covers every brief instead of a sample. The partners decided this on 2026-11-16, after the first audit of the Llama briefs. The partner sheets (`rater_A.csv`, `rater_B.csv`), Claude's 50 ratings (`claude.csv`), and `sample.json` stay as a record of the abandoned hand check.
+The original plan was a 50-brief hand check by the two partners. Instead, two independent Claude raters rate all 484 briefs, and Claude verifies their flags. That covers every brief instead of a sample. The partners decided this on 2026-11-16, after the first audit of the Llama briefs. Its sheets (`rater_A.csv`, `rater_B.csv`, `claude.csv`, `sample.json`) were removed on 2026-12-18; they are in the git history.
 
 The raters are language models judging another language model's output. The report says so.
 

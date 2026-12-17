@@ -21,14 +21,14 @@ so agreement between the two means something. A finding counts as robust when bo
 (Centering each set on its own mean was tried first and dropped: rescaling the centered vectors throws away
 how far apart pages are, so a tight cluster of near-identical pages scored almost like a spread-out set.)
 The first set is the reference. For every other set the script reports the difference from it, with a
-bootstrap 95% interval (briefs resampled with replacement, the same draw for both sets, so pairs stay
+half-sample 95% interval (see half_interval; the same half of the briefs for both sets, so pairs stay
 together) and a permutation p-value (each brief's two pages swapped between the sets at random).
 
 Style tracks: each file says in its "metric" key whether its rows are unit vectors compared by cosine (no key
 means cosine, so embeddings.npz is scored exactly as before) or points compared by Euclidean distance. All sets
 must use the same metric. For Euclidean files the kernel is RBF, k = exp(-d^2 / (2 sigma^2)), because cosine
 would throw away how far apart the points are. sigma is the median pair distance of the reference set on the scored
-ids (printed), or --sigma. It is fixed before the bootstrap and permutation draws, never re-estimated inside one,
+ids (printed), or --sigma. It is fixed before the half-sample and permutation draws, never re-estimated inside one,
 so every draw and every set is scored on the same scale. Vendi is also shown at 0.5 and 2 sigma to see whether
 the finding depends on sigma. The mean pair distance does not use sigma. For a track other than layout, the
 Spearman correlation of each set's pair distances with layout's shows how much the track repeats layout."""
@@ -48,7 +48,7 @@ def distances(x, euclidean=False):
 
 def vendi(x, sigma=None):
 	"""Vendi score of the rows of x. sigma None: unit rows, cosine kernel. Else x are points and the kernel is
-	RBF, exp(-d^2 / (2 sigma^2)); the caller fixes sigma, it is never estimated inside a bootstrap draw."""
+	RBF, exp(-d^2 / (2 sigma^2)); the caller fixes sigma, it is never estimated inside a resampling draw."""
 	k = x @ x.T if sigma is None else np.exp(-distances(x, True) ** 2 / (2 * sigma ** 2))
 	ev = np.clip(np.linalg.eigvalsh(k), 0, None)
 	ev = ev[ev > 1e-12] / ev.sum()
@@ -56,8 +56,7 @@ def vendi(x, sigma=None):
 
 
 def pair_distance(x, euclidean=False):
-	"""Mean distance over every pair of different pages (the rows of x): 1 - cosine for unit rows, else Euclidean.
-	A brief drawn twice by the bootstrap pairs with itself at distance 0, as in the Vendi score."""
+	"""Mean distance over every pair of different pages (the rows of x): 1 - cosine for unit rows, else Euclidean."""
 	return float(distances(x, euclidean)[~np.eye(len(x), dtype=bool)].mean())
 
 
@@ -76,18 +75,28 @@ def load(folder, ids, vectors="embeddings.npz"):
 	return z["vecs"][[row[i] for i in ids]]
 
 
+def half_interval(est, draws):
+	"""95% interval from half-sample draws (each draw scores half the briefs, picked without repeats): est minus the
+	97.5th and 2.5th percentiles of the draws' deviations from their mean. Replaces the bootstrap (2026-12-18): a
+	brief drawn twice adds a copy of a page, which lowers Vendi more the more diverse the set, so bootstrap intervals
+	sat off the estimate (82% coverage for Vendi % of human on color roles). A half-sample has about the full
+	sample's variance and no copies. Simulation and coverage: quality/vendi_interval_sim.md."""
+	dev = np.asarray(draws) - np.mean(draws)
+	return est - np.percentile(dev, 97.5), est - np.percentile(dev, 2.5)
+
+
 def compare(ref, other, boot, rng, score=vendi):
-	"""Difference score(other) - score(ref), with a paired bootstrap interval and a paired permutation p-value."""
+	"""Difference score(other) - score(ref), with a paired half-sample interval and a paired permutation p-value."""
 	diff = score(other) - score(ref)
 	n = len(ref)
-	draws = [score(other[s]) - score(ref[s]) for s in (rng.integers(0, n, n) for _ in range(boot))]
+	draws = [score(other[s]) - score(ref[s]) for s in (rng.choice(n, n // 2, replace=False) for _ in range(boot))]
 	swaps = []
 	for _ in range(boot):
 		flip = rng.random(n) < 0.5
 		a, b = np.where(flip[:, None], other, ref), np.where(flip[:, None], ref, other)
 		swaps.append(score(b) - score(a))
 	p = (1 + sum(abs(s) >= abs(diff) for s in swaps)) / (1 + boot)
-	return diff, np.percentile(draws, [2.5, 97.5]), p
+	return diff, half_interval(diff, draws), p
 
 
 def main():

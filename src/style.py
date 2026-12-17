@@ -17,8 +17,9 @@ boxes of <iframe> and <video> (which cannot load offline), are dropped from the 
 Colors are CIELAB quantiles along 64 fixed random directions, so the Euclidean distance between two color vectors is
 the sliced-Wasserstein-2 distance. Histogram-style blocks hold square roots of shares (unit length) and a track's
 blocks are joined with equal weight, so cosine and Euclidean both read as differences between shares.
-Typography needs a tag vector for every font family (configs/font_tags.csv, configs/font_tags_extra.csv, rows of
-family, axis, tag, score); until every family has one, typography.npz is not written and the missing families are printed.
+Typography has a font shape block (tag files configs/font_tags.csv, font_tags_extra.csv, font_shape_extra.csv, rows of family,
+axis, tag, score; shape groups only) and a font mood block (configs/font_moods.csv, scores 0-100, from src.font_moods) of equal
+weight; until every identifiable font has both, typography.npz is not written and the missing families are printed.
 Design: style_design.md. Method: STYLE_METHODS.md."""
 import argparse, csv, functools, io, json, math, pathlib, re, time
 import numpy as np
@@ -40,10 +41,11 @@ CONTRAST_EDGES = [3, 4.5, 7, 12]                   # WCAG ratio
 COLOR_BINS = 41                                    # chroma < CHROMA_MIN: 5 lightness bins; else 12 hue sectors x 3 lightness bins
 CHROMA_MIN, GRAY_L_EDGES, COLOR_L_EDGES = 12, [20, 40, 60, 80], [40, 70]
 ICON_FONTS = ("fontawesome", "materialicons", "materialsymbols", "glyphicons", "icomoon", "ionicons", "bootstrapicons", "socicon", "socialico", "picto")
-TAG_FILES = [pathlib.Path("configs/font_tags.csv"), pathlib.Path("configs/font_tags_extra.csv")]
+TAG_FILES = [pathlib.Path("configs/font_tags.csv"), pathlib.Path("configs/font_tags_extra.csv"), pathlib.Path("configs/font_shape_extra.csv")]
+MOODS_FILE = pathlib.Path("configs/font_moods.csv")       # header family,<mood>,...; scores 0-100 (made by src.font_moods merge)
 UNKNOWN_FILE = pathlib.Path("configs/font_unknown.csv")   # family, reason: names that identify no typeface
 WEIGHT_SUFFIX = re.compile(r"(?:extralight|extrabold|semibold|demibold|thin|light|book|regular|(?<!new)roman|normal|medium|bold|heavy|black|italic|oblique|ltstd|ltw01|wf|web|\d\d)$")
-TAG_GROUPS = ("Expressive", "Sans", "Serif", "Slab", "Script", "Monospace", "Theme")   # kept first segments of a tag path
+SHAPE_GROUPS = ("Sans", "Serif", "Slab", "Script", "Monospace", "Theme")   # kept first segments of a tag path (Expressive = mood, not shape)
 
 FREEZE_JS = f"""(() => {{
 	let s = {SEED} >>> 0;
@@ -107,9 +109,11 @@ SWAP_JS = r"""() => {
 # Reads computed styles and style rules; changes nothing. Each section has its own try/catch: a failure lands in
 # errors[section] and the others still return. Values are raw (px, hex, raw family string), rounded to 2 decimals.
 STYLE_JS = r"""() => {
-	// The screenshots already disable animations; the style read must see the same frame on every load, so park every
-	// animation (looping ones included, which finish() cannot end) at its start.
-	for (const a of document.getAnimations()) { try { a.pause(); a.currentTime = 0; } catch (e) {} }
+	// See the frame the screenshots show, every load: Playwright's animations="disabled" finishes one-time animations
+	// and cancels looping ones (its own rule, copied), but resumes the looping ones after each screenshot.
+	for (const a of document.getAnimations()) {
+		try { Number.isFinite(a.effect?.getComputedTiming().endTime) ? a.finish() : a.cancel(); } catch (e) {}
+	}
 	const out = {errors: {}};
 	const r2 = x => Math.round(x * 100) / 100;
 	const cv = document.createElement('canvas'); cv.width = cv.height = 1;
@@ -448,7 +452,7 @@ def read_tags(path):
 			raise ValueError(f"{path}:{n}: want family, axis, tag, score; got {r}") from None
 		if ax:
 			settings.setdefault(fam, set()).add(ax)
-		if tag.strip("/").split("/")[0] in TAG_GROUPS:
+		if tag.strip("/").split("/")[0] in SHAPE_GROUPS:
 			d = (axis if ax else plain).setdefault(fam, {})
 			d[tag] = d.get(tag, 0.0) + score if ax else score
 	out = {f: {t: s / len(settings[f]) for t, s in d.items()} for f, d in axis.items()}
@@ -488,14 +492,36 @@ def clean_family(f, tags):
 
 
 def font_tags():
-	"""{family: tag vector} from the tag files (read_tags); tag order is the sorted kept tags in the files. Later files
-	override or add families; a file that does not exist yet adds nothing. A family with no kept tags is left out."""
+	"""{family: shape vector} from the tag files (read_tags); tag order is the sorted kept tags in the files. Later files
+	override or add families; a file that does not exist yet adds nothing. A family with no kept tags, or only zero scores, is left out."""
 	fams = {}
 	for path in TAG_FILES:
 		if path.exists():
 			fams.update(read_tags(path))
 	names = sorted({t for d in fams.values() for t in d})
-	return {f: np.array([d.get(t, 0.0) for t in names]) for f, d in fams.items()}
+	vecs = {f: np.array([d.get(t, 0.0) for t in names]) for f, d in fams.items()}
+	return {f: v for f, v in vecs.items() if v.sum() > 0}
+
+
+def font_moods():
+	"""{family: mood vector} from MOODS_FILE (header family,<mood>,...; scores 0-100); mood order is the header's. A missing
+	file is empty; a family with only zero scores is left out; a malformed row raises ValueError (file:line)."""
+	if not MOODS_FILE.exists():
+		return {}
+	rows = list(csv.reader(MOODS_FILE.open(newline="")))
+	out = {}
+	for n, r in enumerate(rows[1:], 2):
+		try:
+			if len(r) != len(rows[0]) or not norm_family(r[0]):
+				raise ValueError
+			v = np.array([float(x) for x in r[1:]])
+			if not ((0 <= v) & (v <= 100)).all():
+				raise ValueError
+		except ValueError:
+			raise ValueError(f"{MOODS_FILE}:{n}: want family and {len(rows[0]) - 1} scores 0-100; got {r}") from None
+		if v.sum() > 0:
+			out[norm_family(r[0])] = v
+	return out
 
 
 # ---- vectors ----
@@ -572,31 +598,33 @@ def color_roles_vector(rec):
 	return join(role_block(text), role_block(c["background"]), role_block(c["border"]), role_block(c["gradient"]), role_block(c["button"]), block(contrast))
 
 
-def typography_vector(rec, tags, unknown=frozenset()):
-	"""By text area: font look, size, weight, italic, uppercase, letter-spacing, line-height (+normal), small caps, stretch
-	(<100, 100, >100), underline. None if no non-icon runs. Every family but 'none' (after clean_family) must be in tags or
-	unknown. The look block is the area-weighted share of each family's tag scores, plus a bin for 'no font set'; runs of
-	an unknown family are left out of it only (all-zero block if every run is unknown)."""
+def typography_vector(rec, shape, moods, unknown=frozenset()):
+	"""By text area: font shape, font mood, size, weight, italic, uppercase, letter-spacing, line-height (+normal), small caps,
+	stretch (<100, 100, >100), underline. None if no non-icon runs. Every family but 'none' (after clean_family) must be in
+	shape and moods or unknown. The shape and mood blocks are the area-weighted share of each family's scores, plus a bin for
+	'no font set'; runs of an unknown family are left out of them only (all-zero blocks if every run is unknown)."""
 	if rec["runs"] is None:
 		return None
-	runs = [(clean_family(family(r["family"]), tags), r) for r in rec["runs"]]
+	runs = [(clean_family(family(r["family"]), shape), r) for r in rec["runs"]]
 	runs = [(f, r) for f, r in runs if f is not None]
 	if not runs:
 		return None
 	area = np.array([r["area"] for _, r in runs])
 	col = lambda k: np.array([r[k] for _, r in runs])
-	nt = len(next(iter(tags.values()), ()))
-	look = np.zeros(nt + 1)
-	for f, r in runs:
-		if f in unknown:
-			continue
-		if f == "none":
-			look[nt] += r["area"]
-		else:
-			look[:nt] += r["area"] * tags[f] / tags[f].sum()
+	def look(vecs):
+		n = len(next(iter(vecs.values()), ()))
+		out = np.zeros(n + 1)
+		for f, r in runs:
+			if f in unknown:
+				continue
+			if f == "none":
+				out[n] += r["area"]
+			else:
+				out[:n] += r["area"] * vecs[f] / vecs[f].sum()
+		return block(out) if out.sum() else out
 	lh = np.array([len(LH_EDGES) + 1 if r["lh"] == "normal" else np.digitize(r["lh"], LH_EDGES) for _, r in runs])
 	return join(
-		block(look) if look.sum() else look,
+		look(shape), look(moods),
 		hist(np.digitize(col("size"), SIZE_EDGES), area, len(SIZE_EDGES) + 1),
 		hist(np.digitize(col("weight"), WEIGHT_EDGES), area, len(WEIGHT_EDGES) + 1),
 		yes_no(col("italic"), area), yes_no(col("upper"), area),
@@ -627,7 +655,7 @@ def decoration_vector(rec):
 	return join(block(radius), *[pair(b[k]) for k in ("box_shadow", "text_shadow", "gradient", "border", "fill")], block([band, rec["height"] - band]))
 
 
-# The one track list: name -> (vector function, metric). Typography is the only one that needs the tags.
+# The one track list: name -> (vector function, metric). Typography is the only one that needs the font files.
 TRACKS = {
 	"color": (color_vector, "euclidean"),
 	"color_roles": (color_roles_vector, "cosine"),
@@ -639,27 +667,29 @@ TRACKS = {
 
 def write_vectors(folder, records):
 	"""Rebuild every <track>.npz from all ok records. Pages whose fn returns None leave that track (count printed).
-	Typography is not written while any family lacks tags (missing families printed with page counts). Also prints the
+	Typography is not written while any identifiable font lacks shape or mood scores (families printed with page counts). Also prints the
 	reported-only shares: vars, grid, each interaction flag, and text alignment by area."""
 	folder = pathlib.Path(folder)
 	ok = sorted((r for r in records if r["error"] is None), key=lambda r: (len(r["id"]), r["id"]))
-	tags, unknown = font_tags(), read_unknown(UNKNOWN_FILE)
+	shape, moods, unknown = font_tags(), font_moods(), read_unknown(UNKNOWN_FILE)
 	missing, out_area, text_area = {}, 0.0, 0.0
 	for r in ok:
-		fams = [(clean_family(family(x["family"]), tags), x["area"]) for x in r["runs"] or []]
-		for f in {f for f, _ in fams} - {None, "none"} - set(tags) - unknown:
-			missing[f] = missing.get(f, 0) + 1
+		fams = [(clean_family(family(x["family"]), shape), x["area"]) for x in r["runs"] or []]
+		for f in {f for f, _ in fams} - {None, "none"} - unknown:
+			lack = [k for k, d in (("shape", shape), ("mood", moods)) if f not in d]
+			if lack:
+				missing.setdefault(f, [0, lack])[0] += 1
 		out_area += sum(a for f, a in fams if f in unknown)
 		text_area += sum(a for f, a in fams if f is not None)
 	print(f"{len(ok)} ok pages of {len(records)}")
-	print(f"text area left out of the font-look block (unknown font names): {out_area / text_area:.2%}" if text_area else "no text area")
+	print(f"text area left out of the font shape and mood blocks (unknown font names): {out_area / text_area:.2%}" if text_area else "no text area")
 	for name, (fn, metric) in TRACKS.items():
 		if name == "typography" and missing:
 			(folder / "typography.npz").unlink(missing_ok=True)
-			print(f"typography: not written, {len(missing)} families have no tags (family: pages)")
-			print("  " + ", ".join(f"{f}: {n}" for f, n in sorted(missing.items(), key=lambda kv: (-kv[1], kv[0]))))
+			print(f"typography: not written, {len(missing)} families lack shape or mood scores (family: pages, lacks)")
+			print("  " + ", ".join(f"{f}: {n} ({' and '.join(l)})" for f, (n, l) in sorted(missing.items(), key=lambda kv: (-kv[1][0], kv[0]))))
 			continue
-		vecs = {r["id"]: fn(r, tags, unknown) if name == "typography" else fn(r) for r in ok}
+		vecs = {r["id"]: fn(r, shape, moods, unknown) if name == "typography" else fn(r) for r in ok}
 		vecs = {i: v for i, v in vecs.items() if v is not None}
 		print(f"{name}: {len(vecs)} pages, {len(ok) - len(vecs)} left out")
 		if vecs:

@@ -9,7 +9,7 @@ Every command, function, config, and data file in this repo: what it does, what 
 - `data/` is gitignored and lives in the shared Google Drive. Nothing in it can be restored from git.
 - `.env` holds `ANTHROPIC_API_KEY`. Never print, paste, or commit it.
 - Anything that sends to the Anthropic API costs money: `src.generate_claude`, `src.api_briefs`, `scripts/run_sonnet.sh`. Each prints an estimate and asks first; do not pass `--yes` without the owner's go-ahead.
-- Tests are scripts with asserts, not pytest: `.venv/bin/python -m tests.test_<name>`. All 14 pass.
+- Tests are scripts with asserts, not pytest: `.venv/bin/python -m tests.test_<name>`. All 15 pass.
 
 ## 1. The pipeline in one picture
 
@@ -23,6 +23,7 @@ Design2Code (484 human pages)
                            └─ src.render ──> data/renders/<set>/<id>.png, <id>_wf.png, render.jsonl
                                 └─ src.embed ──> embeddings.npz (DINOv2 of the wireframes)
                                      └─ src.score ──> Vendi + mean pair distance, paired tests vs human
+                                     └─ src.score23 ──> Studies 2-3: W, A, content sensitivity, Vendi % of human (5 pages per brief)
                                 └─ src.style ──> style.jsonl, <track>.npz (color, color_roles, typography, interaction, decoration) ──> src.score --vectors
   side tracks:
   - broken rating of rendered pages: src.blind_rating (build, check, merge) ──> broken.json ──> src.score --exclude
@@ -42,13 +43,14 @@ Design2Code (484 human pages)
 | Render pages | `.venv/bin/python -m src.render --pages data/outputs/sonnet/batch1 --out data/renders/sonnet_batch1 [--part0 \| --ids a,b,c]` | Skips pages already in `render.jsonl`, so reruns are safe. |
 | Render the human pages | `.venv/bin/python -m src.render --pages data/design2code --out data/renders/human --part0` | |
 | Embed a render folder | `HF_HUB_OFFLINE=1 .venv/bin/python -m src.embed --renders data/renders/sonnet_batch1` | Writes `embeddings.npz` in that folder. |
-| Extract the style tracks | `.venv/bin/python -m src.style --pages data/design2code --renders data/renders/human` | After `src.render`. Resumable; rebuilds every `<track>.npz` from `style.jsonl`. Typography waits until every font family has tags. |
+| Extract the style tracks | `.venv/bin/python -m src.style --pages data/design2code --renders data/renders/human` | After `src.render`. Resumable; rebuilds every `<track>.npz` from `style.jsonl`. Typography waits until every identifiable font has shape scores and mood scores (`configs/font_shape_extra.csv`, `configs/font_moods.csv`, from `src.font_moods merge`). |
 | Score a style track | `.venv/bin/python -m src.score --vectors color.npz --set human=... --set ... --ids <ids> [--sigma S]` | Color is Euclidean (RBF Vendi at sigma, 0.5 and 2 sigma); pin sigma from the 449 human pages. |
 | Score sets against human | `.venv/bin/python -m src.score --set human=data/renders/human --set sonnet_b1=data/renders/sonnet_batch1 --ids <ids>` | First `--set` is the reference. Always pass `--ids`: `human` holds extra pages. |
 | Check the Study 3 design instruction gates | `.venv/bin/python -m src.design_gates data/outputs/sonnet_v5_nudge/batch1 data/outputs/sonnet_v5_brainstorm/batch1` | After the check stage (Colab cell 14 runs it for Qwen and Gemma). Gates in `quality/study3_design_instruction.md`. |
 | Check the Path 2 trial gates | `.venv/bin/python -m src.path2_gates --stage 20` | After rendering each arm into `data/renders/<arm>_batch1`. |
 | See validity next to diversity per set | `.venv/bin/python -m src.validity > data/renders/v4_validity.txt` | Render failures, cut-offs, refusals, broken rate, on-brief (link coverage) and Vendi per set, on 150 and 449 briefs. |
 | Score without broken pages | add `--exclude data/renders/v4_blind/exclude_sonnet_b1.json` | Drops each listed brief from every set. |
+| Score a Studies 2-3 table | `.venv/bin/python -m src.score23 --ids briefs/study23_ids.txt --human data/renders/human --human-broken data/renders/v4_blind_rest/broken_449_human_qwen.json --set qwen_none=qwen_inst_v5:qwen --set qwen_nudge=qwen_inst_v5_nudge:qwen_nudge --broken data/renders/v5_blind/broken.json --broken data/renders/study2_b345_blind/broken.json --broken data/renders/study3_design_qwen_blind/broken.json --compare qwen_none,qwen_nudge [--vectors color.npz]` | Every number with all pages and broken-free (`quality/study23_broken_rule.md`). `--set NAME=STEM:RATING` reads `data/renders/STEM_batch1..5`, `data/outputs/STEM/batchB/final.jsonl` and the broken entries named `RATING_bB`. Sampling sets (`--set qwen_temp07=qwen_inst_v5_temp07:qwen_inst_v5_temp07`) take `--broken data/renders/study3_sampling_final_broken.json`: the sampling ratings with the 20 rendered retry pages rated on their own (`study3_sampling_retry_blind`). |
 | Look at pages side by side | `.venv/bin/python -m src.contact_sheet --out sheet.png --col "Human=data/renders/human/{id}_wf.png" --col "Sonnet=data/renders/sonnet_batch1/{id}_wf.png" --ids a,b` | One row per id. |
 | Set up a blind broken rating | `.venv/bin/python -m src.blind_rating build --out DIR --ids <ids> --set human=data/renders/human --set sonnet_b1=...` | Same ids for every set. Writes `pages/NNN.png`, `key.json`, `RUBRIC.md`, `chunks.json`. |
 | Check a rater file | `.venv/bin/python -m src.blind_rating check DIR/rater1.jsonl` | Format check, lists unrated pages. |
@@ -95,7 +97,7 @@ Design2Code (484 human pages)
 - `main()`.
 
 **`src/sample_handcheck.py`** and **`src/score_handcheck.py`**: the abandoned 50-brief hand check of v1 (replaced by the two-LLM audit on 2026-11-16). Record only.
-- `sample_handcheck`: `draw(ids)`, `main()`. Writes `handcheck/rater_A.csv`, `rater_B.csv`, `claude.csv`, `sample.json`.
+- `sample_handcheck`: `draw(ids)`, `main()`. Wrote `handcheck/rater_A.csv`, `rater_B.csv`, `claude.csv`, `sample.json` for the abandoned v1 hand check (sheets removed 2026-12-18).
 - `score_handcheck`: `load(path)`, `agreement(a, b)`, `main()`. Reads those sheets.
 
 **`handcheck/audit/`** (scripts, run as `python handcheck/audit/<x>.py` from the root):
@@ -149,7 +151,11 @@ Design2Code (484 human pages)
 **`src/style.py`**: style tracks (`STYLE_METHODS.md`, design in `../style_design.md`). CLI `--pages DIR --renders RDIR`. One extra browser pass per ok page in `render.jsonl` (clock and `Math.random` frozen), never touches `render.py` outputs. Writes `style.jsonl` (raw facts per page, `error` for a page that cannot load, `errors[section]` for one failed section), `<id>_mask.png` (masked pixels magenta), and `color.npz` (Euclidean), `color_roles.npz`, `typography.npz`, `interaction.npz`, `decoration.npz` (cosine, unit rows), each with `ids`, `vecs`, `metric`.
 - `extract(browser, html_path, mask_path)`: one page; color screenshots A and B around the `rick.jpg` swap, then the underline rule and the style read.
 - `color_quantiles(...)`: mask (A != B inside swapped boxes, plus iframe and video) and CIELAB quantiles along 64 fixed directions.
-- `family(raw)`, `font_tags()`, `block(w)`, `join(*blocks)`, `<track>_vector(rec)`, `write_vectors(folder, records)`, `main()`.
+- Typography is two font blocks of equal weight, each an area-weighted share per family plus a "no font set" bin. Shape: `font_tags()` reads `TAG_FILES` (`configs/font_tags.csv`, `font_tags_extra.csv`, `font_shape_extra.csv`, 4 columns, the later file overrides a family; missing file adds nothing) keeping only `SHAPE_GROUPS` (Sans, Serif, Slab, Script, Monospace, Theme). Mood: `font_moods()` reads `MOODS_FILE` (`configs/font_moods.csv`, header `family,<mood>,...`, scores 0-100; missing file = none; bad row raises `ValueError` with file:line). A family with all-zero scores lacks that block. `write_vectors` does not write `typography.npz` while an identifiable font lacks either, and prints which, with page counts.
+- `family(raw)`, `font_tags()`, `font_moods()`, `block(w)`, `join(*blocks)`, `typography_vector(rec, shape, moods, unknown)`, `<other track>_vector(rec)`, `write_vectors(folder, records)`, `main()`.
+
+**`src/font_moods.py`**: merges two raters' font scores. CLI `merge --r1 DIR --r2 DIR --meta FILE [--out-moods configs/font_moods.csv --out-shape configs/font_shape_extra.csv]`. Each DIR has `moods.csv` (`family,confidence,<20 moods>`, integers 0-100) and `shape.csv` (`family,tag,score`); `--meta` is JSON with `moods`, `anchors`, `shape_tags`. Exits with a clear error unless both raters have the same families, all moods, integers 0-100. Drops a mood whose raters' Spearman rho is below 0.5, keeps the mean of the two (1 decimal); reports n and rho of each rater against Google's plain Expressive scores (`GOOGLE_FILE`, anchors left out) and the median, never dropping on it; averages shape tags over the two raters into 4-column rows. Prints one summary table.
+- `ranks(v)`, `spearman(x, y)` (numpy only, ties get average ranks), `read_rater(dir, moods)`, `read_google(path, moods)`, `merge(...)`, `main()`.
 
 **`src/score.py`**: diversity of sets. CLI `--set name=folder` (repeat; first is the reference) `[--ids --exclude broken.json --boot 2000 --seed 0 --vectors embeddings.npz --sigma S]`. The metric comes from each file's `metric` key (none = cosine).
 - `distances(x, euclidean)`: pair distance matrix.
@@ -157,8 +163,12 @@ Design2Code (484 human pages)
 - `pair_distance(x, euclidean=False)`: mean pair distance (check measure).
 - `layout_correlation(x, layout, euclidean)`: Spearman correlation of a track's pair distances with layout's.
 - `load(folder, ids, vectors)`: vectors for the ids.
-- `compare(ref, other, boot, rng, score)`: difference with a paired bootstrap interval and a paired permutation p.
+- `half_interval(est, draws)`: 95% interval from half-sample draws (half the briefs, no repeats), centred on the estimate (`quality/vendi_interval_sim.md`).
+- `compare(ref, other, boot, rng, score)`: difference with a paired half-sample interval and a paired permutation p.
 - `main()`.
+
+**`src/score23.py`**: Studies 2-3 scoring of sets with 5 pages per brief, on top of `src.score` (`vendi`, `distances`, `load`). Applies `quality/study23_broken_rule.md`: a page is ok unless rated broken, rules-broken in `final.jsonl`, or a retry that was never rendered (a rendered retry, `STEM_retry_batch{10+B}`, replaces its page). Prints all-pages and broken-free tables: W, A and content sensitivity (W - A) / (1 - A) on the briefs with 2 or more pages in every set; Vendi as a % of human from one random page per brief averaged over `--draws` (200); 95% intervals resample briefs (bootstrap for content sensitivity, half-samples for Vendi); `--compare A,B` prints B - A; brief sets under 50 are marked too few. The similarity is the Vendi kernel (cosine, or RBF with sigma from the human pages).
+- `kernel(x, sigma)`, `brief_blocks(groups, sigma)` (per-brief W and the brief-pair mean matrix), `wa(w, b, weight=None)` (W, A, content sensitivity; weight = a bootstrap draw's brief counts), `pages(stem, rating, ids, broken, vectors)`, `main()`.
 
 **`src/validity.py`**: validity next to diversity per v4 set (the plan's "never report diversity without validity"). CLI `python -m src.validity`, prints a markdown table for the first 150 briefs (all seven sets rated) and all 449 (human and Qwen rated). Reads `render.jsonl`, the generators' `pages.jsonl`, both blind ratings' `key.json` and `broken.json`, `embeddings.npz`.
 - `jsonl(path)`, `broken_count(name, ids, rated, broken, refused)` (None when some pages were never rated), `main()`.
@@ -194,7 +204,9 @@ Design2Code (484 human pages)
 | `test_generate_claude.py` | `src.generate_claude` |
 | `test_render.py` | `src.render` (Playwright) |
 | `test_score.py` | `src.score` |
-| `test_style.py` | `src.style` (Playwright, inline fixture pages) |
+| `test_score23.py` | `src.score23`: W and A against brute force, bootstrap weights, the page rules |
+| `test_style.py` | `src.style` (Playwright, inline fixture pages; shape and mood blocks, missing-score gate) |
+| `test_font_moods.py` | `src.font_moods`: kept and dropped moods, means, shape averaging, validation errors |
 | `test_blind_rating.py` | `src.blind_rating` |
 | `test_validity.py` | `src.validity` broken count and link coverage |
 | `test_violations.py` | `src.violations`: allowed font links, flagged loads, retry files, merge |
@@ -226,10 +238,10 @@ No tests: `embed`, `contact_sheet`, `make_quality_review`, `sample_handcheck`, `
 | `prompts/base.txt` | base-model prompt: `<!DOCTYPE html>`, the brief and the instruct prompt's rules in an HTML comment, then `<html>` for the model to continue | Path 2 base configs | Current (reviewed 2026-11-18) |
 | `notebooks/part0_qwen.ipynb`, `part0_gemma.ipynb` | Colab runners | you | Current. `CONFIG` picks the config: cell 1 in the Qwen notebook (`qwen_inst`, `qwen_inst_v5`, `qwen_inst7b_v5`), cell 2 in the Gemma one |
 | `notebooks/path2_base.ipynb` | Colab runner for the Path 2 base and format-control arms, one notebook for all four configs (`CONFIG` in cell 1) | you | Current |
-| `notebooks/generate.ipynb` | old runner | nothing | Orphaned; its cell 6 skips the trial stages |
 | `scripts/run_sonnet.sh` | Sonnet stages 50, 60 (the v5 pilot), 150, full; `CONFIG` env var picks the config (default `configs/sonnet.yaml`) | you | Current |
+| `scripts/vendi_interval_sim.py` | coverage simulation of Vendi intervals on the Study 1 pages (`TRACK [S] [B]`, from the repo root) | you | Record: picked half-samples (`quality/vendi_interval_sim.md`) |
 | `.claude/skills/verify-pipeline/` | `verify.sh doctor\|run\|clean`, `features/*.md` recipes | agents | Current, gitignored |
-| `requirements.txt`, `requirements-colab.txt` | local pins; Colab `vllm` + PyYAML | | `anthropic` is missing from `requirements.txt` |
+| `requirements.txt`, `requirements-colab.txt` | local pins; Colab `vllm` + PyYAML | | Current |
 
 ## 5. Data reference
 
@@ -285,7 +297,6 @@ Formats used across the data:
 | `handcheck/audit/v4_rater{1,2}.jsonl`, `v4_verdicts.txt` | v4 brief audit | Current, merged into the v4 audit CSV |
 | `handcheck/audit/v{1,2,3}_*` | older audits | Record (v2 never got verdicts) |
 | `handcheck/audit/trial*`, `trial_prompts/`, `trial_set.json` | brief-writer trial | Record |
-| `handcheck/rater_A.csv`, `rater_B.csv`, `claude.csv`, `sample.json` | v1 hand check | Abandoned; blank sheets are **not** a task |
 | `quality/README.md` | human-page rubric: professional, dated, broken; refusal rule | Example fields still "(to fill in)" |
 | `quality/rater_A.csv`, `rater_B.csv` | `order, id, folder, shared, label, notes`, 257 rows each, 30 shared | A done, B blank |
 | `quality/rater_calibration.md` | Sonnet-vs-Opus rater calibration write-up | Current |
@@ -293,6 +304,7 @@ Formats used across the data:
 | `quality/study3_sampling.md` | Study 3 temperature and top_p levers: values, why, check-stage gates (including the projected common brief set), full runs | Draft 2026-12-14, fixed when both partners approve |
 | `quality/study23_broken_rule.md` | Studies 2–3 broken-page rule: drop pages not briefs, common brief sets (87 for W and A, 83 for Vendi in Study 2), 50-brief minimum, with the per-model counts | Draft 2026-12-14, fixed when both partners approve |
 | `quality/qwen7b_pilot.md` | Qwen 7B pilot: switching rule (switch if at most 10 of 50 pilot pages are broken), written before any 7B page, and its outcome (failed, Qwen stays 3B) | Fixed 2026-12-13 |
+| `quality/vendi_interval_sim.md` | why Vendi intervals use half-samples, not the bootstrap: the copy bias, coverage table from `scripts/vendi_interval_sim.py` | Decided 2026-12-18 |
 | `quality/path2_criteria.md` | Path 2 pre-registration: arms, trial gates, broken-rating scope, decision rules, outcomes | Fixed 2026-11-18; changes only as dated notes |
 
 ## 6. Gotchas

@@ -30,7 +30,7 @@ Each page becomes one vector per design dimension. For any set of pages, the **V
 | Typography | fonts and type scale | font families, font count, size ratios, line height, weights |
 | Components | the recurring "LLM look" | flags: card grids, gradients, rounded corners, emoji/icons, CSS framework |
 
-Scores are always compared at the same number of pages and reported per dimension, as a percentage of the human score, with bootstrap 95% confidence intervals.
+Scores are always compared at the same number of pages and reported per dimension, as a percentage of the human score, with 95% intervals that resample briefs (half-samples for Vendi, since a brief drawn twice lowers Vendi; `quality/vendi_interval_sim.md`).
 
 ## Study 1: Is there a gap?
 
@@ -57,7 +57,7 @@ Scores are always compared at the same number of pages and reported per dimensio
   | Vendi, % of human | 1 page per prompt (100 pages), to match the human set's 1 page per prompt |
 
   *Considered:* computing A on 1 page per prompt (100 pages) instead of all 500. Rejected because the 500 pages already exist for W, so it adds no generation, rendering or embedding; every pair of prompts gets equal weight; and the average is less noisy and doesn't depend on which sample is picked.
-- **Broken pages:** dropped one page at a time, not by brief. W and A use the briefs with at least 2 ok pages in every model compared (87 for Study 2); Vendi uses each model's first ok sample per brief, on briefs where the human page and every model's page are ok (83). Every number is reported with all pages and broken-free. Rule and counts in `quality/study23_broken_rule.md` (draft).
+- **Broken pages:** dropped one page at a time, not by brief. W and A use the briefs with at least 2 ok pages in every model compared (87 for Study 2); Vendi uses one random ok page per brief, averaged over 200 draws, on briefs where the human page and every model's page are ok (83). Every number is reported with all pages and broken-free. Rule and counts in `quality/study23_broken_rule.md` (draft).
 - **Human comparison:** humans have one page per prompt, so use content–design coupling instead: do pages with similar content get similar designs? Computed on the Study 1 pages, for humans and models alike.
 - **Result looks like:** "Colors adapt to content, layouts don't."
 

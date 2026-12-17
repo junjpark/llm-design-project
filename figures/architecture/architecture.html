@@ -1,0 +1,416 @@
+<title>Same Page Architecture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Figtree:wght@400;500&display=swap">
+<style>
+/* Layout: a single column of 16:9 whiteboard sketches, each ready to drop into a slide. One deliberate paper look in both themes. */
+:root {
+	--paper: #f2f2f0;
+	--card: #f6f6f4;
+	--ink: #1d1d1b;
+	--muted: #5d5d58;
+	--rule: #d9d9d4;
+	--hand: "Architects Daughter", "Comic Sans MS", "Chalkboard SE", cursive;
+	--sans: "Figtree", "Helvetica Neue", Arial, sans-serif;
+	color-scheme: light;
+}
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+header { display: grid; gap: 8px; }
+h1 { font-weight: 500; font-size: clamp(30px, 5vw, 48px); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+header p { margin: 0; color: var(--muted); max-width: 65ch; line-height: 1.5; font-size: 16px; }
+figure { margin: 0; display: grid; gap: 10px; }
+.scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); }
+svg.sketch { display: block; width: 100%; min-width: 760px; height: auto; color: var(--ink); }
+figcaption { color: var(--muted); font-size: 15px; line-height: 1.5; max-width: 75ch; }
+figcaption b { color: var(--ink); font-weight: 500; }
+.hand { font-family: var(--hand); }
+.title { font-family: var(--sans); font-weight: 500; }
+.halo { paint-order: stroke; stroke: var(--card); stroke-width: 7px; stroke-linejoin: round; }
+</style>
+
+<div class="wrap">
+	<header>
+		<h1>Same Prompt, Same Page? Architecture sketches</h1>
+		<p>Eight whiteboard-style diagrams of the COMP 4901B project as of 18 November 2026. Each one is 16:9 and has a matching PNG in <code>figures/architecture/</code> for the slides. Dashed boxes mark steps that are not done yet, or, on the briefs sketch, versions that were dropped.</p>
+	</header>
+	<div id="figs"></div>
+</div>
+
+<script>
+const D = [
+{
+	file: "01_overview", title: "architecture",
+	cap: "<b>Overview.</b> From the 484 Design2Code pages to a diversity gap per model. Human pages and AI pages go through the same renderer, embedder and scorer.",
+	nodes: [
+		{id: "d2c", x: 40, y: 40, w: 210, h: 95, t: "Design2Code\n484 human pages"},
+		{id: "ext", x: 320, y: 40, w: 200, h: 95, t: "text extractor\n(Playwright)\n→ visible text"},
+		{id: "wri", x: 590, y: 30, w: 230, h: 115, t: "brief writer\nOpus 5.5\n(Batch API)"},
+		{id: "aud", x: 890, y: 40, w: 220, h: 95, t: "brief audit\n2 LLM raters"},
+		{id: "brf", x: 1180, y: 40, w: 240, h: 95, t: "briefs v4\n449 in Part 0"},
+		{id: "qual", x: 300, y: 250, w: 220, h: 100, t: "human quality\nrating (A, B)"},
+		{id: "out", x: 560, y: 330, w: 220, h: 100, t: "AI pages\n6 sets × 449"},
+		{id: "drive", x: 900, y: 380, w: 160, h: 80, t: "Google\nDrive"},
+		{id: "son", x: 1160, y: 250, w: 270, h: 85, t: "Sonnet 5.5\nAnthropic Batch API"},
+		{id: "qwen", x: 1160, y: 355, w: 270, h: 85, t: "Qwen2.5-Coder-3B\nvLLM · Colab T4"},
+		{id: "gem", x: 1160, y: 460, w: 270, h: 85, t: "Gemma 3 4B\nvLLM · Colab L4"},
+		{id: "rnd", x: 40, y: 640, w: 230, h: 100, t: "renderer\n(Playwright)"},
+		{id: "emb", x: 360, y: 650, w: 210, h: 85, t: "DINOv2 of\nwireframes"},
+		{id: "rate", x: 660, y: 470, w: 220, h: 95, t: "blind broken\nrating\n(Opus + Sonnet)"},
+		{id: "sc", x: 660, y: 650, w: 220, h: 85, t: "scorer\nVendi + pair dist."},
+		{id: "res", x: 970, y: 650, w: 260, h: 85, t: "results\ngap vs human\n+ validity"},
+	],
+	groups: [{id: "gen", x: 1130, y: 215, w: 330, h: 355, t: "generators · 2 batches"}],
+	edges: [
+		["d2c.r", "ext.l", {}],
+		["ext.r", "wri.l", {}],
+		["wri.r", "aud.l", {}],
+		["aud.r", "brf.l", {}],
+		["brf.b@0.95", "gen.t@0.85", {}],
+		["qwen.l", "drive.r@0.3", {l: "pages"}],
+		["gem.l", "drive.r@0.75", {}],
+		["drive.l", "out.r@0.8", {l: "copy", side: -1}],
+		["son.l", "out.r@0.2", {l: "pages"}],
+		["d2c.b@0.3", "rnd.t", {l: "human\npages", side: -1}],
+		["d2c.b@0.8", "qual.l@0.4", {l: "screenshots", side: -1}],
+		["out.b", "rnd.t@0.85", {l: "AI pages", side: -1}],
+		["rnd.t@0.9", "rate.l", {l: "screenshots"}],
+		["rnd.r@0.55", "emb.l", {}],
+		["emb.r", "sc.l", {l: "vectors", side: -1}],
+		["rate.b", "sc.t", {l: "exclude broken", side: -1}],
+		["sc.r", "res.l", {}],
+	],
+},
+{
+	file: "02_briefs", title: "brief writing",
+	cap: "<b>Briefs.</b> Content-only descriptions of each human page, written with no layout or style words, then checked by two independent raters. The bottom row is how v4 came to be.",
+	legend: "dashed = tried and dropped",
+	nodes: [
+		{id: "pg", x: 40, y: 110, w: 200, h: 100, t: "pages.jsonl\nvisible text\n≤ 12k chars"},
+		{id: "prm", x: 300, y: 110, w: 210, h: 100, t: "prompt\nbrief_from_page"},
+		{id: "api", x: 580, y: 95, w: 240, h: 130, t: "Opus 5.5\nBatch API\n1 request per page"},
+		{id: "flt", x: 890, y: 110, w: 220, h: 100, t: "leak filter\nbanned layout\nwords"},
+		{id: "brf", x: 1180, y: 110, w: 230, h: 100, t: "briefs v4\n484 briefs"},
+		{id: "rat", x: 1160, y: 330, w: 270, h: 110, t: "two LLM raters\nindependent"},
+		{id: "mrg", x: 830, y: 335, w: 240, h: 100, t: "merge\nboth flag → fail\none flag → verdict"},
+		{id: "csv", x: 500, y: 335, w: 240, h: 100, t: "audit CSV\nin_part0 = y / n"},
+		{id: "p0", x: 60, y: 315, w: 330, h: 140, t: "Part 0\n484 − 33 status pages\n− 2 failed briefs\n= 449 briefs"},
+		{id: "h1", x: 40, y: 640, w: 330, h: 90, t: "v1 · Llama 3.1 8B\nfailed audit (98)", dash: true},
+		{id: "h2", x: 420, y: 640, w: 330, h: 90, t: "v2 · Llama, new prompt\nfailed audit", dash: true},
+		{id: "h3", x: 800, y: 640, w: 330, h: 90, t: "v3 · Opus agent sessions\nper-session house style", dash: true},
+		{id: "h4", x: 1180, y: 640, w: 330, h: 90, t: "v4 · Opus Batch API\nno house style (p = 0.22)"},
+	],
+	notes: [
+		{x: 1295, y: 478, t: "made up? · missing?\nlayout leak? · wrong purpose?", fs: 16},
+		{x: 40, y: 608, t: "how we got to v4", fs: 18, anchor: "start"},
+	],
+	edges: [
+		["pg.r", "prm.l", {}],
+		["prm.r", "api.l", {}],
+		["api.r", "flt.l", {}],
+		["flt.t", "api.t", {bend: 70, l: "word hit → retry next round"}],
+		["flt.r", "brf.l", {l: "clean"}],
+		["brf.b", "rat.t", {l: "484 briefs", side: -1}],
+		["rat.l", "mrg.r", {l: "flags +\nquotes", side: -1}],
+		["mrg.l", "csv.r", {side: -1}],
+		["csv.l", "p0.r", {side: -1}],
+		["h1.r", "h2.l", {}],
+		["h2.r", "h3.l", {}],
+		["h3.r", "h4.l", {}],
+	],
+},
+{
+	file: "03_generation", title: "generation",
+	cap: "<b>Generation.</b> The open models run on Colab GPUs and their pages travel through Google Drive. Sonnet runs from the Mac through the Batch API, which prints a cost estimate and asks before sending.",
+	nodes: [
+		{id: "brf", x: 40, y: 320, w: 210, h: 110, t: "briefs v4\n449 Part 0\nbriefs"},
+		{id: "gh", x: 330, y: 90, w: 190, h: 80, t: "GitHub\nrepo"},
+		{id: "qwen", x: 650, y: 95, w: 500, h: 80, t: "Qwen2.5-Coder-3B-Instruct · T4 · fp16"},
+		{id: "gem", x: 650, y: 195, w: 500, h: 80, t: "Gemma 3 4B-it · L4 · bf16"},
+		{id: "drive", x: 1290, y: 150, w: 240, h: 105, t: "Google Drive\noutputs/<model>/\nbatch1, batch2"},
+		{id: "run", x: 650, y: 520, w: 280, h: 110, t: "generate_claude.py\nprints the cost,\nasks before sending"},
+		{id: "out", x: 1050, y: 520, w: 440, h: 110, t: "data/outputs/<model>/batch<N>/\n<id>.html + pages.jsonl\n6 sets × 449 pages"},
+		{id: "api", x: 280, y: 540, w: 220, h: 110, t: "Anthropic\nBatch API\nSonnet 5.5"},
+	],
+	groups: [
+		{id: "colab", x: 620, y: 60, w: 560, h: 290, t: "Google Colab · vLLM"},
+		{id: "mac", x: 620, y: 480, w: 900, h: 250, t: "Mac M5 · local"},
+	],
+	notes: [
+		{x: 900, y: 315, t: "temp 1.0 · min-p 0 · 6,000 tokens · seed = crc32(batch:id)", fs: 16},
+		{x: 40, y: 610, t: "trial stages nest:\n50 → 150 → 449\nbatch 2 = new seeds,\nsame briefs", fs: 17, anchor: "start"},
+		{x: 650, y: 700, t: "2,694 AI pages · 2 cut off at 6,000 tokens · Sonnet refused page 2293 twice", fs: 16, anchor: "start"},
+	],
+	edges: [
+		["brf.t@0.5", "gh.l", {l: "in the repo"}],
+		["gh.r", "colab.l@0.25", {l: "clone\n(cell 4)"}],
+		["qwen.r", "drive.l@0.3", {}],
+		["gem.r", "drive.l@0.75", {l: "pages", side: -1}],
+		["drive.b", "out.t@0.8", {l: "copy by hand"}],
+		["brf.r", "run.t@0.2", {l: "one prompt per brief"}],
+		["run.l", "api.r@0.5", {both: true, l: "requests /\nresults", side: -1}],
+		["run.r", "out.l", {l: "pages", side: -1}],
+	],
+},
+{
+	file: "04_evaluation", title: "evaluation",
+	cap: "<b>Evaluation.</b> Every page is reduced to a layout-only wireframe, embedded, and compared as a set. A finding counts only when Vendi and mean pair distance agree.",
+	nodes: [
+		{id: "html", x: 40, y: 140, w: 190, h: 100, t: "page .html\nhuman or AI"},
+		{id: "rnd", x: 300, y: 105, w: 260, h: 170, t: "renderer\nPlaywright\n1280 × 720 window\nimages → rick.jpg\nno network"},
+		{id: "shot", x: 650, y: 50, w: 250, h: 90, t: "screenshot\ntop 1280 × 2048"},
+		{id: "wf", x: 650, y: 180, w: 250, h: 100, t: "wireframe\nboxes in gray,\ntext hidden"},
+		{id: "log", x: 650, y: 320, w: 250, h: 80, t: "render.jsonl\nok · blank · height"},
+		{id: "rate", x: 990, y: 50, w: 230, h: 90, t: "blind broken rating\nat 640 × 1024"},
+		{id: "dino", x: 990, y: 180, w: 230, h: 100, t: "DINOv2-small\n224 × 364 in\n384-d out"},
+		{id: "npz", x: 1290, y: 180, w: 230, h: 100, t: "embeddings.npz\nunit vectors"},
+		{id: "excl", x: 40, y: 535, w: 210, h: 120, t: "broken.json\n--exclude drops\nthe brief from\nevery set"},
+		{id: "ids", x: 330, y: 545, w: 220, h: 100, t: "same ids in\nevery set\n(--ids)"},
+		{id: "ven", x: 630, y: 530, w: 240, h: 80, t: "Vendi score\nmain measure"},
+		{id: "pd", x: 630, y: 630, w: 240, h: 80, t: "mean pair distance\ncheck measure"},
+		{id: "st", x: 950, y: 545, w: 250, h: 110, t: "paired bootstrap\n× 2000 + paired\npermutation p"},
+		{id: "res", x: 1260, y: 545, w: 230, h: 110, t: "gap vs human\ncounts only if\nboth agree"},
+	],
+	groups: [{id: "sc", x: 300, y: 500, w: 1220, h: 240, t: "scorer · score.py"}],
+	edges: [
+		["html.r", "rnd.l@0.45", {}],
+		["rnd.r@0.1", "shot.l", {}],
+		["rnd.r@0.5", "wf.l", {}],
+		["rnd.r@0.9", "log.l", {}],
+		["shot.r", "rate.l", {}],
+		["wf.r", "dino.l", {}],
+		["dino.r", "npz.l", {}],
+		["npz.b", "ids.t", {l: "vectors per set", side: -1}],
+		["excl.r", "ids.l", {}],
+		["ids.r", "ven.l", {}],
+		["ids.r", "pd.l", {}],
+		["ven.r", "st.l", {}],
+		["pd.r", "st.l", {}],
+		["st.r", "res.l", {}],
+	],
+},
+{
+	file: "05_broken_rating", title: "broken rating",
+	cap: "<b>Broken rating.</b> Two model raters judge shuffled, unlabelled screenshots. Pages both flag are broken; a page only one flags gets a blind verdict from its screenshot.",
+	nodes: [
+		{id: "rnd", x: 40, y: 300, w: 210, h: 110, t: "render folders\n7 sets ×\nsame ids"},
+		{id: "bld", x: 310, y: 300, w: 230, h: 120, t: "build\nshuffle (seed 4903)\n640 × 1024, no names"},
+		{id: "key", x: 330, y: 620, w: 230, h: 80, t: "key.json\nhidden from raters"},
+		{id: "r1", x: 640, y: 160, w: 270, h: 110, t: "rater 1\nOpus 5.5"},
+		{id: "r2", x: 640, y: 370, w: 270, h: 110, t: "rater 2\nSonnet 5.5\nstarts after rater 1"},
+		{id: "mrg", x: 1020, y: 290, w: 230, h: 120, t: "merge\nboth flag → broken\none flag → verdict"},
+		{id: "vd", x: 1020, y: 90, w: 230, h: 110, t: "blind verdict\nkeep / drop\nfrom screenshot"},
+		{id: "brk", x: 1320, y: 290, w: 240, h: 110, t: "broken.json\nexclude_<set>.json"},
+		{id: "bf", x: 1320, y: 450, w: 240, h: 80, t: "broken-free\nrescore"},
+		{id: "cal", x: 1300, y: 580, w: 270, h: 130, t: "calibration\nSonnet caught 5 / 7\nvs 22 / 23 others\n→ Opus rates all"},
+	],
+	groups: [{id: "ch", x: 610, y: 110, w: 330, h: 420, t: "chunks of 75 pages"}],
+	notes: [
+		{x: 620, y: 748, t: "broken, v4: human 12% · Qwen 41% / 37% · Gemma 21% / 27% · Sonnet 3% / 2%", fs: 16, anchor: "start"},
+		{x: 620, y: 776, t: "(Gemma and Sonnet on the first 150 briefs; human and Qwen on all 449)", fs: 14, anchor: "start"},
+	],
+	edges: [
+		["rnd.r", "bld.l", {}],
+		["bld.r@0.4", "r1.l", {}],
+		["bld.r@0.6", "r2.l", {}],
+		["bld.b", "key.t", {l: "unblinding\nkey", side: -1}],
+		["r1.r", "mrg.l@0.3", {}],
+		["r2.r", "mrg.l@0.7", {}],
+		["mrg.t", "vd.b", {l: "one-rater\nflags", side: -1}],
+		["vd.r", "brk.t", {l: "keep"}],
+		["mrg.r", "brk.l", {l: "both", side: -1}],
+		["brk.b", "bf.t", {}],
+		["key.r", "mrg.b", {l: "unblind"}],
+		["cal.l", "ch.r@0.9", {l: "picked\nthe raters"}],
+	],
+},
+{
+	file: "06_quality_rating", title: "quality rating",
+	cap: "<b>Human quality rating.</b> Each rater labels 257 human pages; the first 30 are on both sheets to measure agreement. The labels let Part 0 compare AI pages with only the well-made human pages.",
+	legend: "dashed = not done yet",
+	nodes: [
+		{id: "d2c", x: 40, y: 320, w: 200, h: 100, t: "Design2Code\n484 human\npages"},
+		{id: "mk", x: 300, y: 320, w: 240, h: 100, t: "make_quality_review\nshuffle (seed 4902)"},
+		{id: "rev", x: 600, y: 320, w: 230, h: 100, t: "data/review/\n484 folders\nshared on Drive"},
+		{id: "ra", x: 910, y: 140, w: 260, h: 120, t: "rater A · Justin\n257 done: 151 pro,\n100 dated, 6 broken"},
+		{id: "rb", x: 910, y: 500, w: 260, h: 110, t: "rater B · Julie\n257 pages\nto do", dash: true},
+		{id: "ag", x: 1260, y: 320, w: 260, h: 100, t: "agreement on\nthe shared 30\n(> 6 off → tighten)", dash: true},
+		{id: "lb", x: 1260, y: 470, w: 260, h: 90, t: "final labels\nper page", dash: true},
+		{id: "qm", x: 1260, y: 610, w: 260, h: 110, t: "quality-matched check\nAI vs non-broken\nhuman pages", dash: true},
+	],
+	notes: [
+		{x: 1040, y: 390, t: "30 pages\non both sheets", fs: 16},
+		{x: 60, y: 540, t: "rubric (quality/README.md)\n1. broken? layout damage\n2. else count 6 dated markers\n    0 or 1 → professional\n    2 or more → dated", fs: 18, anchor: "start"},
+	],
+	edges: [
+		["d2c.r", "mk.l", {}],
+		["mk.r", "rev.l", {}],
+		["rev.r@0.3", "ra.l", {}],
+		["rev.r@0.7", "rb.l", {}],
+		["ra.r", "ag.l@0.3", {}],
+		["rb.r", "ag.l@0.7", {dash: true}],
+		["ag.b", "lb.t", {dash: true}],
+		["lb.b", "qm.t", {dash: true}],
+	],
+},
+{
+	file: "07_path2", title: "path 2",
+	cap: "<b>Path 2.</b> Does post-training narrow layouts? Three arms per model on the same 449 briefs and seeds. The main comparison is base vs format control, which share the prompt. Rules were fixed before any base page existed.",
+	legend: "dashed = not done yet",
+	nodes: [
+		{id: "brf", x: 40, y: 320, w: 220, h: 120, t: "449 Part 0 briefs\nsame seeds\ntemp 1.0, min-p 0"},
+		{id: "chat", x: 320, y: 170, w: 230, h: 90, t: "chat prompt\ninstruct.txt"},
+		{id: "bp", x: 320, y: 480, w: 230, h: 90, t: "HTML-file prompt\nbase.txt"},
+		{id: "inst", x: 640, y: 110, w: 280, h: 100, t: "instruct arm\ninstruct model + chat\n= Part 0 pages"},
+		{id: "fc", x: 640, y: 330, w: 280, h: 100, t: "format control\ninstruct model\n+ HTML-file prompt"},
+		{id: "base", x: 640, y: 560, w: 280, h: 100, t: "base arm\nbase model\n+ HTML-file prompt"},
+		{id: "g5", x: 1090, y: 130, w: 440, h: 60, t: "stage 5 · mechanics: all arms pass"},
+		{id: "g20", x: 1090, y: 205, w: 440, h: 70, t: "stage 20 · format: base arms\n15–20% cut off (limit 10%)"},
+		{id: "gt", x: 1090, y: 290, w: 440, h: 70, t: "stage 20 / 50 · on topic:\nlink coverage vs instruct"},
+		{id: "g50", x: 1090, y: 375, w: 440, h: 55, t: "stage 50 · freeze prompt + code", dash: true},
+		{id: "rt", x: 1060, y: 530, w: 230, h: 120, t: "broken rating\n4,190 pages\nOpus + Sonnet", dash: true},
+		{id: "dc", x: 1330, y: 530, w: 230, h: 120, t: "decide\nboth measures, both\nbatches, ≥ 100 briefs", dash: true},
+	],
+	groups: [{id: "gates", x: 1060, y: 90, w: 500, h: 360, t: "trial gates · no diversity numbers"}],
+	notes: [
+		{x: 40, y: 740, t: "status 18 Nov: stages 5 and 20 done on Colab · next: stage 50", fs: 17, anchor: "start"},
+	],
+	edges: [
+		["brf.r@0.35", "chat.l", {}],
+		["brf.r@0.65", "bp.l", {}],
+		["chat.r", "inst.l", {}],
+		["bp.r", "fc.l", {}],
+		["bp.r", "base.l", {}],
+		["inst.b", "fc.t", {both: true, l: "prompt format"}],
+		["fc.b", "base.t", {both: true, l: "post-training\n(main comparison)"}],
+		["fc.r", "gates.l@0.7", {l: "pages"}],
+		["base.r", "gates.l@0.9", {}],
+		["gates.b@0.3", "rt.t", {dash: true}],
+		["rt.r", "dc.l", {dash: true}],
+	],
+},
+{
+	file: "08_research_map", title: "research map",
+	cap: "<b>Research map.</b> Part 0 finds the gap; each path tests one explanation for it. Diversity gaps are Vendi differences from human on 449 briefs, batch 1 / batch 2.",
+	legend: "dashed = not started",
+	nodes: [
+		{id: "p0", x: 560, y: 315, w: 480, h: 180, t: "Part 0 · human vs AI · 449 briefs\nSonnet −0.23 / −0.25\nGemma −0.28 / −0.30\nQwen −0.07 / −0.06 (n.s.)\nQwen broken-free −0.15 / −0.15"},
+		{id: "p1", x: 80, y: 80, w: 360, h: 120, t: "Path 1 · sampling\ntemperature, min-p,\nprompting levers", dash: true},
+		{id: "p2", x: 1160, y: 80, w: 360, h: 120, t: "Path 2 · post-training\nbase vs instruct\ntrial stage 20 done"},
+		{id: "p3", x: 80, y: 570, w: 360, h: 120, t: "Path 3 · training data\nLoRA on WebSight\n(stretch)", dash: true},
+		{id: "val", x: 1160, y: 570, w: 360, h: 120, t: "checks on every score\nvalidity · broken-free\n2 batches · pair distance"},
+	],
+	notes: [
+		{x: 1560, y: 790, t: "go / no-go Nov 19 · Path 3 GPU call Nov 22\ndemo Nov 24–26 · final report Dec 4", fs: 17, anchor: "end"},
+	],
+	edges: [
+		["p0.l@0.25", "p1.b@0.85", {l: "is it the\nsampler?"}],
+		["p0.r@0.25", "p2.b@0.15", {l: "is it\npost-training?", side: -1}],
+		["p0.l@0.75", "p3.t@0.85", {l: "is it the\ntraining data?", side: -1}],
+		["p0.r@0.75", "val.t@0.15", {l: "is the\ngap real?"}],
+	],
+},
+];
+
+const NS = "http://www.w3.org/2000/svg";
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let R = mulberry(1);
+const jit = s => (R() * 2 - 1) * s;
+const f1 = n => n.toFixed(1);
+
+// One hand-drawn stroke: endpoints wobble, the line bows slightly, ends overshoot like a pen.
+function seg(x1, y1, x2, y2, over = 0) {
+	const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+	const o1 = over * (0.3 + R() * 0.7), o2 = over * (0.3 + R() * 0.7);
+	const a = [x1 - ux * o1 + jit(1.2), y1 - uy * o1 + jit(1.2)], b = [x2 + ux * o2 + jit(1.2), y2 + uy * o2 + jit(1.2)];
+	const bow = jit(Math.min(3.5, L / 70));
+	const m = [(a[0] + b[0]) / 2 - uy * bow, (a[1] + b[1]) / 2 + ux * bow];
+	return `M${f1(a[0])},${f1(a[1])} Q${f1(m[0])},${f1(m[1])} ${f1(b[0])},${f1(b[1])}`;
+}
+
+function draw(svg, d, seed) {
+	R = mulberry(seed);
+	const el = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+	const path = (dd, dash, w = 2.3) => el("path", {d: dd, fill: "none", stroke: "currentColor", "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...(dash ? {"stroke-dasharray": "10 9"} : {})});
+	const box = (x, y, w, h, dash) => path([seg(x, y, x + w, y, 7), seg(x + w, y, x + w, y + h, 7), seg(x + w, y + h, x, y + h, 7), seg(x, y + h, x, y, 7)].join(" "), dash);
+	const text = (x, y, str, {fs = 20, anchor = "middle", cls = "hand", halo = false} = {}) => {
+		const t = el("text", {x, y, "font-size": fs, "text-anchor": anchor, class: cls + (halo ? " halo" : ""), fill: "currentColor"});
+		str.split("\n").forEach((line, i) => { const s = el("tspan", {x, dy: i ? fs * 1.22 : 0}, t); s.textContent = line; });
+		return t;
+	};
+	// Text centred in a box, shrunk until it fits with a margin.
+	const boxText = (n, fs = 20) => {
+		const lines = n.t.split("\n").length;
+		for (let size = fs; size >= 12; size -= 1) {
+			const lh = size * 1.22, top = n.y + n.h / 2 - (lines - 1) * lh / 2 + size * 0.34;
+			const t = text(n.x + n.w / 2, top, n.t, {fs: size});
+			const bb = t.getBBox();
+			if (bb.width <= n.w - 22 && bb.height <= n.h - 10) return;
+			t.remove();
+		}
+		text(n.x + n.w / 2, n.y + n.h / 2, n.t, {fs: 12});
+	};
+	const N = {};
+	for (const g of d.groups || []) {
+		N[g.id] = g;
+		box(g.x, g.y, g.w, g.h, g.dash);
+		text(g.x + 12, g.y - 12, g.t, {fs: 19, anchor: "start"});
+	}
+	for (const n of d.nodes) { N[n.id] = n; box(n.x, n.y, n.w, n.h, n.dash); boxText(n); }
+	const anchor = spec => {
+		const dot = spec.indexOf("."), id = spec.slice(0, dot), [side, f] = spec.slice(dot + 1).split("@"), n = N[id], fr = f ? +f : 0.5;
+		if (!n) throw new Error("no node " + id);
+		return {t: [n.x + n.w * fr, n.y], b: [n.x + n.w * fr, n.y + n.h], l: [n.x, n.y + n.h * fr], r: [n.x + n.w, n.y + n.h * fr]}[side];
+	};
+	const head = (tip, from) => {
+		const a = Math.atan2(tip[1] - from[1], tip[0] - from[0]), L = 14, s = 0.46;
+		return seg(tip[0], tip[1], tip[0] - L * Math.cos(a - s), tip[1] - L * Math.sin(a - s)) + " " + seg(tip[0], tip[1], tip[0] - L * Math.cos(a + s), tip[1] - L * Math.sin(a + s));
+	};
+	for (const [a, b, o] of d.edges) {
+		let p = anchor(a), q = anchor(b);
+		const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, gap = 10;
+		p = [p[0] + ux * gap, p[1] + uy * gap]; q = [q[0] - ux * gap, q[1] - uy * gap];
+		const nx = -uy, ny = ux, bend = o.bend || 0;
+		const c = [(p[0] + q[0]) / 2 + nx * bend + jit(2), (p[1] + q[1]) / 2 + ny * bend + jit(2)];
+		const pp = [p[0] + jit(1), p[1] + jit(1)];
+		let dd = `M${f1(pp[0])},${f1(pp[1])} Q${f1(c[0])},${f1(c[1])} ${f1(q[0])},${f1(q[1])} ` + head(q, c);
+		if (o.both) dd += " " + head(pp, c);
+		path(dd, o.dash);
+		if (o.l) {
+			const m = [0.25 * p[0] + 0.5 * c[0] + 0.25 * q[0], 0.25 * p[1] + 0.5 * c[1] + 0.25 * q[1]];
+			const side = o.side || 1, off = 12, fs = 16;
+			const sx = nx * side, sy = ny * side;
+			const lines = o.l.split("\n").length, hgt = (lines - 1) * fs * 1.22;
+			let x = m[0] + sx * off, y = m[1] + sy * off;
+			const anc = sx > 0.35 ? "start" : sx < -0.35 ? "end" : "middle";
+			// Grow the label away from the line: above means its last line sits on the offset point.
+			if (sy < -0.35) y -= hgt; else if (sy > 0.35) y += fs * 0.8; else y += fs * 0.35 - hgt / 2;
+			text(x, y, o.l, {fs, anchor: anc, halo: true});
+		}
+	}
+	for (const n of d.notes || []) text(n.x, n.y, n.t, {fs: n.fs || 17, anchor: n.anchor || "middle"});
+	text(56, 862, d.title, {fs: 66, anchor: "start", cls: "title"});
+	if (d.legend) text(1560, 862, d.legend, {fs: 18, anchor: "end"});
+}
+
+async function main() {
+	try { await document.fonts.load('20px "Architects Daughter"'); await document.fonts.ready; } catch (e) {}
+	const host = document.getElementById("figs");
+	D.forEach((d, i) => {
+		const fig = document.createElement("figure");
+		fig.innerHTML = `<div class="scroll"></div><figcaption>${d.cap}</figcaption>`;
+		host.appendChild(fig);
+		const svg = document.createElementNS(NS, "svg");
+		svg.setAttribute("viewBox", "0 0 1600 900");
+		svg.setAttribute("class", "sketch");
+		svg.setAttribute("role", "img");
+		svg.setAttribute("aria-label", d.title + " diagram");
+		svg.dataset.file = d.file;
+		fig.querySelector(".scroll").appendChild(svg);
+		draw(svg, d, 11 + i * 7);
+	});
+	document.body.dataset.ready = "1";
+}
+main();
+</script>
