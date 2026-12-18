@@ -107,4 +107,4 @@ These checks run once, before the studies.
 | `quality/`, `handcheck/` | rating rubrics and audits |
 | `tests/` | checks, run as `python -m tests.test_<name>` |
 
-`data/` (pages, renders, scores) is not in git; it lives in the shared Google Drive. Run everything from the repo root as `python -m src.<module>`. [`REPO_MAP.md`](REPO_MAP.md) lists every command and file.
+`data/` (pages, renders, vectors, ratings) is not in git. [`DATA.md`](DATA.md) says where to download it, what it holds and how to rerun the scores from it. Run everything from the repo root as `python -m src.<module>`. [`REPO_MAP.md`](REPO_MAP.md) lists every command and file. [`COST_AND_COMPUTE.md`](COST_AND_COMPUTE.md) records model revisions, hardware and API cost.

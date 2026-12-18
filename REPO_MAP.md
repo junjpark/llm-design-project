@@ -46,6 +46,7 @@ Design2Code (484 human pages)
 | Extract the style tracks | `.venv/bin/python -m src.style --pages data/design2code --renders data/renders/human` | After `src.render`. Resumable; rebuilds every `<track>.npz` from `style.jsonl`. Typography waits until every identifiable font has shape scores and mood scores (`configs/font_shape_extra.csv`, `configs/font_moods.csv`, from `src.font_moods merge`). |
 | Score a style track | `.venv/bin/python -m src.score --vectors color.npz --set human=... --set ... --ids <ids> [--sigma S]` | Color is Euclidean (RBF Vendi at sigma, 0.5 and 2 sigma); pin sigma from the 449 human pages. |
 | Score sets against human | `.venv/bin/python -m src.score --set human=data/renders/human --set sonnet_b1=data/renders/sonnet_batch1 --ids <ids>` | First `--set` is the reference. Always pass `--ids`: `human` holds extra pages. |
+| Write every Study 1 table | `scripts/score_study1.sh OUT_DIR embeddings color color_roles typography interaction decoration` | Human vs Sonnet, Qwen and Gemma v5 pages on `briefs/study1_ids.txt`, batches 1 and 2, all pages and broken-free (exclude files from `scripts/study1_exclude.py`), color at sigma 15.9799. Writes `OUT_DIR/b<batch>_<track>_{all,brokenfree}.txt` and `OUT_DIR/tables.md`. |
 | Check the Study 3 design instruction gates | `.venv/bin/python -m src.design_gates data/outputs/sonnet_v5_nudge/batch1 data/outputs/sonnet_v5_brainstorm/batch1` | After the check stage (Colab cell 14 runs it for Qwen and Gemma; its saved outputs were empty, so the results were recomputed into `quality/study3_design_instruction.md`). Reads every page in the folder and scales the limits to its size, so a full batch works too. |
 | Check the Path 2 trial gates | `.venv/bin/python -m src.path2_gates --stage 20` | After rendering each arm into `data/renders/<arm>_batch1`. |
 | See validity next to diversity per set | `.venv/bin/python -m src.validity > data/renders/v4_validity.txt` | Render failures, cut-offs, refusals, broken rate, on-brief (link coverage) and Vendi per set, on 150 and 449 briefs. |
@@ -243,6 +244,10 @@ No tests: `embed`, `contact_sheet`, `make_quality_review`, `sample_handcheck`, `
 | `scripts/combine_sampling_ratings.py` | rebuilds `data/renders/study3_sampling_final_broken.json` from the sampling b1, b2345 and check-stage ratings (the check stage's `qwen_temp07`-style names renamed), minus the 20 retried pages, plus the retry verdicts; optional `[OUT]` | you | Current |
 | `scripts/combine_default_ratings.py` | writes `data/renders/study2_default_broken.json` (and `study2_retry_broken_fix.json`) from `v5_blind`, `study2_b345_blind` and the re-rated default-level retry pages in `study2_retry_blind`; optional `[BLIND_DIR] [OUT_DIR]` | you | Current |
 | `scripts/score_study3.sh` | every Study 3 table: `OUT_DIR track...` | you | Current |
+| `scripts/score_study1.sh` | every Study 1 table: `OUT_DIR track...` | you | Current |
+| `scripts/pack_data.py` | the public data package: `data/` without PNGs, `data/review/` and `data/verify/`, as `OUT_DIR/llm-design-data.tar.gz` plus `MANIFEST.tsv` (see `DATA.md`) | you | Current |
+| `scripts/study1_exclude.py` | Study 1 broken-free exclude files from the v4 human ratings and the v5 ratings: `OUT_DIR` | `score_study1.sh` | Current |
+| `scripts/study1_tables.py` | Study 1 markdown tables from the `src.score` outputs: `DIR` | `score_study1.sh` | Current |
 | `scripts/vendi_interval_sim.py` | coverage simulation of Vendi intervals on the Study 1 pages (`TRACK [S] [B]`, from the repo root) | you | Record: picked half-samples (`quality/vendi_interval_sim.md`) |
 | `.claude/skills/verify-pipeline/` | `verify.sh doctor\|run\|clean`, `features/*.md` recipes | agents | Current, gitignored |
 | `requirements.txt`, `requirements-colab.txt` | local pins; Colab `vllm` + PyYAML | | Current |
@@ -263,6 +268,7 @@ Formats used across the data:
 | File | Set | Status |
 | --- | --- | --- |
 | `design2code_v4.jsonl`, `design2code_v4_audit.csv` | v4, Opus 5.5 Batch API | **Current**: 2 fail, 33 status pages, 449 in Part 0 |
+| `study1_ids.txt` | the 449 Study 1 briefs (`in_part0 = y` in `design2code_v4_audit.csv`), one id per line | **Current** |
 | `study23_ids.txt` | the 100 Studies 2–3 briefs: the first 100 of `trial_order`, one id per line (`--sample 100` runs exactly these). Page-type mix against all 449: single item 70% vs 68%, home page 12% vs 12%, list or index 6% vs 10%, other 12% vs 10% (chi-square p ≈ 0.5) | **Current**, drawn 2026-12-14 |
 | `design2code_v3.jsonl`, `design2code_v3_audit.csv` | v3, Opus agent sessions | Record (house style) |
 | `design2code_v2.jsonl` | v2, Llama revised | Record (failed audit, no CSV) |

@@ -804,15 +804,15 @@ The all-pages point estimates below match `data/renders/v5_scores` exactly. Only
 
 ### Pages and briefs
 
-- **Briefs.** The 449 ids with `in_part0 = y` in `briefs/design2code_v4_audit.csv`. They are the same 449 as `data/renders/v5_blind/ids.txt` (checked with a set comparison). Written to `study1_raw/ids449.txt` and passed with `--ids`, because `data/renders/human` holds extra pages.
+- **Briefs.** The 449 ids with `in_part0 = y` in `briefs/design2code_v4_audit.csv`. They are the same 449 as `data/renders/v5_blind/ids.txt` (checked with a set comparison). Stored one per line in `briefs/study1_ids.txt` and passed with `--ids`, because `data/renders/human` holds extra pages.
 - **Rules check and retries.** Study 1 retry pages replaced their originals inside the batch folders, and the originals sit in `flagged/`. `final.jsonl` lists no page as `broken` for any of the six folders: Qwen batch 1 has 8 retries, Qwen batch 2 has 3, Gemma batch 2 has 1. Sonnet batches 1 and 2 and Gemma batch 1 flagged no page, so they have no `final.jsonl`. No page is dropped for the rules.
 - **Pages missing from a track.** Sonnet page 2293 is a refusal and has no style vectors, so every style track scores 448 briefs. `src.style` writes no decoration vector when a page's element area is 0 (`src/style.py:649`). That drops Qwen 10297 and 11825 in batch 1 and Qwen 12634, 1405, 7331, 7864 in batch 2. Qwen 11825 also lacks typography in batch 1. `src.score` scores only the ids every set has (`src/score.py:121`), so a missing page drops the brief from all four sets.
-- **Typography.** `typography.npz` exists in `human` and all six v5 folders. Every file is newer than every `configs/font_*.csv` file (checked with `stat`), so it reflects the current font scores.
+- **Typography.** `typography.npz` exists in `human` and all six v5 folders. The 2026-12-18 font round added scores only for families that had none, and `src/style.py` withholds `typography.npz` from any folder that uses an unscored family, so these files were already complete and did not change.
 - **Color sigma.** 15.9799 Lab, the median pair distance of the 449 human pages (recomputed here, matching `STYLE_METHODS.md`). Passed with `--sigma` in every color run, so the broken-free runs use the same scale.
 
 ### Broken-free set
 
-Study 1 drops a brief from every set when any of its pages is broken (`src/score.py:122-124`). The combined exclude files are in the scratchpad: `study1_raw/exclude_study1_b1.json` and `study1_raw/exclude_study1_b2.json`.
+Study 1 drops a brief from every set when any of its pages is broken (`src/score.py:122-124`). `scripts/study1_exclude.py OUT_DIR` writes the combined exclude files `study1_exclude_b1.json` and `study1_exclude_b2.json` from these sources.
 
 | Source | Entries used |
 | --- | --- |
@@ -824,17 +824,22 @@ The union leaves 210 briefs in batch 1 and 196 in batch 2. Sonnet's page 2293 is
 
 ### Commands
 
-From `/Users/Parkj/4901b/final-project/project-repo`. `study1_raw/run.sh` runs both modes for one batch and track. All 12 batch and track pairs ran in parallel, with `--boot 2000` and the default `--seed 0`:
+From the repo root, one command reproduces every Study 1 number:
 
 ```
-S=/private/tmp/claude-501/s/737136525056/scratchpad/status/study1_raw
+scripts/score_study1.sh OUT_DIR embeddings color color_roles typography interaction decoration
+```
+
+It writes the exclude files with `scripts/study1_exclude.py`, then runs `src.score` for each batch and track in both modes, with `--boot 2000` and the default `--seed 0`:
+
+```
 .venv/bin/python -m src.score --set human=data/renders/human \
   --set sonnet=data/renders/sonnet_v5_batch$b --set qwen=data/renders/qwen_inst_v5_batch$b \
-  --set gemma=data/renders/gemma_it_v5_batch$b --ids $(cat $S/ids449.txt) \
-  --vectors $t.npz --boot 2000 [--sigma 15.9799 for color] [--exclude $S/exclude_study1_b$b.json]
+  --set gemma=data/renders/gemma_it_v5_batch$b --ids <briefs/study1_ids.txt, comma-joined> \
+  --vectors $t.npz --boot 2000 [--sigma 15.9799 for color] [--exclude OUT_DIR/study1_exclude_b$b.json]
 ```
 
-`$t` is `embeddings`, `color`, `color_roles`, `typography`, `interaction` or `decoration`, and `$b` is 1 or 2. Raw outputs are in `study1_raw/b{1,2}_<track>_{all,brokenfree}.txt` and the tables in `study1_raw/tables.md`, all under `/private/tmp/claude-501/s/737136525056/scratchpad/status/`. `study1_raw/table.py` builds the tables.
+`$t` is `embeddings`, `color`, `color_roles`, `typography`, `interaction` or `decoration`, and `$b` is 1 or 2. Raw outputs go to `OUT_DIR/b{1,2}_<track>_{all,brokenfree}.txt`, and `scripts/study1_tables.py` builds `OUT_DIR/tables.md`. A rerun on 2026-12-18 reproduced the layout outputs byte for byte, and the table script reproduces the tables below from the original outputs.
 
 ### How to read the tables
 
@@ -1321,13 +1326,13 @@ Status key: **Present** means the file or item exists now. **Partial** means som
 | 18 | Prompts and configurations | Overview archive list | Present | `prompts/` and `configs/` (32 entries). |
 | 19 | Evaluation code | Overview archive list | Present | `src/score.py`, `src/score23.py`, `src/validity.py`, `src/blind_rating.py`. `tests/` has 18 entries. |
 | 20 | Seeds | Minimum expectations | Partial | Configs set an engine seed of `0` and per-request seeds (`configs/gemma_it_v5.yaml:15`). No seed record for API runs was found. |
-| 21 | Model versions and revisions | Overview archive and local-model rules | Partial | Model IDs in configs: `Qwen/Qwen2.5-Coder-3B-Instruct`, `google/gemma-3-4b-it`, `claude-sonnet-5-5`. No Hugging Face revision hash found. No quantization recorded. Configs record `dtype: bfloat16`. |
-| 22 | API records: access date, estimated cost, decoding settings | Overview API rules | Partial | Decoding settings in configs. Access dates and cost estimates are not recorded in the repo. `REPO_MAP.md:11` says the scripts print an estimate before running. |
-| 23 | Cost and compute statement | Minimum expectations | Missing | No consolidated statement. Hardware notes sit in config comments (L4 or A100 GPU). |
+| 21 | Model versions and revisions | Overview archive and local-model rules | Present | `COST_AND_COMPUTE.md`: Hugging Face revisions for Qwen (`488639f1`), Gemma (`093f9f38`) and DINOv2 (`ed25f3a3`), found by checking that each repo's `main` predates every run. Precision float16 (Qwen) and bfloat16 (Gemma), no quantization. |
+| 22 | API records: access date, estimated cost, decoding settings | Overview API rules | Present | `COST_AND_COMPUTE.md`: dates, decoding settings and token counts per Sonnet folder; about $97 in all, the Opus brief run estimated. |
+| 23 | Cost and compute statement | Minimum expectations | Partial | `COST_AND_COMPUTE.md`. GPU hours were not logged: Qwen is estimated at 10 to 19 T4 hours from the notebook's planning figure, and Gemma's L4 time is unknown. The Colab account's usage history has the real numbers. |
 | 24 | Live demo or slides | Overview Nov 24 to 26 row | Unknown | No slides or demo file in the repo or the course folder. Whether the demo happened is not stated. |
 | 25 | Team registration | Overview Sep 24 row | Unknown | Not in the repo. The proposal names two team members. |
 | 26 | Committed code | Inferred | Missing | `git status` shows many modified and untracked files. Nothing from the current session is committed. The archive must come from a commit or from a clean export. |
-| 27 | Data access for reproduction | Overview "commands to reproduce" (inferred) | Gap | `data/` and `outputs/` are gitignored. `README.md` (Repo section) says `data/` lives in a shared Google Drive. A reviewer has no path to the pages without that link. |
+| 27 | Data access for reproduction | Overview "commands to reproduce" (inferred) | Partial | `scripts/pack_data.py` builds a 125 MB archive of `data/` without PNGs, and `DATA.md` documents it. Unpacked alone, it reproduces the scores byte for byte. The archive is not uploaded yet, so `DATA.md` has a placeholder for its link. |
 | 28 | Secrets kept out of the archive | Overview exclusions | Present, check needed | `.env` is gitignored (`.gitignore:8`) and not tracked (`git ls-files .env` returns nothing). It must stay out of the archive. Not read in this review. |
 | 29 | Rater files in `quality/` | Overview exclusion "private data" (inferred) | Unknown | `quality/rater_A.csv` and `quality/rater_B.csv` exist. Their contents were not checked. |
 
@@ -1363,7 +1368,7 @@ Items 1 to 7 were fixed or resolved on 2026-12-18.
 ### Code and method
 
 9. **sigma comes from different pages in the two scorers.** `src.score` uses the reference set on the scored ids after `--exclude` (`src/score.py:132-133`). `src.score23` uses all human pages on `--ids`, broken pages included (`src/score23.py:127-132`), and prints no 0.5 sigma or 2 sigma rows.
-10. **No Study 1 scoring command is recorded.** The repo does not store the ids file and flags behind the 2026-12-13 Study 1 summary (`data/renders/v5_scores/SUMMARY.md`). Its intervals also predate the half-sample switch.
+10. **No Study 1 scoring command was recorded. Fixed 2026-12-18.** `scripts/score_study1.sh` with `briefs/study1_ids.txt` and `scripts/study1_exclude.py` reproduces the Study 1 results in this document, which use half-sample intervals. The older 2026-12-13 summary (`data/renders/v5_scores/SUMMARY.md`) predates the half-sample switch and is superseded.
 11. **Two planned measures do not exist in code.** The UIClip layout cross-check and the structure score in `STYLE_METHODS.md` have no implementation. The section-shuffle and font-swap validity checks in `README.md` have no test.
 12. **The 4096 px canvas question is open.** `src/render.py` clips at 2048 px. `HANDOFF.md` lists the larger canvas as an open question with no recorded decision.
 
@@ -1377,6 +1382,6 @@ Items 1 to 7 were fixed or resolved on 2026-12-18.
 ### Submission
 
 17. The course deadlines in `COMP4901B_Course_Project_Overview.pdf` (demo Nov 24-26, final Dec 4) have passed. The new 6-page ACL paper has no due date in any source, and the overview's grading weights disagree (25% vs a 20% milestone total). Confirm both with the instructor.
-18. `data/` (6 GB) lives in Google Drive and is gitignored, so a reader of the repo cannot reach the pages.
+18. `data/` (6 GB) lives in Google Drive and is gitignored. `scripts/pack_data.py` builds a 125 MB package without screenshots, documented in `DATA.md`. It still needs uploading (Zenodo recommended) and its link in `DATA.md`.
 
 [Back to contents](#contents)
