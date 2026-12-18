@@ -39,7 +39,8 @@ assert abs(wa(*brief_blocks([np.tile(eye[i], (5, 1)) for i in range(8)], None))[
 noise = [unit(rng.normal(size=(5, 50)) + 3) for _ in range(40)]
 assert abs(wa(*brief_blocks(noise, None))[2]) < 0.05
 
-# pages(): a set of 5 batches, with a retry, an unrendered retry, a rules-broken page and a rated broken page.
+# pages(): a set of 5 batches, with a retry, an unrendered retry, a rules-broken page, a rated broken page, a blank
+# render and a failed render (both keep their vectors and drop out of all pages and broken-free).
 with tempfile.TemporaryDirectory() as t:
 	t = pathlib.Path(t)
 	score23.RENDERS, score23.OUTPUTS = t / "r", t / "o"
@@ -53,9 +54,11 @@ with tempfile.TemporaryDirectory() as t:
 	(t / "o" / "s" / "batch2" / "final.jsonl").write_text('{"id": "1", "source": "retry"}\n{"id": "2", "source": "original"}\n')
 	(t / "r" / "s_retry_batch11").mkdir(parents=True)
 	np.savez(t / "r" / "s_retry_batch11" / "embeddings.npz", ids=np.array(["1"]), vecs=vec(9, 9)[None])
+	(t / "r" / "s_batch4" / "render.jsonl").write_text('{"id": "1", "ok": true, "blank": false}\n{"id": "2", "ok": false, "blank": true}\n')
+	(t / "r" / "s_batch5" / "render.jsonl").write_text('{"id": "1", "ok": false, "error": "timeout"}\n{"id": "2", "ok": true, "blank": false}\n')
 	out, why = score23.pages("s", "rs", ["1", "2"], {("rs_b3", "2")}, "embeddings.npz")
-	assert why == {"rated broken": 1, "rules broken": 1, "retry not rendered": 1, "no vectors": 0}, why
+	assert why == {"rated broken": 1, "rules broken": 1, "retry not rendered": 1, "render failed": 2, "no vectors": 0}, why
 	assert np.allclose(out["1"][0][0], vec(9, 9)) and np.allclose(out["1"][1][0], vec(9, 9))  # the retry page is used
-	assert len(out["1"][0]) == 5 and len(out["1"][1]) == 4  # batch 2's retry was never rendered: all pages only
-	assert len(out["2"][0]) == 5 and len(out["2"][1]) == 3  # batch 1 rules broken, batch 3 rated broken
+	assert len(out["1"][0]) == 4 and len(out["1"][1]) == 3  # batch 5 failed to render; batch 2's retry was never rendered: all pages only
+	assert len(out["2"][0]) == 4 and len(out["2"][1]) == 2  # batch 4 blank; batch 1 rules broken, batch 3 rated broken
 print("all checks passed")

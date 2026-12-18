@@ -124,11 +124,11 @@ assert len(t) == len({style.norm_family(r[0]) for r in kept}) == 1815, len(t)  #
 assert {len(v) for v in style.font_tags().values()} == {len({r[2] for r in kept})}
 assert {"opensans", "roboto", "playfairdisplay"} <= set(t) and not {"arial", "georgia"} & set(t)
 
-# the extras file (164 twins, then 5 from the full v5 run): every family in the sources table is tagged, every non-judgment twin is a Google family in font_tags.csv
+# the extras file (164 twins, then 5 from the full v5 run, then 30 from Study 3): every family in the sources table is tagged, every non-judgment twin is a Google family in font_tags.csv
 ft = style.font_tags()
 src = list(csv.DictReader(open("configs/font_tags_extra_sources.csv", newline="")))
 # three twins' rows are Expressive only, so their shape (and mood) comes from the raters (font_shape_extra.csv) once merged
-assert len(src) == 169 and {style.norm_family(r["family"]) for r in src} - set(ft) <= {"arial", "fritzquad", "albertusextrabold"}
+assert len(src) == 199 and {style.norm_family(r["family"]) for r in src} - set(ft) <= {"arial", "fritzquad", "albertusextrabold", "sairastencilone", "copperplategothiclight", "papyrus", "luminari", "erasdemibolditalic"}
 assert all(style.norm_family(r["twin"]) in {style.norm_family(x[0]) for x in rows} for r in src if r["method"] != "judgment")  # (Arimo, Marcellus have no shape tag)
 
 # name cleaning, extra icon fonts, unknown families

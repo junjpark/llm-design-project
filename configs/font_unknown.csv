@@ -27,3 +27,63 @@ handwriting,name invented by the model (v5 Qwen); no such typeface
 quixote,not on Google Fonts and the page loads no source for it
 randolesse,name invented by the model (v5 Qwen); its Google Fonts URL names a family Google does not have
 notocjkkr,malformed name ('Noto CJK KR'); the family is Noto Sans CJK KR and names are not corrected
+traditionalsharp,"name invented by the model (Study 3 Gemma); no such typeface, its Google Fonts URL names a family Google does not have"
+kawaiifont,"name invented by the model (Study 3 Qwen); no such typeface, its @font-face src is a stylesheet URL or example.com"
+timenewroman,misspelled name ('Time New Roman'); names are not corrected
+notosansdevana,malformed name ('Noto Sans Devana'); the family is Noto Sans Devanagari and names are not corrected
+arialhelvetica,"malformed name ('Arial Helvetica', a stack missing its comma); names are not corrected"
+news%cwextendedbt,garbled name ('News %CW Extended BT'); names are not corrected
+schoolbelllt,"no such typeface ('Schoolbell LT'); Google has Schoolbell, the page's Google Fonts URL names a family Google does not have, and names are not corrected"
+permanent,"no such typeface ('Permanent'); its Google Fonts URL names a family Google does not have, and names are not corrected"
+lemonslab,not on Google Fonts and the page loads no source for it
+gist,not on Google Fonts and the page loads no source for it
+williamsans,not on Google Fonts and the page loads no source for it
+pushstart,not on Google Fonts and the page loads no source for it
+oldtwentiethcentury,not on Google Fonts and the page loads no source for it
+typewriterdisplay,generic name invented by the model (Study 3 Qwen); no such typeface
+rickroy,name invented by the model (Study 3 Qwen); from the rick.jpg image rule; @font-face src rick.ttf does not exist
+rickfactor,name invented by the model (Study 3 Qwen); from the rick.jpg image rule; no such typeface
+ricktext,name invented by the model (Study 3 Qwen); from the rick.jpg image rule; @font-face src rick.ttf does not exist
+ricklar,name invented by the model (Study 3 Qwen); from the rick.jpg image rule; no such typeface
+ricks,name invented by the model (Study 3 Qwen); from the rick.jpg image rule; @font-face src rick.ttf does not exist
+rickspeak,name invented by the model (Study 3 Qwen); from the rick.jpg image rule; @font-face src rick.ttf does not exist
+pixeldigits,name invented by the model (Study 3 Gemma); @font-face src is rick.jpg
+hazigun,name invented by the model (Study 3 Qwen); @font-face src is rick.jpg
+oldschool,name invented by the model (Study 3 Qwen); @font-face src rick.ttf does not exist
+smileyfont,name invented by the model (Study 3 Qwen); @font-face src is rick.jpg
+pixelfont,name invented by the model (Study 3 Qwen); @font-face src is rick.jpg
+mainfont,name invented by the model (Study 3 Qwen); @font-face src rick.ttf does not exist
+bigcity,name invented by the model (Study 3 Qwen); @font-face src is rick.jpg
+pyweekfont,name invented by the model (Study 3 Qwen); @font-face src is rick.jpg
+animatedpixel,name invented by the model (Study 3 Qwen); @font-face src is rick.gif
+saveyourtearsgothicsyn,name invented by the model (Study 3 Qwen); @font-face src is rick.svg
+pixel,generic name invented by the model (Study 3 Qwen); @font-face src rick.ttf does not exist
+fonts,generic name invented by the model (Study 3 Qwen); no such typeface
+cursivefont,"generic name invented by the model (Study 3 Qwen); its @font-face src is a stylesheet URL, so no typeface loads"
+handwritingfont,generic name invented by the model (Study 3 Qwen); no such typeface
+vintagescript,generic name invented by the model (Study 3 Qwen); no such typeface
+greek,generic name invented by the model (Study 3 Qwen); its Google Fonts URL names a family Google does not have
+typewriter_font,generic name invented by the model (Study 3 Qwen); no such typeface
+nanosans,"name invented by the model (Study 3 Qwen); its @font-face src is a stylesheet URL, so no typeface loads"
+homesmartpva,name invented by the model (Study 3 Qwen); no such typeface
+trumpetthin,name invented by the model (Study 3 Qwen); no such typeface
+ethereal,name invented by the model (Study 3 Qwen); placeholder @font-face src path/to/Ethereal.ttf
+meanpal,name invented by the model (Study 3 Qwen); no such typeface
+medallia,name invented by the model (Study 3 Qwen); no such typeface
+billy,name invented by the model (Study 3 Qwen); no such typeface
+myspecialfont,name invented by the model (Study 3 Qwen); no such typeface
+postscriptnamecustom,"name invented by the model (Study 3 Qwen); placeholder name, no such typeface"
+whisperingwillow,"name invented by the model (Study 3 Qwen); no such typeface, its Google Fonts URL names a family Google does not have"
+minimalsubway,"name invented by the model (Study 3 Qwen); no such typeface, its Google Fonts URL names a family Google does not have"
+butterflies,"name invented by the model (Study 3 Qwen); no such typeface, its Google Fonts URL names a family Google does not have"
+slayer,"name invented by the model (Study 3 Qwen); no such typeface, its Google Fonts URL names a family Google does not have"
+chirarojo,"name invented by the model (Study 3 Qwen); no such typeface, its Google Fonts URL names a family Google does not have"
+ckerun,"name invented by the model (Study 3 Qwen); no such typeface, its Google Fonts URL names a family Google does not have"
+cdin,"name invented by the model (Study 3 Qwen); no such typeface, its Google Fonts URL names a family Google does not have"
+glazedhero,name invented by the model (Study 3 Qwen); no such typeface
+arialneon,name invented by the model (Study 3 Qwen); no such typeface
+hiraganaminang,"name invented by the model (Study 3 Gemma); no such typeface, its Google Fonts URL names a family Google does not have"
+窸徂,"garbled text from the model (Study 3 Qwen), not a font name"
+党和政府字体,"garbled text from the model (Study 3 Qwen), not a font name"
+adventurenamge,"garbled text from the model (Study 3 Qwen), not a font name"
+rostonefallen_lifting_med_ascii/fulldamagedlivingbrutally;ifollowshoes散文serialized_bridgelive(originalfeelsfountainannoyed作者規劃_sqlplanet友视滚@gmail分别是.model负.broadrainbowseparating河流.y.rdออกมา不断的,"garbled text from the model (Study 3 Qwen), not a font name"

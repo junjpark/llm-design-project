@@ -41,3 +41,24 @@ The first 20 briefs of the trial order, batch 1, for each model and level (120 p
 - Scored like every other Study 3 set: Vendi as a percentage of human (one sample per prompt) and content sensitivity, on every track.
 - Broken pages are rated as in v5 and every result is reported with and without them.
 - Reported, not scored: how often the brainstorm replies list 5 directions, and, for each level, the share of pages that load a web font.
+
+### Check-stage results (2026-12-18)
+
+Recorded after the fact: no output of the check stage was saved (Colab cell 14 runs the gates but its notebook outputs are empty), so the gates were recomputed on 2026-12-18 from `pages.jsonl`. All gates pass. The batch-1 folders now hold the full 100 briefs, because the stages nest, and `src.design_gates` reads a whole folder and scales its limits to the page count (10, 5 and 90 of 100). So the table below applies the doc's limits (2, 1 and 18 of 20) to the first 20 ids of `briefs/study23_ids.txt` in each folder, with the same `has_html` and `lists_directions` checks, and the command's own full-batch-1 counts follow it.
+
+`.venv/bin/python -m src.design_gates data/outputs/{sonnet,qwen_inst,gemma_it}_v5_{nudge,brainstorm}/batch1`
+
+Check stage, first 20 briefs of batch 1 (gate 3 is for brainstorm only):
+
+| Set | Gate 1: cut off (at most 2) | Gate 2: no HTML (at most 1) | Gate 3: 5 directions listed (at least 18) |
+|---|---|---|---|
+| sonnet_v5_nudge | 0 pass | 0 pass | n/a |
+| sonnet_v5_brainstorm | 0 pass | 0 pass | 20 pass |
+| qwen_inst_v5_nudge | 0 pass | 0 pass | n/a |
+| qwen_inst_v5_brainstorm | 0 pass | 0 pass | 19 pass |
+| gemma_it_v5_nudge | 0 pass | 0 pass | n/a |
+| gemma_it_v5_brainstorm | 0 pass | 0 pass | 20 pass |
+
+Full batch 1, 100 pages per set (what the command prints; limits at most 10, 5 and at least 90): cut off 0, 0, 1, 0, 0, 0 and no HTML 1, 0, 0, 1, 0, 0 in the order above (Sonnet nudge's one is a refusal; Qwen brainstorm's is a reply with no HTML); directions listed 100 (Sonnet), 97 (Qwen), 100 (Gemma). Every gate passes.
+
+Passing means the full runs go ahead on the wording above, unchanged.

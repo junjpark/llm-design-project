@@ -10,7 +10,7 @@ Study 2's results belong to the partner who owns Study 2. This document gives St
 | --- | --- | --- | --- | --- |
 | Study 1: is there a gap? | Done: 449 briefs × 3 models × 2 batches | Done (AI pages in the v5 round, human pages in the v4 round) | Layout and style tracks, see [Study 1 results](#study-1-results-vendi-scores) | Not started |
 | Study 2: why is there a gap? | Done: 100 briefs × 5 samples × 3 models | Done | Partner's | Partner's |
-| Study 3: can the gap be closed? | Done: 8,500 generated, 8,451 rendered ok | Done, including the 20 sampling retry pages | Five tracks with half-sample intervals. Typography is missing for 43 of the 100 Study 3 folders | Not started |
+| Study 3: can the gap be closed? | Done: 8,500 generated, 8,451 rendered ok | Done, including the 20 sampling retry pages | All six tracks with half-sample intervals; sampling scored one lever per table | Not started |
 | Paper (6-page ACL style) | | | | Not started: no `.tex`, `.bib` or result figures in the repo |
 
 The main Study 1 results, broken-free, batch 1 (batch 2 agrees), model Vendi as % of human:
@@ -19,10 +19,10 @@ The main Study 1 results, broken-free, batch 1 (batch 2 agrees), model Vendi as 
 - Decoration shows no gap for any model.
 
 The main Study 3 results, broken-free:
-- Asking for a distinctive design raises Sonnet 5.5's variety on layout, color and color roles to or above the human level (color roles under brainstorm: 140% of human [112, 165]). It also raises color variety for Gemma (nudge and brainstorm) and Qwen (brainstorm). Where variety rises, content sensitivity mostly drops: the pages follow the brief less.
-- Sonnet's interaction variety falls under the brainstorm instruction, −18.8 points of human [−28.6, −9.4].
-- No temperature or top_p setting raises variety on any track. Qwen at temperature 1.3 lowers layout variety, −10.5 [−18.6, −2.3], and breaks 56.8% of its pages.
-- Broken-free content sensitivity for the sampling levers rests on 45 briefs, under the 50-brief minimum, so it is reported but not interpreted.
+- Asking for a distinctive design raises Sonnet 5.5's variety on layout, color and color roles to or above the human level (color roles under brainstorm: 140% of human [112, 165]). It also raises color, color roles and typography variety for Gemma (typography nudge +16.8 [11.2, 22.3]), and color (brainstorm) and typography for Qwen. Where variety rises, content sensitivity mostly drops: the pages follow the brief less.
+- Sonnet's interaction variety falls under the brainstorm instruction, −18.8 points of human [−28.6, −9.4]. No model reaches human typography variety at any level (highest: Sonnet brainstorm, 89.6%).
+- Temperature and top_p do not raise variety on layout, color, color roles, interaction or decoration. Qwen at temperature 1.3 lowers layout variety, −10.1 [−18.2, −2.0], raises typography variety, +11.0 [2.6, 19.6], and breaks 56.8% of its pages.
+- top_p 0.80 makes pages follow the brief more without changing variety: content sensitivity rises on five Gemma tracks and three Qwen tracks. Temperature 1.3 does the opposite on Qwen layout and color roles and Gemma color roles and decoration.
 
 ## Contents
 
@@ -102,9 +102,8 @@ The main Study 3 results, broken-free:
   - [Design instruction, broken-free (main table)](#design-instruction-broken-free-main-table)
   - [Design instruction, all pages](#design-instruction-all-pages)
   - [Sampling: Vendi, broken-free (main table)](#sampling-vendi-broken-free-main-table)
-  - [Sampling: Vendi, all pages](#sampling-vendi-all-pages)
-  - [Sampling: content sensitivity, all pages (used for interpretation)](#sampling-content-sensitivity-all-pages-used-for-interpretation)
-  - [Sampling: content sensitivity, broken-free (reported, not interpreted)](#sampling-content-sensitivity-broken-free-reported-not-interpreted)
+  - [Sampling: content sensitivity, broken-free (main table)](#sampling-content-sensitivity-broken-free-main-table)
+  - [Sampling, all pages](#sampling-all-pages)
   - [Broken rates behind the sets](#broken-rates-behind-the-sets)
   - [What the numbers say](#what-the-numbers-say)
 - [Submission requirements](#submission-requirements)
@@ -260,7 +259,7 @@ Totals per study:
 
 Points the reader should know:
 
-- The retry pages in `qwen_inst_v5_retry` (16 pages) and `gemma_it_v5_retry` (2 pages) have no render. Ten of these 18 pages belong to the 100-brief set. `src/score23.py:17` says a retry page that was never rendered is not ok, and `src/score23.py:90` counts it that way.
+- The 18 default-level retry pages (16 Qwen, 2 Gemma) were rendered on 2026-12-18 into `data/renders/{qwen_inst_v5,gemma_it_v5}_retry_batch{11-15}`, with layout and all style vectors. Ten of them belong to the 100-brief set. Their old ratings were of the pre-retry page, so they were rated again blind (`data/renders/study2_retry_blind`, both raters agree on 10 of 10, 4 broken). `scripts/combine_default_ratings.py` writes `data/renders/study2_default_broken.json`: the v5 and batch 3-5 ratings minus the 10 stale pairs plus the new flags (709 to 708 entries). Study 3 scores pass it in place of the two older files. The other 8 retry pages are outside the 100 briefs and keep their old ratings, which only Study 1 batch 1-2 reads.
 - All lever retry pages are rendered. The only blank retry page is in `qwen_inst_v5_temp13_retry`, batch14.
 - `src/score.py` does not read final.jsonl. Only `src/score23.py` reads it (line 75).
 
@@ -441,15 +440,15 @@ Does a model reuse one template whatever the content, or does it adapt to conten
 | Content sensitivity | (W − A) / (1 − A). Near 0 means one template plus noise. Near 1 means the content fixes the design. | as W and A |
 | Vendi, % of human | one page per brief, to match the human set | 100 pages per draw |
 
-`wa()` at `src/score23.py:62` computes W, A and content sensitivity. W and A always come from the same set of pages, and Study 1 pages are never mixed in. The README considered computing A on 1 page per brief and rejected it. The 500 pages already exist for W, every pair of briefs gets equal weight either way, and all 500 is less noisy with no arbitrary pick.
+`wa()` at `src/score23.py:64` computes W, A and content sensitivity. W and A always come from the same set of pages, and Study 1 pages are never mixed in. The README considered computing A on 1 page per brief and rejected it. The 500 pages already exist for W, every pair of briefs gets equal weight either way, and all 500 is less noisy with no arbitrary pick.
 
 ### The broken-page rule
 
 `quality/study23_broken_rule.md` sets the rule. It is marked draft (2026-12-14) until both partners approve it, and it has uncommitted edits (`git diff`).
 
 1. Drop broken pages one at a time, not whole briefs.
-2. W and A use the briefs with at least 2 ok pages in every set compared (`src/score23.py:137`). That gives 87 briefs for Study 2.
-3. Vendi takes one random ok page per brief and averages over 200 draws (`src/score23.py:145`). It uses the briefs where the human page and every model's page are ok (`:138`). That gives 83 briefs.
+2. W and A use the briefs with at least 2 ok pages in every set compared (`src/score23.py:144`). That gives 87 briefs for Study 2.
+3. Vendi takes one random ok page per brief and averages over 200 draws (`src/score23.py:155`). It uses the briefs where the human page and every model's page are ok (`:145`). That gives 83 briefs.
 4. A result whose brief set has fewer than 50 briefs is reported as too few briefs and not interpreted (`MIN_BRIEFS`, `:41`, and `:139`).
 5. Every number is reported twice, with all pages and broken-free. The broken-free number is the one interpreted.
 
@@ -468,7 +467,7 @@ Counts come from `ls`, `key.json` lengths, and `np.load` of each `.npz` file's i
 | Generated | 3 models × 5 batches in `data/outputs/<stem>/batch1..5` |
 | Rated for broken | Batches 1-2: `data/renders/v5_blind` (2,694 keys = 449 × 3 × 2). Batches 3-5: `data/renders/study2_b345_blind` (900 keys = 100 × 3 × 3). |
 | Rendered, layout embedded | 100 of 100 briefs in all 15 folders `data/renders/{sonnet_v5,qwen_inst_v5,gemma_it_v5}_batch1..5` |
-| Style tracks | `color`, `color_roles` and `interaction` cover 100 everywhere. `decoration` covers 99 in `qwen_inst_v5_batch2` and `_batch5`. `typography.npz` is missing for Sonnet and Qwen batches 3-5. This matches `src/style.py:688`, which withholds it while any font lacks scores. I did not check which fonts. |
+| Style tracks | `color`, `color_roles` and `interaction` cover 100 everywhere. `decoration` covers 99 in `qwen_inst_v5_batch2` and `_batch5`. `typography.npz` covers every folder since 2026-12-18, when the missing fonts were scored (see [Typography](#typography)). |
 | Scoring code | `src/score23.py`, uncommitted. `python -m tests.test_score23` passes today. Vendi intervals use half-samples (`src/score.py:78`). Content sensitivity uses the bootstrap. |
 | Results, write-up | the partner's |
 
@@ -526,7 +525,7 @@ At brainstorm, the last line also changes to "Reply with the 5 numbered directio
 
 Both levers ran a check stage first: the first 20 briefs, batch 1, per model and level. Gates: at most 2 of 20 cut off at max_tokens, at most 1 of 20 with no HTML.
 
-- **Design** adds gate 3 for brainstorm: at least 18 of 20 replies list 5 numbered directions. `src/design_gates.py:18` (`gates`) checks all three. Recomputing on the first 20 ids of batch 1 from `pages.jsonl` (scratch script reusing `has_html` and `lists_directions`): every gate passes. No cut-offs, no missing HTML, directions listed 19 of 20 (Qwen) and 20 of 20 (Gemma, Sonnet). The design doc has no recorded check-stage results section.
+- **Design** adds gate 3 for brainstorm: at least 18 of 20 replies list 5 numbered directions. `src/design_gates.py:18` (`gates`) checks all three. Recomputing on the first 20 ids of batch 1 from `pages.jsonl` (scratch script reusing `has_html` and `lists_directions`): every gate passes. No cut-offs, no missing HTML, directions listed 19 of 20 (Qwen) and 20 of 20 (Gemma, Sonnet). The results are recorded in `quality/study3_design_instruction.md`, "Check-stage results (2026-12-18)", which also runs the gates on all of batch 1 (all pass).
 - **Sampling** adds gate 3: the projected common brief set must reach 50 (the formula is in `quality/study3_sampling.md`). The recorded results (2026-12-14): all gates passed. One Qwen temperature 1.3 reply had no HTML. Projected sets: temperature 64.6, top_p 82.8. Temperature 1.3 stayed, so the fallback of 1.2 never ran (`3c8b218`).
 
 Over all 500 pages, the worst counts were 12 replies with no HTML (Qwen temperature 1.3) and 5 cut-offs (Qwen temperature 0.7). Gemma had none of either.
@@ -535,7 +534,7 @@ Over all 500 pages, the worst counts were 12 replies with no HTML (Qwen temperat
 
 `src.violations` enforces the self-contained rule. `check` (`src/violations.py:92`) flags any page that loads a stylesheet, `@import` or script other than a font-only CSS host. `retry` (`:106`) writes an audit and config for the flagged ids at batch 10+N (`:134`), so each gets a new seed. Retries ran on Colab and render as `<stem>_retry_batch1N`. `merge` (`:146`) writes `final.jsonl` with source `original`, `retry` or `broken`.
 
-Counts from `final.jsonl` across batches 1 to 5: Sonnet needed no retries. Qwen needed 4 to 8 retries per set, with 0 to 2 left `broken`. Gemma needed 0 to 2, all fixed. `src/score23.py:83` reads a retry page from its retry folder, and a `broken` source counts as broken. The broken-page rule (`quality/study23_broken_rule.md`, point 7) applies per lever table: one common brief set across all its sets, with a 50-brief minimum.
+Counts from `final.jsonl` across batches 1 to 5: Sonnet needed no retries. Qwen needed 4 to 8 retries per set, with 0 to 2 left `broken`. Gemma needed 0 to 2, all fixed. `src/score23.py:87` reads a retry page from its retry folder, and a `broken` source counts as broken. The broken-page rule (`quality/study23_broken_rule.md`, point 7) applies per lever table: one common brief set across all its sets, with a 50-brief minimum.
 
 ### Broken-page rating
 
@@ -557,7 +556,7 @@ Rated broken pages of 500. Counts come from each `broken.json`, matched to sets 
 
 For reference, the baseline breaks 37.8% (Qwen) and 15.4% (Gemma), per `quality/study3_sampling.md`. One rules-broken page per set adds to Qwen nudge, brainstorm, temperature 0.7 and top_p 0.8 on top of the table.
 
-**Open problem.** `study3_sampling_final_broken.json` leaves out the check stage's 43 broken pages (first 20 briefs of batch 1). None of its entries come from the check folder. The check folder labels sets `qwen_temp07`, not `qwen_inst_v5_temp07_b1`, so `src.score23 --broken` cannot match them either. The sampling rows above include them. A sampling score built with the REPO_MAP command treats those 43 pages as ok. Also stale: REPO_MAP says the sampling full runs are "not done".
+**Check-stage ratings (fixed 2026-12-18).** The check folder labels sets `qwen_temp07`, not `qwen_inst_v5_temp07_b1`, so `src.score23 --broken` could not match its 43 broken pages. `scripts/combine_sampling_ratings.py` renames them and rebuilds `study3_sampling_final_broken.json` from the check, b1, b2345 and retry ratings, so the scores now count those pages as broken.
 
 [Back to contents](#contents)
 
@@ -611,10 +610,17 @@ The text runs come from computed styles, weighted by painted text area. The font
 
 - **Shape** comes from Google Fonts' classification tags (`configs/font_tags.csv`, the `tags/all/families.csv` file of `google/fonts`). Only the Sans, Serif, Slab, Script, Monospace and Theme groups are used (`src/style.py:48`). Fonts Google lacks take a named Google twin's tags (`configs/font_tags_extra.csv`, reasons in `configs/font_tags_extra_sources.csv`). Fonts with neither get the two raters' averaged shape scores (`configs/font_shape_extra.csv`).
 - **Mood** comes from 20 Google mood names scored 0 to 100 by two blind raters, an Opus 5.5 agent and a Sonnet 5.5 agent, merged by `src/font_moods.py` into `configs/font_moods.csv`. Google's own mood tags were too sparse: Arimo, Arial's metric twin, carries only Vintage and Loud, so Arial would have read as about 95% Vintage. The raters agreed at 0.62 to 0.92 (median 0.83), so all 20 moods were kept. Agreement with Google was lower (medians 0.58 and 0.48, `STYLE_METHODS.md`), a stated limitation.
-- **`configs/font_unknown.csv`** lists 28 names that are not a typeface (`wc -l` minus the header)., such as scrambled Typekit subset names and names a model invented (`ricksanchez`). Their runs leave only the shape and mood blocks.
+- **`configs/font_unknown.csv`** lists 88 names that are not a typeface (`wc -l` minus the header; 28 from Study 1, 60 added 2026-12-18), such as scrambled Typekit subset names and names a model invented (`ricksanchez`). Their runs leave only the shape and mood blocks.
 - **The withholding rule.** `write_vectors` deletes and skips `typography.npz` while any identifiable font lacks a shape or mood score, and prints the missing families (`src/style.py:686-690`). A partial vector would silently treat an unscored font as "no font".
 
-**Current state.** A read-only recount over the 100 Study 3 render folders (sampling, nudge, brainstorm and their retry folders) finds 159 families without mood scores, 91 of which also lack shape scores. It applied `src/style.py`'s own `font_tags`, `font_moods`, `read_unknown` and `clean_family` to each `style.jsonl`. The brief for this document says 161. I could not reproduce 161. Counting every `*_v5_*` folder gives 165. As a result, 43 of the 100 folders have no `typography.npz`: all 30 nudge and brainstorm main-batch folders and 13 sampling folders. The 57 that have one contain only scored fonts. Typography for Study 3 waits on the user's decision about whether to score these families.
+**Second rating round (2026-12-18).** The Study 3 pages and the default-level batches 3-5 used 164 font families that had no scores, so 49 folders had no `typography.npz`. They were sorted with the Study 1 rules:
+
+- 60 names identify no typeface and were added to `configs/font_unknown.csv` (63 page uses, mostly invented Qwen names, garbled temperature 1.3 text and misspelled names, which are not corrected).
+- 30 real fonts that Google lacks got a twin or a judgment row in `configs/font_tags_extra_sources.csv` (21 closest, 1 clone, 4 renamed, 4 judgment), with the twins' rows copied into `configs/font_tags_extra.csv`. Example: Comic Sans MS takes Comic Relief, its metric clone.
+- 104 families then needed mood scores, 8 of them shape scores too. Two new blind raters, Opus 5.5 and Sonnet 5.5 at effort high, scored them with the Study 1 prompt, the same 12-font calibration set and the same scale. `src.font_moods merge` wrote to the scratchpad, and the 104 rows were appended to `configs/font_moods.csv` (315 to 419 rows) and the 8 families' shape rows to `configs/font_shape_extra.csv`. The Study 1 rows are unchanged.
+- The raters agreed at 0.83 to 0.96 per mood (median 0.90), so all 20 moods were kept. Agreement with Google on the fonts Google tags has medians 0.60 (Opus) and 0.54 (Sonnet), close to Study 1. Calm, Fancy and Sophisticated have 8 or fewer Google-tagged fonts in this round, so their rho against Google says little.
+
+After the rebuild every Study 3 and default-level folder has `typography.npz`. Qwen temperature 1.3 leaves 13 to 16 pages per batch out (the blank renders and pages with no text).
 
 ### Interaction
 
@@ -641,7 +647,7 @@ README's "Making sure the scores are trustworthy" asks that each track move only
 
 ## How every score is calculated
 
-Two scripts produce every number. `src/score.py` scores Study 1 (one page per brief, sets paired on the same briefs). `src/score23.py` scores Studies 2-3 (five pages per brief) and reuses the Vendi code from `src/score.py` (`src/score23.py:39`). Line numbers below were checked with `cat -n` on 2026-12-18.
+Two scripts produce every number. `src/score.py` scores Study 1 (one page per brief, sets paired on the same briefs). `src/score23.py` scores Studies 2-3 (five pages per brief) and reuses the Vendi code from `src/score.py` (`src/score23.py:41`). Line numbers below were checked with `cat -n` on 2026-12-18.
 
 ### The Vendi score counts distinct designs
 
@@ -674,7 +680,7 @@ Wireframes look alike to DINOv2 (pairwise cosine 0.75 to 0.98, `src/score.py:15-
 The RBF kernel needs a width, sigma. It is set once, before any resampling, and every set and every draw uses it.
 
 - `src.score`: sigma is the median pair distance of the reference set (the first `--set`) on the scored ids, after `--exclude` (`src/score.py:132-133`). `--sigma S` overrides it. The script also prints Vendi at 0.5 sigma and 2 sigma to show whether a finding depends on the width (`src/score.py:135`). `--sigma` on a cosine file is an error (`src/score.py:118-119`).
-- `src.score23`: sigma is the median pair distance of the human pages on the `--ids` briefs (`src/score23.py:123-126`). Only the main sigma is reported.
+- `src.score23`: sigma is the median pair distance of the human pages on the `--ids` briefs (`src/score23.py:130-133`). Only the main sigma is reported.
 
 `tests/test_score.py:72-80` checks that a run calls `vendi` with exactly three sigma values, so the median is never recomputed inside a draw.
 
@@ -699,24 +705,25 @@ interval = [ est - percentile(dev, 97.5),  est - percentile(dev, 2.5) ]
 
 ### Studies 2-3: `src.score23` scores five pages per brief
 
-**Which pages are ok.** `pages()` (`src/score23.py:71-95`) reads `data/renders/STEM_batch1` .. `_batch5` and, when it exists, the rules check `data/outputs/STEM/batchB/final.jsonl` (`:75-76`). For each brief and batch:
+**Which pages are ok.** `pages()` (`src/score23.py:73-102`) reads `data/renders/STEM_batch1` .. `_batch5` and, when it exists, the rules check `data/outputs/STEM/batchB/final.jsonl` (`:77-78`). For each brief and batch:
 
-- **Retry folder swap.** If the rules check says `retry` and the retry page was rendered, the page comes from `STEM_retry_batch{10+B}` instead (`:83`).
-- **No vectors.** A page with no row in the vectors file is skipped in both modes (`:84-86`).
-- **Rated broken.** The pair (`RATING_bB`, id) is in a `--broken` file (`:89`).
-- **Rules broken.** The rules check says `broken` (`:89`).
-- **Retry not rendered.** The rules check says `retry` but no retry render exists, so the original is used (`:90`).
+- **Retry folder swap.** If the rules check says `retry` and the retry page was rendered, the page comes from `STEM_retry_batch{10+B}` instead (`:87`).
+- **Render failed.** A page whose `render.jsonl` row is not ok or is blank is skipped in both modes (`:82-83`, `:88-90`). A blank render can still have layout vectors, so without this rule the layout track would score pages the style tracks lack. Added 2026-12-18 for the 49 blank Qwen temperature 1.3 pages.
+- **No vectors.** A page with no row in the vectors file is skipped in both modes (`:91-93`).
+- **Rated broken.** The pair (`RATING_bB`, id) is in a `--broken` file (`:96`).
+- **Rules broken.** The rules check says `broken` (`:96`).
+- **Retry not rendered.** The rules check says `retry` but no retry render exists, so the original is used (`:97`).
 
-A page with any of the last three reasons stays in "All pages" but leaves "Broken-free" (`:91-94`). Human pages are broken only through `--human-broken`, and only entries named `human` are read (`:114`). The script prints every table twice, all pages and broken-free (`:134`). The rule is `quality/study23_broken_rule.md`.
+A page with any of the last three reasons stays in "All pages" but leaves "Broken-free" (`:98-101`). Human pages are broken only through `--human-broken`, and only entries named `human` are read (`:121`). The script prints every table twice, all pages and broken-free (`:141`). The rule is `quality/study23_broken_rule.md`.
 
-**W, A and content sensitivity.** `brief_blocks()` (`src/score23.py:48-59`) uses the same kernel as Vendi (`kernel()`, `:44-45`). For brief i with c_i pages it computes
+**W, A and content sensitivity.** `brief_blocks()` (`src/score23.py:50-61`) uses the same kernel as Vendi (`kernel()`, `:46-47`). For brief i with c_i pages it computes
 
 ```
 W_i  = (sum of k over ordered same-brief pairs, self-pairs removed) / (c_i (c_i - 1))
 B_ij = mean of k over all pages of brief i x all pages of brief j      (B_ii = 0)
 ```
 
-`wa()` (`src/score23.py:62-68`) then takes brief weights q (all 1 for the estimate, draw counts in a bootstrap replicate):
+`wa()` (`src/score23.py:64-70`) then takes brief weights q (all 1 for the estimate, draw counts in a bootstrap replicate):
 
 ```
 W  = sum_i q_i W_i / sum_i q_i
@@ -730,23 +737,23 @@ The denominator of A drops the pairs between two copies of one brief. Content se
 
 | Measure | Briefs used | Line |
 | --- | --- | --- |
-| W, A, content sensitivity | at least 2 pages in every set | `src/score23.py:137` |
-| Vendi % of human | the human page is ok and every set has at least 1 page | `src/score23.py:136`, `:138` |
+| W, A, content sensitivity | at least 2 pages in every set | `src/score23.py:144` |
+| Vendi % of human | the human page is ok and every set has at least 1 page | `src/score23.py:143`, `:145` |
 
-In "All pages" mode every human page counts as ok (`:136`).
+In "All pages" mode every human page counts as ok (`:143`).
 
-**Vendi % of human.** Each draw takes one random page per brief from a set, to match the human set's one page per brief (`src/score23.py:144`). The score is the mean Vendi over `--draws` draws (default 200), divided by the human Vendi on the same briefs, times 100 (`:143`, `:145`).
+**Vendi % of human.** Each draw takes one random page per brief from a set, to match the human set's one page per brief (`src/score23.py:154`). The score is the mean Vendi over `--draws` draws (default 200), divided by the human Vendi on the same briefs, times 100 (`:153`, `:155`).
 
-**Intervals.** Each of `--boot` replicates (default 2000) draws two things at once (`src/score23.py:147`):
+**Intervals.** Each of `--boot` replicates (default 2000) draws two things at once (`src/score23.py:157`):
 
-- a bootstrap weight vector over the W, A briefs (briefs drawn with replacement, as counts). Content sensitivity is recomputed with `wa(..., q)` and the interval is the 2.5th and 97.5th percentiles (`:153`, `:155`);
-- a half-sample of the Vendi briefs (half, no repeats). Human Vendi is recomputed on that half (`:150`). Each set gets one random page draw on it (`:153`). The interval comes from `half_interval()` (`:156`).
+- a bootstrap weight vector over the W, A briefs (briefs drawn with replacement, as counts). Content sensitivity is recomputed with `wa(..., q)` and the interval is the 2.5th and 97.5th percentiles (`:163`, `:165`);
+- a half-sample of the Vendi briefs (half, no repeats). Human Vendi is recomputed on that half (`:160`). Each set gets one random page draw on it (`:163`). The interval comes from `half_interval()` (`:166`).
 
-One draw per replicate means the Vendi interval also carries the draw-to-draw spread, so it is a little wide (`src/score23.py:33-35`).
+One draw per replicate means the Vendi interval also carries the draw-to-draw spread, so it is a little wide (`src/score23.py:35-37`).
 
-**`--compare A,B`** prints B - A for both measures, using the same replicates for both sets, so the briefs stay paired (`src/score23.py:162-166`).
+**`--compare A,B`** prints B - A for both measures, using the same replicates for both sets, so the briefs stay paired (`src/score23.py:172-176`).
 
-**Minimum.** A brief set under 50 briefs (`MIN_BRIEFS`, `src/score23.py:41`) is printed with "too few briefs: reported, not interpreted" (`:139-140`). This is rule 4 of `quality/study23_broken_rule.md`.
+**Minimum.** A brief set under 50 briefs (`MIN_BRIEFS`, `src/score23.py:43`) is printed with "too few briefs: reported, not interpreted" (`:146-147`). This is rule 4 of `quality/study23_broken_rule.md`.
 
 ### Why Vendi intervals use half-samples
 
@@ -982,69 +989,74 @@ Broken-free, Gemma is the least varied model on layout, color, typography and in
 
 ### How the tables were made
 
-Each table is one run of `src.score23` per style track, with half-sample Vendi intervals (`src/score.py:78`, `half_interval`) and bootstrap intervals for content sensitivity. The pattern is:
+`scripts/score_study3.sh` runs `src.score23` once for the design table and once per sampling lever, for each style track, with half-sample Vendi intervals (`src/score.py:78`, `half_interval`) and bootstrap intervals for content sensitivity:
 
 ```
-.venv/bin/python -m src.score23 --ids briefs/study23_ids.txt \
-  --human data/renders/human --human-broken data/renders/v4_blind_rest/broken_449_human_qwen.json \
-  --set NAME=STEM:RATING ... --broken FILE ... --compare <model>_none,<model>_<level> ... \
-  --vectors <track>.npz
+scripts/score_study3.sh OUT_DIR embeddings color color_roles interaction decoration typography
 ```
 
-- Design-instruction table: 9 sets (`sonnet`, `qwen`, `gemma` at `none`, `nudge`, `brainstorm`) in one run. `--broken` files are `data/renders/v5_blind/broken.json`, `data/renders/study2_b345_blind/broken.json` and `data/renders/study3_design_{sonnet,qwen,gemma}_blind/broken.json`.
-- Sampling table: 10 sets (`qwen`, `gemma` at `none`, `temp07`, `temp13`, `topp080`, `topp095`) in one run, with `--broken data/renders/study3_sampling_final_broken.json` for the sampling levels. That file holds the sampling ratings and the 20 retry pages rated in `data/renders/study3_sampling_retry_blind`. On 2026-12-18 it also gained the 43 broken check-stage pages from `data/renders/study3_sampling_check_blind` (first 20 briefs of batch 1). The sampling files were regenerated after that change. I did not open the JSON to check its contents. The coordinator reported this change.
-- `--vectors` is `embeddings.npz` (layout), `color.npz`, `color_roles.npz`, `interaction.npz` or `decoration.npz`. Color uses the RBF kernel with sigma = 18.427, the median pair distance of the human pages. The other tracks use cosine.
-- Typography is missing. `typography.npz` is not written for the Study 3 folders (161 font families lack scores).
-- Outputs: `/private/tmp/claude-501/s/737136525056/scratchpad/half/design_<track>.txt` and `sampling_<track>.txt`. I copied every number below from those files and reran nothing. The exact `--set` rating names are not printed in the files, so the command above is the pattern, not the literal call.
+- **Design-instruction table:** 9 sets (`sonnet`, `qwen`, `gemma` at `none`, `nudge`, `brainstorm`) in one run.
+- **Sampling tables:** one run per lever, as rule 7 of `quality/study23_broken_rule.md` and `quality/study3_sampling.md` require ("one common brief set per lever table"). Temperature: `qwen` and `gemma` at `none`, `temp07`, `temp13`. top_p: the same two models at `none`, `topp080`, `topp095`. Each run has 6 sets. Sonnet rejects non-default sampling and has no sampling levers. Before 2026-12-18 all 10 sampling sets ran as one table, which is stricter than the rule and left broken-free W and A on 45 briefs.
+- **Ratings:** every run reads `data/renders/study2_default_broken.json` for the `none` level (the v5 and batch 3-5 ratings with the 10 default-level retry pages re-rated) and the human ratings from `data/renders/v4_blind_rest/broken_449_human_qwen.json`. The design run adds `data/renders/study3_design_{sonnet,qwen,gemma}_blind/broken.json`. The sampling runs add `data/renders/study3_sampling_final_broken.json`, which `scripts/combine_sampling_ratings.py` rebuilds from the full-run ratings, the check-stage ratings and the 20 retry verdicts.
+- **Tracks:** `--vectors` is `embeddings.npz` (layout), `color.npz`, `color_roles.npz`, `interaction.npz`, `decoration.npz` or `typography.npz`. Color uses the RBF kernel with sigma = 18.427, the median pair distance of the human pages. The other tracks use cosine.
+- **Outputs:** `/private/tmp/claude-501/s/737136525056/scratchpad/final/design_<track>.txt` and `sampling_{temp,topp}_<track>.txt`, run on 2026-12-18. The tables below are generated from those files by `/private/tmp/claude-501/s/737136525056/scratchpad/final/tables.py`, not copied by hand.
 
-Each run uses one common brief set for all its sets. W and A need 2 or more pages per brief in every set. Vendi needs an ok human page and 1 or more pages in every set (`src/score23.py:137-138`). A brief set under 50 is flagged "too few briefs: reported, not interpreted" (`src/score23.py:139`, rule 4 of `quality/study23_broken_rule.md`). Sampling broken-free W and A sit on 45 briefs, so every file flags them. This section reports those content-sensitivity numbers but does not interpret them. For sampling, it reads content sensitivity from the all-pages block instead.
+Each run uses one common brief set for all its sets. W and A need 2 or more pages per brief in every set. Vendi needs an ok human page and 1 or more pages in every set (`src/score23.py:144-145`). A brief set under 50 is flagged "too few briefs: reported, not interpreted" (`src/score23.py:146`, rule 4 of `quality/study23_broken_rule.md`). Every broken-free brief set is now at or above 50. The temperature table's W and A set has 51 briefs, one above the minimum, so any change to the Qwen or Gemma ratings needs a recount.
 
 | Run | Block | W, A briefs | Vendi briefs |
 | --- | --- | --- | --- |
 | Design | All pages | 100 | 100 |
 | Design | Broken-free | 65 | 76 |
-| Sampling | All pages | 100 (decoration 96) | 100 (decoration 99) |
-| Sampling | Broken-free | 45, flagged too few | 65 |
+| Sampling, temperature | All pages | 100 | 100 |
+| Sampling, temperature | Broken-free | 51 | 69 |
+| Sampling, top_p | All pages | 100 | 100 |
+| Sampling, top_p | Broken-free | 69 | 78 |
 
-Human Vendi (the denominator of "Vendi % of human"). 86 of the 100 human pages are ok in every file.
+Temperature all pages: decoration uses 96 W, A briefs and 99 Vendi briefs, typography 97 and 99.
 
-| Track | Design, all pages (100) | Design, broken-free (76) | Sampling, broken-free (65) |
-| --- | --- | --- | --- |
-| Layout | 1.851 | 1.835 | 1.835 |
-| Color | 5.519 | 5.771 | 5.625 |
-| Color roles | 12.123 | 11.331 | 10.990 |
-| Interaction | 2.734 | 2.791 | 2.876 |
-| Decoration | 1.305 | 1.297 | 1.310 |
+Human Vendi, the denominator of "Vendi % of human". 86 of the 100 human pages are ok in every file.
 
-Sampling all pages uses the same human values as design all pages, except decoration (1.308 on 99 briefs). The denominator changes with the brief set. Compare percentages only within one block. For the same reason, the `none` rows differ a little between the design and sampling runs (Qwen layout broken-free: 95.1 vs 94.5).
+| Track | Design, all pages | Design, broken-free | Temperature, broken-free | top_p, broken-free |
+| --- | --- | --- | --- | --- |
+| Layout | 1.851 | 1.835 | 1.834 | 1.837 |
+| Color | 5.519 | 5.771 | 5.574 | 5.939 |
+| Color roles | 12.123 | 11.331 | 11.246 | 11.728 |
+| Interaction | 2.734 | 2.791 | 2.829 | 2.846 |
+| Decoration | 1.305 | 1.297 | 1.312 | 1.292 |
+| Typography | 2.875 | 2.920 | 2.866 | 2.883 |
+
+The denominator changes with the brief set. Compare percentages only within one table and block. For the same reason, the `none` rows differ a little between the design table and the two sampling tables (Qwen layout broken-free: 95.1, 94.3 and 94.9).
 
 How to read the measures. Vendi % of human scores one random page per brief against the human page for the same briefs, so it measures variety across briefs. Content sensitivity (CS) is (W − A) / (1 − A). It is high when pages for the same brief agree more than pages for different briefs. A drop in CS means the brief decides less of the page.
 
 ### Design instruction, broken-free (main table)
 
-Vendi is % of human. Differences are level minus `none`, with 95% intervals. `*` marks an interval that excludes 0.
+Vendi is % of human. Differences are level minus `none`, with 95% intervals. `*` marks an interval that excludes 0. W and A on 65 briefs, Vendi on 76.
 
 | Track | Model | Vendi none → nudge → brainstorm | ΔVendi nudge | ΔVendi brainstorm | CS none | ΔCS nudge | ΔCS brainstorm |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Layout | Sonnet | 92.3 → 105.2 → 109.6 | +12.9 [5.4, 19.7]* | +17.3 [7.6, 26.9]* | 0.766 | −0.165 [−0.207, −0.123]* | −0.346 [−0.391, −0.302]* |
-| Layout | Qwen | 95.1 → 94.8 → 99.9 | −0.3 [−8.0, 7.4] | +4.8 [−3.8, 13.1] | 0.308 | −0.036 [−0.145, 0.075] | −0.091 [−0.181, −0.005]* |
+| Layout | Qwen | 95.1 → 94.8 → 99.9 | −0.3 [−8.1, 7.4] | +4.8 [−3.7, 13.2] | 0.307 | −0.036 [−0.144, 0.075] | −0.090 [−0.180, −0.006]* |
 | Layout | Gemma | 89.2 → 93.0 → 92.7 | +3.7 [−3.5, 10.9] | +3.5 [−3.3, 10.2] | 0.552 | −0.111 [−0.185, −0.043]* | −0.074 [−0.145, −0.007]* |
 | Color | Sonnet | 87.3 → 112.9 → 133.4 | +25.6 [4.1, 45.5]* | +46.1 [7.0, 78.4]* | 0.781 | −0.283 [−0.372, −0.195]* | −0.656 [−0.724, −0.579]* |
-| Color | Qwen | 53.5 → 62.5 → 97.4 | +9.0 [−13.2, 29.6] | +43.9 [5.4, 73.3]* | 0.081 | +0.027 [−0.076, 0.140] | +0.020 [−0.091, 0.138] |
+| Color | Qwen | 53.8 → 62.5 → 97.4 | +8.8 [−13.8, 29.3] | +43.7 [5.4, 73.2]* | 0.089 | +0.020 [−0.081, 0.130] | +0.013 [−0.098, 0.129] |
 | Color | Gemma | 50.6 → 74.1 → 80.7 | +23.5 [1.5, 41.6]* | +30.1 [2.0, 52.5]* | 0.535 | −0.050 [−0.196, 0.099] | −0.350 [−0.454, −0.235]* |
 | Color roles | Sonnet | 87.8 → 123.8 → 140.1 | +36.0 [16.2, 55.3]* | +52.3 [27.0, 75.4]* | 0.617 | −0.225 [−0.293, −0.152]* | −0.424 [−0.494, −0.350]* |
-| Color roles | Qwen | 46.5 → 47.0 → 55.3 | +0.5 [−10.8, 12.0] | +8.9 [−4.1, 21.3] | 0.220 | −0.068 [−0.153, 0.023] | −0.106 [−0.194, −0.013]* |
+| Color roles | Qwen | 46.5 → 47.0 → 55.3 | +0.5 [−10.7, 12.0] | +8.9 [−3.9, 21.2] | 0.217 | −0.064 [−0.150, 0.027] | −0.102 [−0.190, −0.011]* |
 | Color roles | Gemma | 45.3 → 60.7 → 66.0 | +15.4 [3.1, 26.5]* | +20.7 [5.6, 33.6]* | 0.521 | −0.171 [−0.236, −0.102]* | −0.321 [−0.391, −0.251]* |
 | Interaction | Sonnet | 65.6 → 63.8 → 46.8 | −1.8 [−12.0, 8.7] | −18.8 [−28.6, −9.4]* | 0.654 | −0.052 [−0.176, 0.074] | −0.470 [−0.600, −0.329]* |
-| Interaction | Qwen | 59.8 → 66.7 → 70.1 | +6.9 [−4.8, 18.5] | +10.3 [−1.6, 21.7] | 0.055 | +0.043 [−0.131, 0.216] | −0.040 [−0.193, 0.111] |
+| Interaction | Qwen | 59.7 → 66.7 → 70.1 | +7.0 [−4.6, 18.4] | +10.4 [−1.0, 21.8] | 0.055 | +0.044 [−0.128, 0.216] | −0.039 [−0.194, 0.114] |
 | Interaction | Gemma | 54.7 → 64.5 → 65.0 | +9.9 [−1.4, 20.5] | +10.3 [−1.0, 21.4] | 0.280 | +0.030 [−0.143, 0.182] | −0.042 [−0.210, 0.115] |
 | Decoration | Sonnet | 97.2 → 95.1 → 101.3 | −2.1 [−7.1, 2.3] | +4.1 [−2.2, 10.4] | 0.742 | −0.172 [−0.266, −0.077]* | −0.479 [−0.547, −0.406]* |
-| Decoration | Qwen | 101.2 → 102.3 → 105.5 | +1.0 [−5.6, 8.2] | +4.3 [−3.6, 11.9] | 0.234 | −0.032 [−0.163, 0.105] | −0.134 [−0.251, −0.008]* |
+| Decoration | Qwen | 101.2 → 102.3 → 105.5 | +1.0 [−5.4, 8.1] | +4.3 [−3.3, 11.8] | 0.244 | −0.042 [−0.173, 0.096] | −0.144 [−0.255, −0.018]* |
 | Decoration | Gemma | 103.1 → 107.8 → 107.1 | +4.7 [−2.8, 11.6] | +4.0 [−2.6, 10.4] | 0.590 | −0.212 [−0.303, −0.119]* | −0.297 [−0.400, −0.186]* |
+| Typography | Sonnet | 81.7 → 75.8 → 89.6 | −5.8 [−10.7, −1.1]* | +7.9 [0.9, 14.6]* | 0.708 | −0.035 [−0.092, 0.026] | −0.406 [−0.470, −0.338]* |
+| Typography | Qwen | 52.6 → 60.1 → 61.2 | +7.5 [0.5, 14.4]* | +8.7 [0.6, 16.5]* | 0.139 | −0.039 [−0.150, 0.076] | −0.058 [−0.167, 0.053] |
+| Typography | Gemma | 47.9 → 64.8 → 61.5 | +16.8 [11.2, 22.3]* | +13.5 [7.2, 19.7]* | 0.590 | −0.223 [−0.340, −0.102]* | −0.259 [−0.379, −0.133]* |
 
 ### Design instruction, all pages
 
-Same layout as above. Point values only. `*` marks an interval that excludes 0.
+Same layout as above. Point values only. `*` marks an interval that excludes 0. 100 briefs.
 
 | Track | Model | Vendi none → nudge → brainstorm | ΔVendi nudge, brainstorm | ΔCS nudge, brainstorm |
 | --- | --- | --- | --- | --- |
@@ -1063,114 +1075,136 @@ Same layout as above. Point values only. `*` marks an interval that excludes 0.
 | Decoration | Sonnet | 96.6 → 94.6 → 101.9 | −2.1, +5.2 | −0.164*, −0.472* |
 | Decoration | Qwen | 100.8 → 101.6 → 105.2 | +0.8, +4.4 | +0.027, −0.061* |
 | Decoration | Gemma | 102.6 → 106.6 → 106.4 | +4.0, +3.8 | −0.152*, −0.268* |
+| Typography | Sonnet | 83.0 → 76.4 → 92.2 | −6.6*, +9.2* | −0.057*, −0.427* |
+| Typography | Qwen | 52.4 → 60.0 → 64.6 | +7.6*, +12.2* | −0.032, −0.045 |
+| Typography | Gemma | 48.4 → 63.5 → 61.2 | +15.2*, +12.8* | −0.217*, −0.265* |
 
-Every difference marked `*` in both blocks has the same sign in both. A few differences with intervals spanning 0 change sign (Qwen layout nudge Vendi +1.2 vs −0.3, Qwen decoration nudge CS +0.027 vs −0.032). The `*` marks disagree in five places:
+Every difference marked `*` in both blocks has the same sign in both. The `*` marks disagree in six places:
 
 - Gemma color brainstorm Vendi: +25.1 [−0.1, 45.7] all pages, +30.1 [2.0, 52.5]* broken-free.
-- Gemma interaction Vendi: nudge +11.7* and brainstorm +11.6* all pages, +9.9 and +10.3 broken-free (lower ends −1.4 and −1.0).
-- Qwen color roles brainstorm Vendi: +12.9 [2.0, 23.5]* all pages, +8.9 [−4.1, 21.3] broken-free.
-- Qwen color roles nudge CS: −0.047* all pages, −0.068 [−0.153, 0.023] broken-free. Fewer briefs (65 vs 100) widen the interval.
+- Qwen color roles nudge CS: −0.047 [−0.090, −0.006]* all pages, −0.064 [−0.150, 0.027] broken-free.
+- Qwen color roles brainstorm Vendi: +12.9 [2.0, 23.5]* all pages, +8.9 [−3.9, 21.2] broken-free.
+- Gemma interaction nudge Vendi: +11.7 [1.6, 22.0]* all pages, +9.9 [−1.4, 20.5] broken-free.
+- Gemma interaction brainstorm Vendi: +11.6 [1.2, 22.2]* all pages, +10.3 [−1.0, 21.4] broken-free.
+- Sonnet typography nudge CS: −0.057 [−0.107, −0.004]* all pages, −0.035 [−0.092, 0.026] broken-free.
 
-The Qwen default level drops more on removing broken pages than the other models do: color 67.7 to 53.5, layout 99.8 to 95.1.
+The Qwen default level drops more on removing broken pages than the other models do: color 67.7 to 53.8, layout 99.8 to 95.1.
 
 ### Sampling: Vendi, broken-free (main table)
 
-Qwen and Gemma only. Sonnet rejects non-default sampling. Differences are level minus `none` with 95% intervals. `*` marks an interval that excludes 0. Vendi is on 65 briefs.
+Qwen and Gemma only. Each lever is its own table, so each has its own `none` value. Differences are level minus `none` with 95% intervals. `*` marks an interval that excludes 0. Vendi on 69 briefs (temperature) and 78 (top_p).
 
-| Track | Model | none | Δ temp 0.7 | Δ temp 1.3 | Δ top_p 0.80 | Δ top_p 0.95 |
-| --- | --- | --- | --- | --- | --- | --- |
-| Layout | Qwen | 94.5 | −4.5 [−12.2, 3.5] | −10.5 [−18.6, −2.3]* | −2.6 [−10.5, 5.2] | −1.9 [−9.2, 6.2] |
-| Layout | Gemma | 87.4 | +1.5 [−5.0, 7.8] | −0.9 [−7.4, 5.7] | +0.3 [−5.9, 6.7] | −0.3 [−6.3, 5.7] |
-| Color | Qwen | 52.3 | +5.4 [−13.7, 24.0] | +0.3 [−22.3, 20.8] | +1.8 [−16.6, 20.0] | +0.9 [−18.8, 20.4] |
-| Color | Gemma | 47.7 | +0.2 [−10.1, 11.3] | −1.8 [−12.8, 10.1] | +0.9 [−8.8, 12.2] | +1.1 [−11.6, 13.0] |
-| Color roles | Qwen | 47.0 | −1.9 [−12.1, 8.9] | −2.8 [−14.8, 9.4] | −5.5 [−15.4, 4.9] | −2.4 [−13.2, 8.8] |
-| Color roles | Gemma | 46.7 | +0.3 [−7.5, 8.3] | +0.6 [−7.4, 8.8] | −1.8 [−9.8, 5.9] | −2.3 [−9.9, 5.5] |
-| Interaction | Qwen | 58.5 | −6.3 [−17.3, 5.7] | −4.1 [−15.7, 8.2] | −6.1 [−17.6, 6.1] | −1.8 [−13.2, 10.5] |
-| Interaction | Gemma | 51.4 | −1.0 [−10.0, 8.1] | −1.0 [−10.2, 8.1] | −1.6 [−10.0, 7.4] | −0.8 [−9.5, 8.4] |
-| Decoration | Qwen | 101.3 | −3.7 [−10.1, 3.2] | +2.7 [−6.4, 11.5] | −3.0 [−10.2, 4.2] | −2.4 [−9.2, 4.7] |
-| Decoration | Gemma | 101.7 | +0.3 [−5.7, 5.8] | −1.8 [−6.9, 3.7] | −0.1 [−5.8, 5.4] | +1.6 [−4.3, 7.4] |
+| Track | Model | none (temp table) | Δ temp 0.7 | Δ temp 1.3 | none (top_p table) | Δ top_p 0.80 | Δ top_p 0.95 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Layout | Qwen | 94.3 | −3.7 [−11.0, 4.3] | −10.1 [−18.2, −2.0]* | 94.9 | −0.9 [−8.2, 6.3] | +0.3 [−6.6, 7.5] |
+| Layout | Gemma | 88.3 | +0.9 [−5.9, 7.3] | −1.1 [−7.2, 5.0] | 88.3 | +1.1 [−4.7, 6.9] | +1.7 [−4.1, 7.4] |
+| Color | Qwen | 54.2 | +3.6 [−14.5, 21.9] | +3.0 [−21.0, 24.4] | 51.2 | +0.8 [−16.2, 16.7] | +1.9 [−15.7, 18.2] |
+| Color | Gemma | 49.3 | +0.9 [−9.8, 11.6] | −1.6 [−13.0, 9.8] | 48.5 | +0.3 [−8.9, 9.8] | −0.1 [−10.1, 10.4] |
+| Color roles | Qwen | 46.1 | −1.4 [−11.5, 8.8] | −3.5 [−14.8, 8.1] | 45.6 | −6.1 [−14.3, 3.1] | −3.4 [−12.1, 6.2] |
+| Color roles | Gemma | 45.3 | +0.5 [−7.0, 7.7] | +1.2 [−6.6, 9.1] | 45.2 | −2.4 [−8.9, 4.7] | −3.4 [−10.1, 3.8] |
+| Interaction | Qwen | 60.1 | −7.4 [−17.7, 4.3] | −5.0 [−15.7, 7.4] | 58.7 | −6.5 [−16.8, 3.6] | −1.7 [−12.2, 9.8] |
+| Interaction | Gemma | 52.3 | −0.9 [−8.9, 7.2] | −1.1 [−9.9, 8.2] | 53.2 | −2.1 [−10.1, 6.1] | −1.2 [−9.5, 7.4] |
+| Decoration | Qwen | 100.7 | −3.5 [−9.6, 2.7] | +2.6 [−6.5, 11.4] | 101.8 | −2.4 [−8.7, 4.2] | −2.1 [−7.9, 4.1] |
+| Decoration | Gemma | 100.9 | +0.5 [−5.1, 5.9] | −1.2 [−6.5, 4.0] | 103.5 | −0.9 [−5.9, 4.0] | +1.1 [−4.2, 6.5] |
+| Typography | Qwen | 52.7 | −4.4 [−9.9, 1.2] | +11.0 [2.6, 19.6]* | 53.2 | −3.9 [−9.3, 1.5] | −3.7 [−9.2, 1.8] |
+| Typography | Gemma | 47.7 | −0.1 [−3.0, 2.9] | +0.6 [−2.8, 3.9] | 48.7 | −0.4 [−3.4, 2.3] | −0.0 [−3.1, 3.0] |
 
-One broken-free Vendi difference excludes 0. Qwen layout falls at temperature 1.3, from 94.5% to 84.0% of human.
+### Sampling: content sensitivity, broken-free (main table)
 
-### Sampling: Vendi, all pages
+W and A on 51 briefs (temperature) and 69 (top_p).
 
-With all pages, one Vendi difference excludes 0, and it points the other way. Qwen layout at temperature 1.3 rises +14.9 [4.7, 25.2], from 99.8% to 114.7%. Every other all-pages Vendi difference has an interval spanning 0. The largest is Qwen interaction at top_p 0.80, −9.3 [−19.0, 0.5].
+| Track | Model | none (temp table) | Δ temp 0.7 | Δ temp 1.3 | none (top_p table) | Δ top_p 0.80 | Δ top_p 0.95 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Layout | Qwen | 0.326 | +0.040 [−0.042, 0.129] | −0.196 [−0.289, −0.093]* | 0.308 | +0.047 [−0.027, 0.118] | +0.034 [−0.033, 0.105] |
+| Layout | Gemma | 0.565 | +0.026 [−0.044, 0.099] | −0.049 [−0.116, 0.008] | 0.566 | +0.082 [0.033, 0.135]* | +0.010 [−0.027, 0.045] |
+| Color | Qwen | 0.023 | +0.052 [−0.060, 0.158] | +0.015 [−0.092, 0.116] | 0.078 | +0.117 [0.036, 0.206]* | −0.053 [−0.146, 0.052] |
+| Color | Gemma | 0.497 | +0.058 [−0.031, 0.138] | −0.086 [−0.204, 0.000] | 0.510 | +0.127 [0.059, 0.197]* | +0.063 [−0.000, 0.128] |
+| Color roles | Qwen | 0.219 | −0.012 [−0.090, 0.070] | −0.161 [−0.263, −0.063]* | 0.208 | +0.101 [0.017, 0.189]* | −0.019 [−0.094, 0.056] |
+| Color roles | Gemma | 0.494 | +0.014 [−0.053, 0.081] | −0.085 [−0.142, −0.020]* | 0.496 | +0.065 [0.013, 0.122]* | +0.011 [−0.041, 0.062] |
+| Interaction | Qwen | 0.105 | −0.103 [−0.271, 0.053] | +0.101 [−0.144, 0.339] | 0.068 | −0.069 [−0.224, 0.090] | +0.056 [−0.143, 0.251] |
+| Interaction | Gemma | 0.306 | +0.027 [−0.148, 0.193] | −0.019 [−0.180, 0.139] | 0.242 | +0.139 [−0.011, 0.284] | +0.045 [−0.118, 0.217] |
+| Decoration | Qwen | 0.176 | +0.081 [−0.049, 0.211] | +0.011 [−0.123, 0.154] | 0.231 | +0.115 [−0.004, 0.228] | −0.023 [−0.137, 0.080] |
+| Decoration | Gemma | 0.590 | −0.001 [−0.092, 0.101] | −0.196 [−0.299, −0.098]* | 0.593 | +0.089 [0.023, 0.150]* | +0.022 [−0.040, 0.083] |
+| Typography | Qwen | 0.176 | +0.049 [−0.102, 0.181] | −0.119 [−0.263, 0.033] | 0.141 | +0.171 [0.037, 0.301]* | +0.104 [0.003, 0.198]* |
+| Typography | Gemma | 0.614 | +0.009 [−0.103, 0.119] | −0.075 [−0.184, 0.048] | 0.613 | +0.121 [0.050, 0.195]* | +0.045 [−0.011, 0.112] |
 
-At temperature 1.3, the all-pages Qwen sets for the style tracks also lack pages with no vectors. Color, color roles and interaction each miss 49 pages, and decoration misses 130 (`sampling_<track>.txt` headers). Layout has all 500.
+### Sampling, all pages
 
-### Sampling: content sensitivity, all pages (used for interpretation)
+Point values only, 100 briefs (temperature decoration 96, typography 97). All-pages sets include the broken pages: 34.2% to 56.8% for Qwen and 13.6% to 19.8% for Gemma.
 
-Broken-free W and A rest on 45 briefs, below the 50-brief minimum. Under rule 4 of `quality/study23_broken_rule.md`, the broken-free sampling content sensitivity is reported, not interpreted (next table). The all-pages block has 100 briefs (decoration 96), so this section reads content sensitivity from it. Caveat: all-pages sets include the broken pages, 34.2% to 56.8% for Qwen and 13.6% to 19.8% for Gemma. A change here can come partly from broken pages, as the layout Vendi at temperature 1.3 shows.
+Vendi:
 
-| Track | Model | none | Δ temp 0.7 | Δ temp 1.3 | Δ top_p 0.80 | Δ top_p 0.95 |
-| --- | --- | --- | --- | --- | --- | --- |
-| Layout | Qwen | 0.219 | +0.082 [0.033, 0.132]* | −0.154 [−0.234, −0.071]* | +0.140 [0.089, 0.188]* | +0.058 [0.015, 0.100]* |
-| Layout | Gemma | 0.525 | +0.041 [0.006, 0.077]* | −0.064 [−0.110, −0.022]* | +0.077 [0.037, 0.122]* | +0.005 [−0.028, 0.039] |
-| Color | Qwen | 0.077 | +0.042 [−0.006, 0.092] | −0.059 [−0.107, −0.009]* | +0.085 [0.036, 0.135]* | +0.010 [−0.032, 0.054] |
-| Color | Gemma | 0.532 | +0.069 [0.029, 0.112]* | −0.051 [−0.091, −0.012]* | +0.082 [0.041, 0.126]* | +0.045 [0.016, 0.077]* |
-| Color roles | Qwen | 0.203 | +0.025 [−0.012, 0.063] | −0.155 [−0.204, −0.103]* | +0.077 [0.038, 0.117]* | −0.009 [−0.044, 0.027] |
-| Color roles | Gemma | 0.488 | +0.040 [0.002, 0.079]* | −0.063 [−0.097, −0.028]* | +0.068 [0.029, 0.108]* | +0.005 [−0.026, 0.035] |
-| Interaction | Qwen | 0.061 | +0.034 [−0.043, 0.110] | −0.014 [−0.090, 0.066] | −0.001 [−0.065, 0.062] | +0.058 [−0.033, 0.157] |
-| Interaction | Gemma | 0.239 | +0.055 [−0.046, 0.148] | +0.002 [−0.098, 0.093] | +0.152 [0.050, 0.247]* | +0.024 [−0.073, 0.123] |
-| Decoration | Qwen | 0.183 | +0.097 [0.037, 0.158]* | −0.080 [−0.150, −0.010]* | +0.140 [0.080, 0.196]* | +0.064 [0.012, 0.117]* |
-| Decoration | Gemma | 0.570 | +0.061 [0.004, 0.117]* | −0.088 [−0.138, −0.033]* | +0.094 [0.038, 0.152]* | +0.019 [−0.026, 0.064] |
+| Track | Model | none (temp table) | Δ temp 0.7 | Δ temp 1.3 | none (top_p table) | Δ top_p 0.80 | Δ top_p 0.95 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Layout | Qwen | 99.8 | −5.2 | +12.3* | 99.8 | −3.3 | −1.5 |
+| Layout | Gemma | 90.5 | +1.0 | +0.5 | 90.5 | +0.4 | +0.5 |
+| Color | Qwen | 67.8 | +3.9 | −10.4 | 67.8 | +5.6 | +4.3 |
+| Color | Gemma | 58.4 | −1.2 | −2.8 | 58.4 | −1.9 | −2.6 |
+| Color roles | Qwen | 44.5 | −3.4 | −0.4 | 44.5 | −4.9 | −2.1 |
+| Color roles | Gemma | 43.6 | +0.1 | +1.3 | 43.6 | −1.2 | −1.5 |
+| Interaction | Qwen | 63.6 | −8.3 | −7.7 | 63.6 | −9.6 | −4.2 |
+| Interaction | Gemma | 55.1 | −0.9 | +0.1 | 55.1 | −0.6 | −0.4 |
+| Decoration | Qwen | 100.6 | −2.6 | +2.7 | 100.7 | −2.3 | −1.4 |
+| Decoration | Gemma | 102.4 | −0.2 | −0.9 | 102.5 | −1.0 | +0.1 |
+| Typography | Qwen | 52.2 | −3.9 | +16.4* | 52.2 | −3.9 | −2.8 |
+| Typography | Gemma | 48.1 | −0.4 | +0.9 | 48.3 | −0.0 | +0.1 |
 
-### Sampling: content sensitivity, broken-free (reported, not interpreted)
+Content sensitivity:
 
-W and A on 45 briefs. Every sampling file flags this as "too few briefs: reported, not interpreted".
+| Track | Model | none (temp table) | Δ temp 0.7 | Δ temp 1.3 | none (top_p table) | Δ top_p 0.80 | Δ top_p 0.95 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Layout | Qwen | 0.219 | +0.083* | −0.165* | 0.219 | +0.140* | +0.058* |
+| Layout | Gemma | 0.525 | +0.041* | −0.064* | 0.525 | +0.077* | +0.005 |
+| Color | Qwen | 0.077 | +0.042 | −0.059* | 0.077 | +0.085* | +0.010 |
+| Color | Gemma | 0.532 | +0.069* | −0.051* | 0.532 | +0.082* | +0.045* |
+| Color roles | Qwen | 0.203 | +0.025 | −0.155* | 0.203 | +0.077* | −0.009 |
+| Color roles | Gemma | 0.488 | +0.040* | −0.063* | 0.488 | +0.068* | +0.005 |
+| Interaction | Qwen | 0.061 | +0.034 | −0.014 | 0.061 | −0.001 | +0.058 |
+| Interaction | Gemma | 0.239 | +0.055 | +0.002 | 0.239 | +0.152* | +0.024 |
+| Decoration | Qwen | 0.183 | +0.097* | −0.080* | 0.179 | +0.134* | +0.072* |
+| Decoration | Gemma | 0.570 | +0.061* | −0.088* | 0.566 | +0.096* | +0.021 |
+| Typography | Qwen | 0.142 | +0.110* | −0.104* | 0.149 | +0.091* | +0.082* |
+| Typography | Gemma | 0.595 | +0.056* | −0.074* | 0.590 | +0.149* | +0.027 |
 
-| Track | Model | none | Δ temp 0.7 | Δ temp 1.3 | Δ top_p 0.80 | Δ top_p 0.95 |
-| --- | --- | --- | --- | --- | --- | --- |
-| Layout | Qwen | 0.353 | +0.014 [−0.071, 0.104] | −0.209 [−0.300, −0.106]* | +0.037 [−0.071, 0.135] | +0.008 [−0.082, 0.105] |
-| Layout | Gemma | 0.591 | +0.017 [−0.059, 0.092] | −0.053 [−0.127, 0.009] | +0.076 [0.015, 0.145]* | +0.005 [−0.047, 0.056] |
-| Color | Qwen | −0.014 | +0.097 [−0.026, 0.216] | +0.048 [−0.058, 0.157] | +0.174 [0.075, 0.274]* | +0.023 [−0.074, 0.116] |
-| Color | Gemma | 0.483 | +0.085 [−0.013, 0.180] | −0.036 [−0.124, 0.038] | +0.142 [0.064, 0.216]* | +0.088 [0.005, 0.172]* |
-| Color roles | Qwen | 0.208 | +0.008 [−0.075, 0.088] | −0.131 [−0.238, −0.021]* | +0.065 [−0.023, 0.159] | −0.062 [−0.149, 0.023] |
-| Color roles | Gemma | 0.501 | +0.032 [−0.038, 0.104] | −0.077 [−0.137, −0.011]* | +0.082 [0.019, 0.145]* | +0.004 [−0.047, 0.057] |
-| Interaction | Qwen | 0.131 | −0.126 [−0.301, 0.048] | +0.164 [−0.111, 0.431] | −0.090 [−0.292, 0.104] | +0.005 [−0.251, 0.267] |
-| Interaction | Gemma | 0.312 | +0.069 [−0.107, 0.228] | −0.032 [−0.200, 0.115] | +0.181 [−0.015, 0.368] | +0.022 [−0.158, 0.200] |
-| Decoration | Qwen | 0.170 | +0.111 [−0.021, 0.236] | +0.028 [−0.106, 0.173] | +0.183 [0.069, 0.295]* | +0.042 [−0.077, 0.144] |
-| Decoration | Gemma | 0.586 | +0.001 [−0.095, 0.098] | −0.135 [−0.216, −0.054]* | +0.105 [0.026, 0.186]* | +0.021 [−0.067, 0.105] |
-
-Each `*` in this table is also marked in the all-pages table, with the same sign.
+With all pages, more content-sensitivity differences exclude 0, because 100 briefs give narrower intervals than 51 or 69. Every difference marked `*` in both blocks has the same sign in both, with one exception: Qwen layout Vendi at temperature 1.3 rises +12.3* with all pages and falls −10.1* broken-free. The gain comes from broken pages. Qwen typography Vendi at temperature 1.3 rises in both blocks (+16.4* all pages, +11.0* broken-free).
 
 ### Broken rates behind the sets
 
-Counts come from the header lines of `design_embeddings.txt` and `sampling_embeddings.txt` ("rated broken" out of 500).
+Counts come from the header lines of `design_embeddings.txt`, `sampling_temp_embeddings.txt` and `sampling_topp_embeddings.txt` (rated broken out of 500).
 
 | Model | none | nudge | brainstorm | temp 0.7 | temp 1.3 | top_p 0.80 | top_p 0.95 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Sonnet | 11 (2.2%) | 23 (4.6%) | 41 (8.2%) | – | – | – | – |
 | Qwen | 189 (37.8%) | 230 (46.0%) | 210 (42.0%) | 173 (34.6%) | 284 (56.8%) | 171 (34.2%) | 180 (36.0%) |
-| Gemma | 77 (15.4%) | 90 (18.0%) | 76 (15.2%) | 74 (14.8%) | 99 (19.8%) | 68 (13.6%) | 80 (16.0%) |
+| Gemma | 76 (15.2%) | 90 (18.0%) | 76 (15.2%) | 74 (14.8%) | 99 (19.8%) | 68 (13.6%) | 80 (16.0%) |
 
-Qwen `none` also loses 5 pages whose retry was never rendered. Qwen nudge, brainstorm, temp 0.7 and top_p 0.80 each lose 1 rules-broken page.
+Qwen temperature 1.3's 284 include the 49 blank renders, which `src/score23.py` now drops as "render failed" before the rating check, so the header reads "rated broken 235, render failed 49" and the set has 451 pages. Qwen nudge, brainstorm, temp 0.7 and top_p 0.80 each lose 1 more rules-broken page. On the typography track a few pages more have no vectors (pages with no text): Qwen brainstorm 2, temp 0.7 2, top_p 0.80 1 and temperature 1.3 71.
 
 ### What the numbers say
 
 #### Claude Sonnet 5.5
 
-**Design instruction.** Both levels raise variety on layout, color and color roles, with every interval excluding 0. Broken-free, Sonnet moves from below human (87 to 92%) to above it (105 to 140%). Interaction goes the other way: brainstorm lowers Vendi by 18.8 points to 46.8% and raises A from 0.802 to 0.929. Brainstorm pages share more interaction features across briefs. Decoration does not move. The cost is content sensitivity. It falls on every track where it changes, and brainstorm removes about half of it or more (layout 0.766 to 0.420, color 0.781 to 0.125). The broken rate rises from 2.2% to 8.2%. The color intervals are wide (brainstorm +46.1 [7.0, 78.4]), so the size of the color gain is uncertain even though its sign is not.
+**Design instruction.** Both levels raise variety on layout, color and color roles, with every interval excluding 0. Broken-free, Sonnet moves from below human (87 to 92%) to above it (105 to 140%). Typography moves both ways: nudge lowers it 5.8 points [−10.7, −1.1] to 75.8% and brainstorm raises it 7.9 points [0.9, 14.6] to 89.6%, still below human. Interaction falls under brainstorm by 18.8 points to 46.8%, and A rises from 0.802 to 0.929, so brainstorm pages share more interaction features across briefs. Decoration does not move. The cost is content sensitivity. It falls on every track where it changes, and brainstorm removes about half of it or more (layout 0.766 to 0.420, color 0.781 to 0.125, typography 0.708 to 0.302). The broken rate rises from 2.2% to 8.2%. The color intervals are wide (brainstorm +46.1 [7.0, 78.4]), so the size of the color gain is uncertain even though its sign is not.
 
-**Sampling.** Not measured. Sonnet rejects non-default sampling, so Sonnet has no sampling levers.
+**Sampling.** Not measured. Sonnet rejects non-default sampling.
 
 #### Qwen2.5-Coder-3B
 
-**Design instruction.** Broken-free, the only variety gain with an interval excluding 0 is color under brainstorm: +43.9 [5.4, 73.3], from 53.5% to 97.4% of human. The interval is wide. Layout and decoration already sit near human (95 to 106%). Color roles (46 to 55%) and interaction (60 to 70%) stay well below human, and their gains have intervals spanning 0. Brainstorm lowers content sensitivity on layout, color roles and decoration, but the upper ends (−0.005, −0.013, −0.008) barely clear 0. Qwen's baseline CS is already low (0.055 to 0.308), so there is little left to lose. Broken rates are 37.8% to 46.0%. That limits the broken-free run to 65 briefs for W and A, close to the 50 minimum.
+**Design instruction.** Broken-free, Qwen gains variety on two tracks. Color rises under brainstorm, +43.7 [5.4, 73.2], from 53.8% to 97.4% of human, with a wide interval. Typography rises at both levels, +7.5 [0.5, 14.4] and +8.7 [0.6, 16.5], from 52.6% to about 61%, with lower ends just above 0. Layout and decoration already sit near human (95 to 106%). Color roles (47 to 55%) and interaction (60 to 70%) stay well below human, and their gains have intervals spanning 0. Brainstorm lowers content sensitivity on layout, color roles and decoration, but the upper ends (−0.006, −0.011, −0.018) barely clear 0. Qwen's baseline CS is already low (0.055 to 0.307), so there is little left to lose. Broken rates are 37.8% to 46.0%.
 
-**Sampling.** Sampling does not raise broken-free variety on any track. The one change it does make is a loss. Temperature 1.3 lowers layout Vendi by 10.5 points [−18.6, −2.3], from 94.5% to 84.0% of human, and breaks 56.8% of pages. With all pages, the same setting shows a layout gain of +14.9 [4.7, 25.2]. That gain comes from broken pages, and the working pages are less varied in layout. In the all-pages block, temperature 1.3 lowers content sensitivity on layout (−0.154), color (−0.059), color roles (−0.155) and decoration (−0.080). top_p 0.80 raises it on the same four tracks (+0.077 to +0.140), and temperature 0.7 raises it on layout and decoration. These all-pages numbers include 34% to 57% broken pages. The broken-free content sensitivity (45 briefs) is below the 50-brief minimum, so it is not interpreted. Its `*` marks match the all-pages signs.
+**Sampling.** No setting raises broken-free variety on layout, color, color roles, interaction or decoration. Temperature 1.3 lowers layout Vendi by 10.1 points [−18.2, −2.0], from 94.3% to 84.2% of human, and breaks 56.8% of pages. It raises typography Vendi by 11.0 points [2.6, 19.6], from 52.7% to 63.7%. The temperature 1.3 pages name many invented or garbled fonts (the second font round marked such names unknown), which may explain the typography gain. Temperature 1.3 also lowers content sensitivity on layout (−0.196) and color roles (−0.161): the brief decides less of the page. top_p 0.80 does the opposite. It raises content sensitivity on color (+0.117), color roles (+0.101) and typography (+0.171) without changing variety. top_p 0.95 raises typography content sensitivity (+0.104 [0.003, 0.198]). Temperature 0.7 changes nothing broken-free.
 
 #### Gemma 3 4B
 
-**Design instruction.** Both levels raise variety on color (+23.5 and +30.1) and color roles (+15.4 and +20.7), with intervals excluding 0. Gemma still ends below human on those tracks (74 to 81% on color, 61 to 66% on color roles). Layout and decoration do not change. Interaction rises about 10 points at both levels. The interval excludes 0 with all pages but not broken-free (lower ends −1.4 and −1.0), so the gain is not established. Content sensitivity falls on layout, color roles and decoration at both levels and on color under brainstorm (−0.350). The trade-off is milder than Sonnet's on layout (−0.07 to −0.11). The broken rate barely moves (15.4% to 18.0% and 15.2%). The color intervals are wide (nudge lower end +1.5).
+**Design instruction.** Both levels raise variety on color (+23.5 and +30.1), color roles (+15.4 and +20.7) and typography (+16.8 and +13.5), with intervals excluding 0. Typography has the narrowest intervals ([11.2, 22.3] and [7.2, 19.7]), from 47.9% to 64.8% and 61.5% of human. Gemma still ends below human on all three tracks. Layout and decoration do not change. Interaction rises about 10 points at both levels. The interval excludes 0 with all pages but not broken-free (lower ends −1.4 and −1.0), so that gain is not established. Content sensitivity falls on layout, color roles, decoration and typography at both levels and on color under brainstorm (−0.350). The trade-off is milder than Sonnet's on layout (−0.07 to −0.11). The broken rate barely moves (15.2% to 18.0% and 15.2%).
 
-**Sampling.** No sampling level changes variety. Broken-free Vendi differences are within 2.3 points, and every interval spans 0. In the all-pages block, top_p 0.80 raises content sensitivity on all five tracks (+0.068 to +0.152). Same-brief pages agree more, for example color W from 0.860 to 0.885, while A stays at 0.70. Temperature 0.7 raises content sensitivity on layout, color, color roles and decoration (+0.040 to +0.069). Temperature 1.3 lowers it on the same four tracks (−0.051 to −0.088). Gemma's broken rates stay between 13.6% and 19.8%, so broken pages matter less here than for Qwen. The broken-free content sensitivity rests on 45 briefs and is not interpreted.
+**Sampling.** No sampling level changes variety. Broken-free Vendi differences are within 3.4 points, and every interval spans 0. Content sensitivity moves. top_p 0.80 raises it on layout (+0.082), color (+0.127), color roles (+0.065), decoration (+0.089) and typography (+0.121), and on interaction by +0.139 with an interval just reaching below 0. Same-brief pages agree more while different-brief pages do not: color W rises from 0.872 to 0.904 and A stays at 0.74. Temperature 1.3 lowers it on color roles (−0.085) and decoration (−0.196), and on color by −0.086 with an upper end of 0.000. Temperature 0.7 and top_p 0.95 change nothing broken-free. Gemma's broken rates stay between 13.6% and 19.8%, so broken pages matter less here than for Qwen.
 
 #### Human baseline
 
-**Design instruction.** The reference is one human page per brief, with 86 of 100 pages ok. Broken-free Vendi uses 76 briefs: layout 1.835, color 5.771, color roles 11.331, interaction 2.791, decoration 1.297. Only Sonnet passes human on layout, color and color roles, and only after a design instruction. Gemma and Qwen stay below human on color roles and interaction at every level. Qwen brainstorm reaches human on color (97.4%), but with a wide interval. No model reaches human on interaction (highest: Qwen brainstorm, 70.1%). Decoration is near 100% for every model and level. Human decoration Vendi is low (about 1.3), so this track separates little. The human set has one page per brief, so it has no W and no content sensitivity to compare.
+**Design instruction.** The reference is one human page per brief, with 86 of 100 pages ok. Broken-free Vendi uses 76 briefs: layout 1.835, color 5.771, color roles 11.331, interaction 2.791, decoration 1.297, typography 2.920. Only Sonnet passes human on layout, color and color roles, and only after a design instruction. No model reaches human on typography: the highest is Sonnet brainstorm at 89.6%, and Qwen and Gemma stay at 65% or below. Gemma and Qwen stay below human on color roles and interaction at every level. Qwen brainstorm reaches human on color (97.4%), but with a wide interval. No model reaches human on interaction (highest: Qwen brainstorm, 70.1%). Decoration is near 100% for every model and level. Human decoration Vendi is low (about 1.3), so this track separates little. The human set has one page per brief, so it has no W and no content sensitivity to compare.
 
-**Sampling.** Broken-free sampling Vendi uses 65 briefs: layout 1.835, color 5.625, color roles 10.990, interaction 2.876, decoration 1.310. No sampling level moves Qwen or Gemma closer to human on any track. Both stay between 41.5% and 57.7% on color and color roles, and between 49.7% and 58.5% on interaction. Qwen at temperature 1.3 moves away from human on layout (94.5% to 84.0%). The human denominator changes with the brief set (color 5.519 all pages, 5.771 design broken-free, 5.625 sampling broken-free). A percentage from one block should not be compared with one from another.
+**Sampling.** Broken-free sampling Vendi uses 69 briefs (temperature) and 78 (top_p). No sampling level moves Qwen or Gemma closer to human on layout, color, color roles, interaction or decoration. Qwen at temperature 1.3 moves away from human on layout (94.3% to 84.2%) and toward it on typography (52.7% to 63.7%).
 
 [Back to contents](#contents)
 
@@ -1311,22 +1345,24 @@ Status key: **Present** means the file or item exists now. **Partial** means som
 
 ## Open issues found while writing this document
 
-The section agents checked the docs against the code and data. These items need a decision or a fix. None has been changed yet.
+The section agents checked the docs against the code and data. These items need a decision or a fix.
 
 ### Results and data
 
-1. **Typography is incomplete.** 159 font families on the Study 3 pages have no mood scores (91 also lack shape scores), counted with `src/style.py`'s own font matching. `src/style.py:686-690` withholds `typography.npz` from any folder that uses one of them. 43 of the 100 Study 3 folders have no `typography.npz`: all 30 nudge and brainstorm folders and 13 sampling folders. Sonnet and Qwen batches 3-5 (the default level) also lack it. Choose: score the new fonts with the Study 1 two-rater method, or leave typography out of Study 3.
-2. **The sampling ratings file missed the check stage until 2026-12-18.** The check stage rated the first 20 briefs of batch 1 under set names like `qwen_temp07`, which `src.score23 --broken` cannot match. `data/renders/study3_sampling_final_broken.json` now includes those 43 broken pages, and the sampling tables in this document use it. Any sampling score made before 2026-12-18 is wrong.
-3. **Sampling content sensitivity, broken-free, is under the minimum.** It rests on 45 briefs, under the 50-brief rule in `quality/study23_broken_rule.md`.
-4. **18 Study 2 retry pages were never rendered** (16 in `qwen_inst_v5_retry`, 2 in `gemma_it_v5_retry`). 10 are in the 100-brief set, and `src/score23.py` counts them as not ok, which shrinks the Study 3 default level.
-5. **49 Qwen temperature 1.3 pages render blank.** `final.jsonl` does not mark blank renders. The raters mark them broken, so broken-free scores exclude them, but all-pages style tracks have no vectors for them.
-6. **The design-instruction gate results were never recorded.** `quality/study3_design_instruction.md` has no results section. Recomputed on the first 20 briefs of batch 1, every gate passes (brainstorm listed 5 directions in 19 of 20 Qwen replies and 20 of 20 for Gemma and Sonnet).
-7. **The human pages were rated in the v4 round only.** Their broken ratings come from `data/renders/v4_blind_rest/broken_449_human_qwen.json`. The same Opus and Sonnet rater pair did that rating.
+Items 1 to 7 were fixed or resolved on 2026-12-18.
+
+1. **Typography was incomplete. Fixed.** 164 unscored font families were sorted with the Study 1 rules: 60 unknown names, 30 twins or judgment rows, and 104 families scored by two new blind raters (Opus 5.5, Sonnet 5.5) with the Study 1 prompt and calibration set. All 20 moods were kept (rater agreement median 0.90). Every Study 3 and default-level folder now has `typography.npz`, and typography is in every Study 3 table. See [Typography](#typography).
+2. **The sampling ratings file missed the check stage. Fixed.** The check stage rated the first 20 briefs of batch 1 under set names like `qwen_temp07`, which `src.score23 --broken` cannot match. `scripts/combine_sampling_ratings.py` now rebuilds `data/renders/study3_sampling_final_broken.json` with those 43 broken pages renamed, and its output matches the file the tables use byte for byte.
+3. **Sampling content sensitivity, broken-free, was under the minimum. Fixed.** The sampling sets ran as one 10-set table, which is stricter than the rule: rule 7 of `quality/study23_broken_rule.md` (2026-12-14, before any sampling page existed) and `quality/study3_sampling.md` set one brief set per lever table. Scored per lever, broken-free W and A use 51 briefs (temperature) and 69 (top_p), both at or above 50. Per-model brief sets stay rejected by the rule.
+4. **18 default-level retry pages were never rendered. Fixed.** They are rendered, embedded and style-extracted in `data/renders/{qwen_inst_v5,gemma_it_v5}_retry_batch{11-15}`. The 10 in the 100 briefs were re-rated blind (4 broken), and `data/renders/study2_default_broken.json` replaces the two older rating files in every Study 3 run. Qwen `none` gains 5 ok pages (306 to 311).
+5. **49 Qwen temperature 1.3 pages render blank. Fixed in scoring.** `src/score23.py` now drops a page whose `render.jsonl` row is not ok or blank ("render failed") in both modes, so every track scores the same 451 pages. Broken-free numbers do not change. All pages, Qwen temperature 1.3 layout Vendi moves from 114.7% to 112.1% of human.
+6. **The design-instruction gate results were never recorded. Fixed.** `quality/study3_design_instruction.md` now has a "Check-stage results (2026-12-18)" section, recomputed with `src.design_gates` because the Colab cell outputs were empty. Every gate passes on the first 20 briefs and on all of batch 1.
+7. **The human pages were rated in the v4 round only. Resolved, no change needed.** All 449 human screenshots are pixel-identical to the v4 blind pages after the shared resize, and the rubric file is identical across the v4, v5 and Study 3 rating sets. The v4 ratings stand.
 8. **The professional-pages check cannot run.** `quality/rater_B.csv` has 0 of 257 labels, so the planned style check against professional human pages only is blocked.
 
 ### Code and method
 
-9. **sigma comes from different pages in the two scorers.** `src.score` uses the reference set on the scored ids after `--exclude` (`src/score.py:132-133`). `src.score23` uses all human pages on `--ids`, broken pages included (`src/score23.py:120-125`), and prints no 0.5 sigma or 2 sigma rows.
+9. **sigma comes from different pages in the two scorers.** `src.score` uses the reference set on the scored ids after `--exclude` (`src/score.py:132-133`). `src.score23` uses all human pages on `--ids`, broken pages included (`src/score23.py:127-132`), and prints no 0.5 sigma or 2 sigma rows.
 10. **No Study 1 scoring command is recorded.** The repo does not store the ids file and flags behind the 2026-12-13 Study 1 summary (`data/renders/v5_scores/SUMMARY.md`). Its intervals also predate the half-sample switch.
 11. **Two planned measures do not exist in code.** The UIClip layout cross-check and the structure score in `STYLE_METHODS.md` have no implementation. The section-shuffle and font-swap validity checks in `README.md` have no test.
 12. **The 4096 px canvas question is open.** `src/render.py` clips at 2048 px. `HANDOFF.md` lists the larger canvas as an open question with no recorded decision.

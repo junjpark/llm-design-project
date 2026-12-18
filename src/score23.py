@@ -14,8 +14,10 @@ broken pages are the --broken entries named RATING_bB. --human-broken reads only
 v4 rating files reuse names like qwen_b1 for older pages.
 
 The rule is quality/study23_broken_rule.md. A page is ok when no rating marks it broken, the rules check does not,
-and its vectors exist (a retry page that was never rendered is not ok). Every number is printed twice: with all
-pages (the retry page where one was rendered, else the original), and broken-free (ok pages only).
+and its vectors exist (a retry page that was never rendered is not ok). A page whose render.jsonl row is not ok or
+is blank (a blank or failed render) is dropped from both counts, so every track scores the same pages. Every number
+is printed twice: with all pages (the retry page where one was rendered, else the original), and broken-free (ok
+pages only).
 
 W, A, content sensitivity (README, Study 2). The similarity of two pages is the Vendi kernel: cosine for unit rows,
 exp(-d^2 / (2 sigma^2)) for Euclidean tracks, with sigma fixed once from the human pages (as in src.score). The
@@ -70,17 +72,22 @@ def wa(w, b, weight=None):
 
 def pages(stem, rating, ids, broken, vectors):
 	"""{id: (all-pages rows, ok rows)} for one set, plus counts of why pages left the broken-free set."""
-	out, why = {i: ([], []) for i in ids}, {"rated broken": 0, "rules broken": 0, "retry not rendered": 0, "no vectors": 0}
+	out, why = {i: ([], []) for i in ids}, {"rated broken": 0, "rules broken": 0, "retry not rendered": 0, "render failed": 0, "no vectors": 0}
 	for b in BATCHES:
 		final = OUTPUTS / stem / f"batch{b}" / "final.jsonl"
 		source = {r["id"]: r["source"] for r in map(json.loads, open(final))} if final.exists() else {}
-		have = {}
+		have, failed = {}, {}
 		for f in (f"{stem}_batch{b}", f"{stem}_retry_batch{10 + b}"):
 			z = np.load(RENDERS / f / vectors) if (RENDERS / f / vectors).exists() else None
 			have[f] = dict(zip(z["ids"].tolist(), z["vecs"])) if z is not None else {}
+			r = RENDERS / f / "render.jsonl"  # a blank or failed render may still have layout vectors but no style vectors
+			failed[f] = {x["id"] for x in map(json.loads, open(r)) if not x["ok"] or x.get("blank")} if r.exists() else set()
 		for i in ids:
 			src = source.get(i, "original")
 			folder = f"{stem}_retry_batch{10 + b}" if src == "retry" and i in have[f"{stem}_retry_batch{10 + b}"] else f"{stem}_batch{b}"
+			if i in failed[folder]:
+				why["render failed"] += 1
+				continue
 			if i not in have[folder]:
 				why["no vectors"] += 1
 				continue
@@ -138,6 +145,9 @@ def main():
 		v_ids = [i for i in h_ok if all(len(p[i]) >= 1 for p in page.values())]
 		few = lambda n: " (too few briefs: reported, not interpreted)" if n < MIN_BRIEFS else ""
 		print(f"\n## {mode}\nW, A on {len(wa_ids)} briefs{few(len(wa_ids))}; Vendi on {len(v_ids)} briefs{few(len(v_ids))}")
+		if not wa_ids or not v_ids:
+			print("nothing to score: some set has no brief with enough pages")
+			continue
 		blocks = {n: brief_blocks([p[i] for i in wa_ids], sigma) for n, p in page.items()}
 		hx = np.array([human[i] for i in v_ids])
 		h_vendi = vendi(hx, sigma)

@@ -168,3 +168,33 @@ sfmono,Roboto Mono,generic,SF Mono face; Roboto Mono is the closest Google mono
 cambriamath,Caladea,clone,Cambria Math text glyphs are Cambria; metric-compatible clone
 charter,Charis SIL,closest,Charis SIL is built from Bitstream Charter
 arialroundedmt,Varela Round,closest,rounded sans like Arial Rounded
+comicsansms,Comic Relief,clone,metric-compatible clone
+bigshouldersdisplay,Big Shoulders,renamed,Big Shoulders Display folded into Big Shoulders (optical size axis)
+bigshouldersstencildisplay,Big Shoulders Stencil,renamed,Big Shoulders Stencil Display folded into Big Shoulders Stencil (optical size axis)
+fredokaone,Fredoka,renamed,Fredoka One folded into Fredoka (weight axis)
+sairastencilone,Saira Stencil,renamed,Saira Stencil One folded into Saira Stencil (width and weight axes)
+franklingothic,Libre Franklin,closest,Franklin Gothic style grotesque
+franklingothicmedium,Libre Franklin,closest,Franklin Gothic style grotesque
+gothambq,Montserrat,closest,"geometric sans, Montserrat is the usual Google match"
+gothamssmbt,Montserrat,closest,"geometric sans, Montserrat is the usual Google match"
+rockwell,Arvo,closest,geometric slab serif like Rockwell
+oldenglishtextmt,Texturina,closest,textura blackletter like Old English Text
+hiraginominchopron,Noto Serif JP,closest,Japanese system mincho with serif Latin
+brushscriptmt,Kaushan Script,closest,connected brush script
+lucidacalligraphy,Italianno,closest,chancery italic script
+arialcondensed,Roboto Condensed,closest,condensed grotesque
+arialnovacondensed,Roboto Condensed,closest,condensed grotesque
+arnopro,Crimson Text,closest,old-style book serif
+bookantiqua,Crimson Text,closest,Palatino-style old-style book serif
+clearsans,Open Sans,closest,neutral humanist UI sans
+americantypewriter,Cutive,closest,typewriter-style slab serif
+david,David Libre,closest,Hebrew David face; David Libre is its Google revival
+freesans,Inter,closest,Helvetica-style neo-grotesque
+frutigerltw0175bold,Hind,closest,humanist sans like Frutiger
+segoeuisymbol,Open Sans,closest,Latin glyphs are Segoe UI; humanist UI sans like Segoe UI
+kristen,Indie Flower,closest,casual childlike handwriting like Kristen ITC
+coolvetica,Inter Tight,closest,tight Helvetica-style grotesque
+copperplategothiclight,,judgment,wide glyphic all-caps with tiny wedge serifs; no Google twin
+papyrus,,judgment,rough-edged calligraphic display roman; no Google twin
+luminari,,judgment,medieval-flavored fantasy roman; no Google twin
+erasdemibolditalic,,judgment,"open, slightly slanted low-contrast display sans (ITC Eras); no Google twin"
