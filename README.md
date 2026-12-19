@@ -4,7 +4,7 @@ Code for our HKUST COMP 4901B final project (Julie Baguio and Junyoung Park). Th
 
 **Question:** Do LLMs produce less diverse web designs than humans, given the same content?
 
-Three studies build on one pipeline: **is there a gap (Study 1), why (Study 2), and do user settings close it (Study 3)?**
+Three studies build on one pipeline: **is there a gap (Study 1), why (Study 2), and do user settings narrow it (Study 3)?**
 
 ## Pipeline
 
@@ -29,7 +29,7 @@ Three studies build on one pipeline: **is there a gap (Study 1), why (Study 2), 
 | --- | --- | --- |
 | **1. Is there a gap?** | 449 briefs × 1 page × 3 models, in two batches | All three models are less diverse than humans in layout (86–90% of human diversity), typography and interaction; Qwen and Gemma also in color. |
 | **2. Why?** | 100 briefs × 5 samples × 3 models | Qwen largely reuses one template; Sonnet and Gemma adapt each design to its brief, but within a narrow range. |
-| **3. Do user settings close it?** | the Study 2 briefs × 5 samples at each level | A design instruction (a nudge, or brainstorm five directions and build one) raises diversity, for Sonnet to or above the human level in layout and color, but weakens the link between page and brief. Temperature (0.7, 1.3) and top-p (0.80, 0.95), tested on Qwen and Gemma, change little. |
+| **3. Do user settings narrow it?** | the Study 2 briefs × 5 samples at each level | A design instruction (a nudge, or brainstorm five directions and build one) raises diversity, for Sonnet to or above the human level in layout and color, but weakens the link between page and brief. Temperature (0.7, 1.3) and top-p (0.80, 0.95), tested on Qwen and Gemma, change little. |
 
 The exact numbers are in the paper's tables and in `results/`.
 
