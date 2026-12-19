@@ -1,0 +1,26 @@
+sonnet: 500 pages, 489 ok; rated broken 11
+qwen: 500 pages, 311 ok; rated broken 189
+gemma: 500 pages, 424 ok; rated broken 76
+human: 100 pages, 86 ok
+
+## All pages
+W, A on 100 briefs; Vendi on 100 briefs
+human Vendi 1.851 of 100
+set                       W      A   content sensitivity [95%]     Vendi % of human [95%]
+sonnet                0.980  0.917    0.759 [0.728, 0.789]          91.2 [85.6, 96.6]
+qwen                  0.920  0.898    0.219 [0.162, 0.270]          99.7 [91.8, 107.2]
+gemma                 0.959  0.914    0.525 [0.475, 0.573]          90.5 [84.5, 96.4]
+qwen - sonnet: content sensitivity -0.541 [-0.591, -0.497], Vendi % of human +8.5 [1.1, 16.1]
+gemma - sonnet: content sensitivity -0.234 [-0.285, -0.184], Vendi % of human -0.7 [-6.7, 5.6]
+qwen - gemma: content sensitivity -0.307 [-0.368, -0.249], Vendi % of human +9.2 [1.6, 16.6]
+
+## Broken-free
+W, A on 87 briefs; Vendi on 83 briefs
+human Vendi 1.836 of 83
+set                       W      A   content sensitivity [95%]     Vendi % of human [95%]
+sonnet                0.980  0.918    0.754 [0.721, 0.788]          91.8 [85.8, 97.4]
+qwen                  0.935  0.908    0.294 [0.224, 0.363]          95.0 [87.5, 101.6]
+gemma                 0.967  0.925    0.563 [0.511, 0.610]          88.8 [82.2, 94.8]
+qwen - sonnet: content sensitivity -0.460 [-0.523, -0.398], Vendi % of human +3.3 [-3.6, 10.1]
+gemma - sonnet: content sensitivity -0.191 [-0.243, -0.144], Vendi % of human -3.0 [-9.7, 3.7]
+qwen - gemma: content sensitivity -0.269 [-0.336, -0.205], Vendi % of human +6.2 [-0.9, 12.7]
