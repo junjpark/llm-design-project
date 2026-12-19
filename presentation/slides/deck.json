@@ -1,0 +1,59 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-19T19:01:00Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "How diverse are LLM-generated web designs? — project video",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "why",
+  "questions",
+  "setup",
+  "pipeline",
+  "measures",
+  "study1",
+  "study2",
+  "study2-examples",
+  "study3",
+  "study3-examples",
+  "takeaways"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Why web design diversity matters and the three questions we ask.",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "How we hold content fixed, how our measurement pipeline changed, and what we measure.",
+   "start": "setup"
+  },
+  "s3": {
+   "description": "Results of Studies 1 to 3.",
+   "start": "study1"
+  },
+  "s4": {
+   "description": "What the studies answer.",
+   "start": "takeaways"
+  }
+ },
+ "faces": {
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

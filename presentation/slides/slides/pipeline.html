@@ -1,0 +1,29 @@
+<section id="pipeline">
+<p class="eyebrow">Our pipeline</p>
+<h2>From one layout score to six design tracks</h2>
+<div class="versions">
+<div class="v1">
+<p class="vtag">Version 1</p>
+<p class="vstep">Playwright render</p>
+<p class="down">↓</p>
+<p class="vstep">Wireframe</p>
+<p class="down">↓</p>
+<p class="vstep">DINOv2 embedding</p>
+<p class="why"><b>Sees layout only.</b> Same structure with different colors and fonts counted as one design.</p>
+</div>
+<div class="v2">
+<p class="vtag">Version 2</p>
+<h3>Six tracks, each scored on its own</h3>
+<table class="tracks">
+<tr><td style="width:34%"><b>Layout</b></td><td>wireframe, embedded with DINOv2</td></tr>
+<tr><td><b>Color</b></td><td>the page’s pixels (CIELAB)</td></tr>
+<tr><td><b>Color roles</b></td><td>text, background, border, button colors</td></tr>
+<tr><td><b>Typography</b></td><td>font look, size, weight, spacing</td></tr>
+<tr><td><b>Interaction</b></td><td>hover, focus, motion, screen-size rules</td></tr>
+<tr><td><b>Decoration</b></td><td>corners, shadows, gradients, borders</td></tr>
+</table>
+</div>
+</div>
+<div class="note v-note"><p><b>Why it mattered:</b> Sonnet reaches 95% of human diversity in color but only 72% in interaction.</p></div>
+<aside>Junyoung: Measuring design took us two tries. Our first pipeline rendered each page with Playwright, drew it as a wireframe, and embedded it with DINOv2. But that only sees layout: two pages with the same structure and completely different colors and fonts counted as one design. So we rebuilt it as six design tracks: layout from the wireframe, color from the pixels, and color roles, typography, interaction and decoration from the page’s CSS. Each track gets its own score, and that paid off: Sonnet matches human color diversity but reaches only 72 percent in interaction, which a layout score would never show.</aside>
+</section>

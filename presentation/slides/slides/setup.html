@@ -1,0 +1,15 @@
+<section id="setup">
+<p class="eyebrow">Setup</p>
+<h2>Same content, different designers</h2>
+<div class="flow">
+<div class="box"><p class="t">449 human pages</p><p class="d">real sites from the Design2Code dataset</p></div>
+<x-connector class="arrow" head="end"></x-connector>
+<div class="box"><p class="t">Content-only brief</p><p class="d">what each page says, nothing about its look (Claude Opus 5.5)</p></div>
+<x-connector class="arrow" head="end"></x-connector>
+<div class="box"><p class="t">3 models build a page</p><p class="d">Claude Sonnet 5.5, Qwen2.5-Coder 3B, Gemma 3 4B</p></div>
+<x-connector class="arrow" head="end"></x-connector>
+<div class="box"><p class="t">Render and describe</p><p class="d">every page rendered the same way, then scored on design tracks</p></div>
+</div>
+<div class="note setup-note"><p><b>Broken pages are removed.</b> Blind raters flag them, because a broken page looks “different” for the wrong reason.</p></div>
+<aside>Junyoung: To compare fairly, the content has to be the same. We took 449 real web pages from Design2Code and had Claude Opus write a content-only brief for each: what the page says, but nothing about how it looks. Then three models built a page from every brief: Claude Sonnet 5.5, Qwen2.5-Coder 3B and Gemma 3 4B. One catch: a broken page also looks “different”, so blind raters flag broken pages and we remove them.</aside>
+</section>
