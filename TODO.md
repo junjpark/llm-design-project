@@ -42,7 +42,7 @@ About 8,000 new pages. Sonnet pages cost money.
 - [x] **Sonnet:** Sonnet 5.5 rejects non-default temperature and top_p (checked 2026-12-14), so it skips both rows.
 - [ ] **Bootstrap unit:** resample prompts, not pages, so all samples of a prompt stay together.
 - [ ] **Matched page counts:** how to subsample when two sets differ in size (e.g. pooled vs single model).
-- [ ] **Broken pages:** keep the rating and report every number with all pages and broken-free (broken-free is interpreted). Study 1 drops a broken brief from every set; Studies 2–3 drop single pages, with a common brief set and a 50-brief minimum: approve `quality/study23_broken_rule.md` (draft 2026-12-14).
+- [x] **Broken pages:** keep the rating and report every number with all pages and broken-free (broken-free is interpreted). Study 1 drops a broken brief from every set; Studies 2–3 drop single pages, with a common brief set and a 50-brief minimum: `quality/study23_broken_rule.md`, approved 2026-12-19.
 
 ## 1. Prompts
 
@@ -69,7 +69,7 @@ About 8,000 new pages. Sonnet pages cost money.
 - [ ] Pooled Vendi across models
 - [ ] W, A and content sensitivity from one similarity matrix of a set's 500 pages: W = mean over same-prompt pairs, A = mean over different-prompt pairs
   - Considered: A on 1 page per prompt (100 pages). Rejected: no time saved (the 500 pages exist for W anyway), each prompt pair is weighted equally either way, and all 500 is less noisy with no arbitrary choice of sample. See README, Study 2.
-- [ ] Content–design coupling: similarity of prompt content (text embedding) vs similarity of design, per dimension
+- [ ] ~~Content–design coupling: similarity of prompt content (text embedding) vs similarity of design, per dimension~~ Cut 2026-12-19 for time: humans have one page per brief, so there is no human content sensitivity; the paper states this in Limitations and compares models with each other.
 - [ ] One command that runs render → 4 embeddings → scores on a set
 
 ## 3. Validity checks (before the studies)
@@ -85,7 +85,7 @@ About 8,000 new pages. Sonnet pages cost money.
 - [ ] Render and embed human + 3 model sets on all 4 dimensions
 - [ ] Vendi per dimension as % of human
 - [ ] Pool the 3 models and compare with each single model
-- [ ] Content–design coupling for human and each model (also the human comparison for Study 2)
+- [ ] ~~Content–design coupling for human and each model (also the human comparison for Study 2)~~ Cut 2026-12-19, see section 2.
 
 ## 5. Study 2: Why is there a gap?
 
@@ -93,7 +93,7 @@ About 8,000 new pages. Sonnet pages cost money.
 - [ ] **Precision check:** if the content sensitivity CI is too wide to tell models or settings apart, raise the samples per prompt for every set before going on
 - [ ] Sonnet and Gemma: samples 3–5, render, embed
 - [ ] W, A, content sensitivity and Vendi per model per dimension
-- [ ] Compare with human content–design coupling
+- [ ] ~~Compare with human content–design coupling~~ Cut 2026-12-19, see section 2.
 
 ## 6. Study 3: Can the gap be closed?
 
@@ -106,4 +106,4 @@ Every set is the 100 prompts × 5 samples. For each lever × level × model: gen
 ## 7. Write-up
 
 - [ ] Results table and plot per study
-- [ ] Limitations: older Design2Code sites, small open models, LLM raters for the prompt audit
+- [ ] Limitations: older Design2Code sites, small open models, LLM raters for the prompt audit, no human level for content sensitivity (humans have one page per brief; the coupling stand-in was cut 2026-12-19)

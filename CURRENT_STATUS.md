@@ -444,7 +444,7 @@ Does a model reuse one template whatever the content, or does it adapt to conten
 
 ### The broken-page rule
 
-`quality/study23_broken_rule.md` sets the rule. It is marked draft (2026-12-14) until both partners approve it, and it has uncommitted edits (`git diff`).
+`quality/study23_broken_rule.md` sets the rule. Both partners approved it on 2026-12-19 (drafted 2026-12-14).
 
 1. Drop broken pages one at a time, not whole briefs.
 2. W and A use the briefs with at least 2 ok pages in every set compared (`src/score23.py:144`). That gives 87 briefs for Study 2.
@@ -457,6 +457,8 @@ The rejected options are in the decision log below.
 ### The human comparison
 
 Humans have one page per brief, so W cannot be computed for them. The plan is content-design coupling on the Study 1 pages: do briefs with similar content get similar designs? It would compare text-embedding similarity of the briefs with design similarity, per dimension, for humans and each model (`README.md`, `TODO.md` sections 2 and 4). No code for it exists yet. `grep -rni coupling src scripts tests notebooks` finds nothing.
+
+**Decision 2026-12-19: cut.** The Study 2 owner dropped the coupling comparison for time. The paper's Limitations section states that content sensitivity has no human level, because humans have one page per brief, and Study 2 compares the models with each other.
 
 ### Status
 
@@ -479,7 +481,7 @@ Counts come from `ls`, `key.json` lengths, and `np.load` of each `.npz` file's i
 | 5 samples per brief | not recorded | 5 samples give 10 same-brief pairs per brief for W. `TODO.md` §5 plans a precision check on Qwen, raising the count if intervals are too wide. |
 | Drop pages, common brief sets | drop briefs. Per-model brief sets. Exactly 2 ok pages per brief. | Dropping briefs keeps 15 for Qwen. Per-model sets let content explain a model gap. 2 pages leave W one pair. |
 | Vendi averaged over 200 random draws | first ok sample. Batch 1 only. Pooled pages. | Uses all ok pages and matches human's one page per brief. |
-| Coupling for the human comparison | not recorded | Humans have one page per brief, so no same-brief pairs. |
+| Coupling for the human comparison, then cut (2026-12-19) | not recorded | Humans have one page per brief, so no same-brief pairs. Cut for time before the deadline; stated as a limitation. |
 
 [Back to contents](#contents)
 

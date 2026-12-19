@@ -1,6 +1,6 @@
 # Studies 2 and 3: the broken-page rule
 
-**Status: draft, 2026-12-14.** Written after the broken rating of batches 1 to 5 and before any Study 2 or 3 score was computed. It becomes fixed when both partners approve it. After that, a change is a dated note.
+**Status: approved by both partners, 2026-12-19 (drafted 2026-12-14).** Written after the broken rating of batches 1 to 5 and before any Study 2 or 3 score was computed. It becomes fixed when both partners approve it. After that, a change is a dated note.
 
 ## Why Study 1's rule does not work here
 
