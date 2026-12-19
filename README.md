@@ -1,110 +1,82 @@
-# Do LLMs Design Alike? Measuring Web Design Diversity
+# How Diverse Are LLM-Generated Web Designs? Measuring, Explaining and Narrowing the Gap to Human Pages
+
+Code for our HKUST COMP 4901B final project (Julie Baguio and Junyoung Park). The report is [`paper/main.pdf`](paper/main.pdf) (source: `paper/main.tex`).
 
 **Question:** Do LLMs produce less diverse web designs than humans, given the same content?
 
-The project is one pipeline and three studies that build on each other: **is there a gap, why, and can it be closed?** Every study uses the same data, the same design measurements and the same human baseline.
+Three studies build on one pipeline: **is there a gap (Study 1), why (Study 2), and do user settings close it (Study 3)?**
+
+## Pipeline
 
 ```
-human pages ─┐
-             ├─> render ─> design vectors ─> Vendi score per set ─> Study 1 / 2 / 3
-LLM pages ───┘
+449 Design2Code pages ─> content-only briefs ─┬─> human pages ──┐
+                                              └─> LLM pages ────┴─> render ─> 6 design tracks ─> Vendi score, content sensitivity
 ```
+
+1. **Human pages:** 484 Design2Code pages, minus 33 status or error pages and 2 that failed the brief audit: **449 pages**.
+2. **Briefs:** for each page, a content-only brief (its text, listed unordered, with no design information), written by Claude Opus 5.5 and audited for design words by Opus and Sonnet.
+3. **Generation:** every model gets the same fixed template (`prompts/instruct_v5.txt`) with the brief inside. Models: Claude Sonnet 5.5 (Anthropic Message Batches API), Qwen2.5-Coder-3B-Instruct and Gemma 3 4B (vLLM on Colab).
+4. **Rendering:** Playwright at a fixed viewport; images are replaced by the same placeholder on human and LLM pages.
+5. **Broken pages:** Opus 5.5 and Sonnet 5.5 agents rate every page from its screenshot, blind to its source, with a manual check when they disagree. Broken pages add false diversity, so every score is reported without them (`quality/study23_broken_rule.md`).
+6. **Design tracks**, each scored on its own: layout (DINOv2 embedding of a wireframe), color (CIELAB pixel distribution), color roles, typography, interaction (hover, focus, motion and screen-size rules) and decoration.
+7. **Measures:**
+   - **Relative diversity (RD):** a model's Vendi score as a percentage of the human pages' score for the same briefs, with 95% intervals that resample briefs.
+   - **Content sensitivity (CS):** (W − A) / (1 − A), where W is how alike a brief's own pages are and A is how alike pages for different briefs are. 0 means the design ignores the brief; 1 means the brief fixes it.
+
+## Studies and results
+
+| Study | Pages | Result |
+| --- | --- | --- |
+| **1. Is there a gap?** | 449 briefs × 1 page × 3 models, in two batches | All three models are less diverse than humans in layout (86–90% of human diversity), typography and interaction; Qwen and Gemma also in color. |
+| **2. Why?** | 100 briefs × 5 samples × 3 models | Qwen largely reuses one template; Sonnet and Gemma adapt each design to its brief, but within a narrow range. |
+| **3. Do user settings close it?** | the Study 2 briefs × 5 samples at each level | A design instruction (a nudge, or brainstorm five directions and build one) raises diversity, for Sonnet to or above the human level in layout and color, but weakens the link between page and brief. Temperature (0.7, 1.3) and top-p (0.80, 0.95), tested on Qwen and Gemma, change little. |
+
+The exact numbers are in the paper's tables and in `results/`.
 
 ## Setup
 
-The human pages and the LLM pages share the same content, so any difference in design diversity comes from the model.
+Python 3.12. From the repo root:
 
-1. **Human baseline:** 484 real pages from Design2Code.
-2. **Content-only prompts:** for each page, a prompt with its content (listed unordered) and no design information. Written by one fixed model at temperature 0 and audited for design words (color, font, layout…).
-3. **Generation:** each LLM gets the same system prompt ("return one self-contained HTML file").
-4. **Rendering:** Playwright, fixed viewport, all images replaced by placeholder boxes on both sides.
+```bash
+python3 -m venv .venv
+```
 
-## Measuring design
+```bash
+.venv/bin/pip install -r requirements.txt
+```
 
-Each page becomes one vector per design dimension. For any set of pages, the **Vendi score** of those vectors says how many distinct designs the set effectively contains.
+```bash
+.venv/bin/playwright install chromium
+```
 
-| Dimension | Captures | Representation |
-| --- | --- | --- |
-| Layout | where things sit, section arrangement | wireframe of element boxes, embedded with DINOv2 |
-| Aesthetic | color, density, visual style | above-the-fold screenshot (text blurred), DINOv2 or SigLIP + CIELAB palette |
-| Typography | fonts and type scale | font families, font count, size ratios, line height, weights |
-| Components | the recurring "LLM look" | flags: card grids, gradients, rounded corners, emoji/icons, CSS framework |
+Run modules from the repo root as `.venv/bin/python -m src.<module>`. Generating Sonnet pages needs `ANTHROPIC_API_KEY` in a local `.env` (gitignored, never committed). The open models run in the Colab notebooks in `notebooks/` (`requirements-colab.txt`).
 
-Scores are always compared at the same number of pages and reported per dimension, as a percentage of the human score, with 95% intervals that resample briefs (half-samples for Vendi, since a brief drawn twice lowers Vendi; `quality/vendi_interval_sim.md`).
+## Reproducing the results
 
-## Study 1: Is there a gap?
+The pages, render records, design vectors and ratings are too large for git. [`DATA.md`](DATA.md) links the Zenodo archive ([doi.org/10.5281/zenodo.25366397](https://doi.org/10.5281/zenodo.25366397)), lists what it holds, and gives the commands that rescore every study from it without any API calls (`scripts/score_study1.sh`, `score_study2.sh`, `score_study3.sh`).
 
-**Question:** Across 484 different pieces of content, are a model's pages as diverse as human pages?
+The paper's figures and tables come from the scripts in `scripts/` (`study*_figure.py`, `study*_examples.py`, `study3_samples.py`, `study2_tables.py`, `study3_sampling_table.py`) and are written to `results/study{1,2,3}/`; `REPO_MAP.md` gives each one's exact command. Build the paper with:
 
-- **Pages:** 484 prompts × 1 sample, default settings, for each of 3–4 models.
-- **Measure:** Vendi per dimension as a percentage of the human score (*inter-prompt diversity*). Then pool all models' pages: if the pooled score is barely higher than one model's, the models share one style.
-- **Result looks like:** "Model X reaches 40% of human layout diversity but 85% of color diversity; pooling models adds little."
-
-## Study 2: Why is there a gap?
-
-**Question:** Does the model reuse one template regardless of content, or adapt to content within a narrow range?
-
-- **Pages:** 100 prompts × 5 samples each, default settings. The 100 are drawn at random (fixed seed) from the audited prompts, and the same 100 are used for every set in Studies 2 and 3.
-- **Measure:** compare how alike same-prompt pages are (W, *intra-prompt*) with how alike different-prompt pages are (A, *inter-prompt*). Content sensitivity = (W − A) / (1 − A). W and A always come from the same set of pages; Study 1 pages are never mixed in.
-  - Near 0: the design ignores content, one template plus noise.
-  - Near 1: the content fully determines the design.
-- **Which pages each number uses** (per model, per dimension):
-
-  | Number | Pages |
-  | --- | --- |
-  | W | every same-prompt pair among the set's 500 pages (10 pairs per prompt) |
-  | A | every different-prompt pair among the same 500 pages (25 pairs per pair of prompts) |
-  | Vendi, % of human | 1 page per prompt (100 pages), to match the human set's 1 page per prompt |
-
-  *Considered:* computing A on 1 page per prompt (100 pages) instead of all 500. Rejected because the 500 pages already exist for W, so it adds no generation, rendering or embedding; every pair of prompts gets equal weight; and the average is less noisy and doesn't depend on which sample is picked.
-- **Broken pages:** dropped one page at a time, not by brief. W and A use the briefs with at least 2 ok pages in every model compared (87 for Study 2); Vendi uses one random ok page per brief, averaged over 200 draws, on briefs where the human page and every model's page are ok (83). Every number is reported with all pages and broken-free. Rule and counts in `quality/study23_broken_rule.md` (approved 2026-12-19).
-- **Human comparison (cut 2026-12-19):** humans have one page per prompt, so W, and with it content sensitivity, cannot be computed for them. The planned stand-in, content–design coupling (do pages with similar content get similar designs?), was cut for time. Study 2 compares the models with each other, and the paper's Limitations section says there is no human level for content sensitivity.
-- **Result looks like:** "Colors adapt to content, layouts don't."
-
-## Study 3: Can the gap be closed?
-
-**Question:** Do the settings a user controls (sampling randomness, asking for design) bring diversity closer to human levels?
-
-| Lever | Levels | Pages |
-| --- | --- | --- |
-| Temperature | 0.7 · 1.0 · 1.3, top_p = 1 (values and gates in `quality/study3_sampling.md`) | the Study 2 prompts × 5 samples |
-| top_p | 0.8 · 0.95 · 1.0, temperature = 1.0 | the Study 2 prompts × 5 samples |
-| Design instruction | none · nudge · brainstorm (wording in `quality/study3_design_instruction.md`) | the Study 2 prompts × 5 samples |
-
-- **Measure:** at each level, Vendi as a percentage of human (one sample per prompt vs the human pages for the same 100 prompts) and content sensitivity.
-- One level of each lever is the Study 2 setup (default temperature, default top_p, no design instruction), so those pages are reused. The design instruction adds one fixed paragraph to the prompt: a request for a distinctive design (nudge), or a request to list 5 different visual directions and build direction k, where k cycles through 1 to 5 over a prompt's 5 samples (brainstorm). The paragraph is the same for every brief and names no style. It replaced a prompt-specificity lever (2026-12-14), because cutting content changes what is on the page rather than how it is designed.
-- Temperature and top_p are varied separately, not crossed, since both control randomness. Models that don't allow these settings skip those rows.
-- Models are compared with each other at the same level. Sonnet 5.5 rejects non-default temperature and top_p, so the design instruction is its only lever.
-- **Result looks like:** "Raising temperature adds variation between samples but not between contents; asking for a distinctive design doesn't increase diversity."
-
-## Making sure the scores are trustworthy
-
-These checks run once, before the studies.
-
-- **Each dimension measures what it claims:** change only a page's colors → only the aesthetic score moves; shuffle sections → only layout moves; swap fonts → only typography moves.
-- **Prompts carry the content:** at full detail, generated text should be about as diverse as human text.
-- **Content sensitivity works:** text should score high; shuffled prompt labels should score about 0.
-- **Known limitation:** Design2Code pages are older real sites, while LLM pages look modern. Discussed in the write-up; optionally add a small set of recent human pages.
-
-## Order of work
-
-1. Generate and audit the 484 content-only prompts
-2. Build the rendering and feature pipeline
-3. Run the validity checks
-4. Study 1
-5. Study 2, one model first, to check 100 × 5 is precise enough
-6. Study 2, the other models
-7. Study 3
+```bash
+cd paper && tectonic -X compile main.tex
+```
 
 ## Repo
 
-| Folder | What's in it |
+| Path | What's in it |
 | --- | --- |
-| `src/` | the pipeline: prompts, generation, rendering, embedding, scoring |
-| `briefs/` | the content-only prompts and their audits |
-| `configs/`, `prompts/` | model settings and generation prompts |
-| `notebooks/` | Colab runners for the open models |
-| `quality/`, `handcheck/` | rating rubrics and audits |
-| `tests/` | checks, run as `python -m tests.test_<name>` |
+| `paper/` | the report (`main.tex`, `main.pdf`, `custom.bib`, ACL style files) |
+| `src/` | the pipeline: briefs, generation, rendering, design tracks, scoring |
+| `scripts/` | scoring runs, figures, tables, data packaging |
+| `results/` | the tables and figures behind the paper, one folder per study |
+| `briefs/` | the content-only briefs and their audits |
+| `configs/`, `prompts/` | model settings and the generation template |
+| `notebooks/` | Colab runners for Qwen and Gemma |
+| `quality/`, `handcheck/` | rater rubrics, the broken-page rule, audits and design notes |
+| `tests/` | checks, run as `.venv/bin/python -m tests.test_<name>` |
 
-`data/` (pages, renders, vectors, ratings) is not in git. [`DATA.md`](DATA.md) says where to download it, what it holds and how to rerun the scores from it. Run everything from the repo root as `python -m src.<module>`. [`REPO_MAP.md`](REPO_MAP.md) lists every command and file. [`COST_AND_COMPUTE.md`](COST_AND_COMPUTE.md) records model revisions, hardware and API cost.
+More detail:
+- [`REPO_MAP.md`](REPO_MAP.md): every command, module and data file.
+- [`DATA.md`](DATA.md): the data archive and how to rescore from it.
+- [`COST_AND_COMPUTE.md`](COST_AND_COMPUTE.md): model revisions, hardware and API cost.
+- [`CURRENT_STATUS.md`](CURRENT_STATUS.md): the detailed project log and decisions as of 2026-12-18, before the report was written.

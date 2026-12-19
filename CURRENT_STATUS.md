@@ -1,5 +1,7 @@
 # Current status: "How Diverse Are LLM-Generated Web Designs?"
 
+> **Snapshot from 2026-12-18, kept as a log.** The report has since been written (`paper/main.tex`), and the work it lists as uncommitted has been committed. For the final results, read the paper; for the project overview, read `README.md`.
+
 Status on 2026-12-18. This document replaces `HANDOFF.md` (2026-11-18), which describes the older "Paths 1-3" plan. Every count names the file or command it came from. Code pointers are `path:line` at the time of writing. Nothing from the 2026-12-15 to 2026-12-18 work is committed yet: run `git status` to see the uncommitted files.
 
 Study 2's results belong to the partner who owns Study 2. This document gives Study 2's design and data status only. Study 3 reuses the Study 2 pages as its default level, and those rows appear here only as Study 3's baseline.

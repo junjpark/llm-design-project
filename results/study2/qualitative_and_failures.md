@@ -5,6 +5,7 @@ Figures in this folder, both made by scripts that draw at random with a fixed se
 | File | Script | What it shows |
 | --- | --- | --- |
 | `study2_examples.pdf` | `scripts/study2_examples.py results/study2/study2_examples.pdf` (seed 0) | 2 briefs: the human page, then samples 1-3 from each model |
+| `study2_examples_two.pdf` | `scripts/study2_examples.py results/study2/study2_examples_two.pdf --ids 1679,3107 --samples 3 --crop 640 --width 5.4` | the paper's Figure 2b: the same 2 briefs, top 640 px of each page |
 | `study2_failures.pdf` | `scripts/study2_failures.py results/study2/study2_failures.pdf` (seed 0) | 3 Qwen pages rated broken, with the raters' criteria |
 
 Both scripts render only the pages they show, into `data/renders/study2_examples/` and `data/renders/study2_failures/`
