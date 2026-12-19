@@ -5,7 +5,7 @@
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{l ccc ccc}
 \toprule
- & \multicolumn{3}{c}{Content sensitivity (87 briefs)} & \multicolumn{3}{c}{Vendi \% of human (83 briefs)} \\
+ & \multicolumn{3}{c}{Content sensitivity CS (87 briefs)} & \multicolumn{3}{c}{Relative diversity RD, \% (83 briefs)} \\
 \cmidrule(lr){2-4} \cmidrule(lr){5-7}
 Track & Sonnet & Gemma & Qwen & Sonnet & Gemma & Qwen \\
 \midrule
@@ -17,6 +17,6 @@ Interaction & .64 {\scriptsize[.56, .72]} & .26 {\scriptsize[.15, .37]} & .08 {\
 Decoration & .72 {\scriptsize[.67, .77]} & .58 {\scriptsize[.50, .65]} & .20 {\scriptsize[.09, .30]} & 97 {\scriptsize[92, 101]} & 102 {\scriptsize[96, 108]} & 100 {\scriptsize[93, 106]} \\
 \bottomrule
 \end{tabular}
-\caption{Study 2, broken-free. Content sensitivity $(W - A)/(1 - A)$, where $W$ is the mean similarity of two pages for the same brief and $A$ of two pages for different briefs; 1 means the design is set by the content, 0 means pages for one brief are no more alike than pages for different briefs. Vendi as \% of human uses one page per brief. 100 briefs $\times$ 5 samples per model; brackets are 95\% intervals (bootstrap over briefs for content sensitivity, half-samples for Vendi).}
+\caption{Study 2 values behind Figure~\ref{fig:study2}a: content sensitivity and relative diversity (RD), with 95\% intervals in brackets.}
 \label{tab:study2}
 \end{table*}

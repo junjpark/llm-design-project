@@ -1,0 +1,51 @@
+sigma = 18.427 (median pair distance of the human pages)
+sonnet_none: 500 pages, 489 ok; rated broken 11
+sonnet_nudge: 500 pages, 477 ok; rated broken 23
+sonnet_brainstorm: 500 pages, 459 ok; rated broken 41
+qwen_none: 500 pages, 311 ok; rated broken 189
+qwen_nudge: 500 pages, 269 ok; rated broken 230, rules broken 1
+qwen_brainstorm: 499 pages, 288 ok; rated broken 210, rules broken 1, no vectors 1
+gemma_none: 500 pages, 424 ok; rated broken 76
+gemma_nudge: 500 pages, 410 ok; rated broken 90
+gemma_brainstorm: 500 pages, 424 ok; rated broken 76
+human: 100 pages, 86 ok
+
+## All pages
+W, A on 100 briefs; Vendi on 100 briefs
+human Vendi 5.519 of 100
+set                       W      A   content sensitivity [95%]     Vendi % of human [95%]
+sonnet_none           0.880  0.543    0.737 [0.682, 0.789]          93.9 [67.8, 115.6]
+sonnet_nudge          0.751  0.493    0.509 [0.439, 0.574]         120.5 [86.9, 148.3]
+sonnet_brainstorm     0.486  0.384    0.165 [0.123, 0.208]         149.9 [101.0, 189.1]
+qwen_none             0.701  0.676    0.077 [0.035, 0.121]          67.7 [46.0, 85.2]
+qwen_nudge            0.658  0.627    0.084 [0.051, 0.122]          80.1 [48.7, 104.2]
+qwen_brainstorm       0.495  0.469    0.049 [0.016, 0.085]         109.9 [68.6, 141.9]
+gemma_none            0.860  0.701    0.532 [0.461, 0.602]          58.7 [40.5, 73.9]
+gemma_nudge           0.757  0.491    0.522 [0.436, 0.604]          86.4 [57.2, 109.7]
+gemma_brainstorm      0.619  0.532    0.187 [0.139, 0.237]          83.7 [54.0, 107.8]
+sonnet_nudge - sonnet_none: content sensitivity -0.228 [-0.304, -0.153], Vendi % of human +26.6 [6.1, 45.1]
+sonnet_brainstorm - sonnet_none: content sensitivity -0.572 [-0.636, -0.502], Vendi % of human +56.0 [20.0, 86.0]
+qwen_nudge - qwen_none: content sensitivity +0.007 [-0.047, 0.060], Vendi % of human +12.3 [-16.8, 35.2]
+qwen_brainstorm - qwen_none: content sensitivity -0.028 [-0.079, 0.024], Vendi % of human +42.2 [6.4, 74.6]
+gemma_nudge - gemma_none: content sensitivity -0.009 [-0.119, 0.096], Vendi % of human +27.8 [4.4, 46.5]
+gemma_brainstorm - gemma_none: content sensitivity -0.345 [-0.416, -0.272], Vendi % of human +25.1 [-0.1, 45.7]
+
+## Broken-free
+W, A on 65 briefs; Vendi on 76 briefs
+human Vendi 5.771 of 76
+set                       W      A   content sensitivity [95%]     Vendi % of human [95%]
+sonnet_none           0.903  0.555    0.781 [0.713, 0.839]          87.3 [58.0, 111.3]
+sonnet_nudge          0.746  0.493    0.499 [0.411, 0.581]         112.9 [75.0, 142.8]
+sonnet_brainstorm     0.463  0.387    0.125 [0.074, 0.178]         133.4 [82.1, 174.2]
+qwen_none             0.723  0.696    0.089 [0.010, 0.167]          53.8 [32.4, 70.1]
+qwen_nudge            0.719  0.685    0.108 [0.021, 0.200]          62.5 [34.5, 83.8]
+qwen_brainstorm       0.547  0.496    0.101 [0.023, 0.188]          97.4 [49.7, 130.9]
+gemma_none            0.874  0.730    0.535 [0.424, 0.645]          50.6 [30.6, 66.5]
+gemma_nudge           0.742  0.499    0.485 [0.373, 0.583]          74.1 [42.0, 96.4]
+gemma_brainstorm      0.617  0.530    0.185 [0.109, 0.261]          80.7 [45.8, 107.7]
+sonnet_nudge - sonnet_none: content sensitivity -0.283 [-0.372, -0.195], Vendi % of human +25.6 [4.1, 45.5]
+sonnet_brainstorm - sonnet_none: content sensitivity -0.656 [-0.724, -0.579], Vendi % of human +46.1 [7.0, 78.4]
+qwen_nudge - qwen_none: content sensitivity +0.020 [-0.081, 0.130], Vendi % of human +8.8 [-13.8, 29.3]
+qwen_brainstorm - qwen_none: content sensitivity +0.013 [-0.098, 0.129], Vendi % of human +43.7 [5.4, 73.2]
+gemma_nudge - gemma_none: content sensitivity -0.050 [-0.196, 0.099], Vendi % of human +23.5 [1.5, 41.6]
+gemma_brainstorm - gemma_none: content sensitivity -0.350 [-0.454, -0.235], Vendi % of human +30.1 [2.0, 52.5]

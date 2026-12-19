@@ -1,0 +1,33 @@
+% Made by scripts/study3_sampling_table.py from the src.score23 outputs (scripts/score_study3.sh). Needs booktabs.
+\begin{table*}[t]   % full width, so the appendix floats stay in order
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{l cccc cccc}
+\toprule
+ & \multicolumn{4}{c}{Gemma} & \multicolumn{4}{c}{Qwen} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+ & \multicolumn{2}{c}{T} & \multicolumn{2}{c}{$p$} & \multicolumn{2}{c}{T} & \multicolumn{2}{c}{$p$} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+Track & 0.7 & 1.3 & .80 & .95 & 0.7 & 1.3 & .80 & .95 \\
+\midrule
+\multicolumn{9}{l}{\emph{Change in relative diversity (RD, points)}} \\
+Layout & +0.9 & \textminus{}1.1 & +1.1 & +1.7 & \textminus{}3.7 & \textbf{\textminus{}10.1} & \textminus{}0.9 & +0.3 \\
+Color & +0.9 & \textminus{}1.6 & +0.3 & \textminus{}0.1 & +3.6 & +3.0 & +0.8 & +1.9 \\
+Color roles & +0.5 & +1.2 & \textminus{}2.4 & \textminus{}3.4 & \textminus{}1.4 & \textminus{}3.5 & \textminus{}6.1 & \textminus{}3.4 \\
+Typography & \textminus{}0.1 & +0.6 & \textminus{}0.4 & 0.0 & \textminus{}4.4 & \textbf{+11.0} & \textminus{}3.9 & \textminus{}3.7 \\
+Interaction & \textminus{}0.9 & \textminus{}1.1 & \textminus{}2.1 & \textminus{}1.2 & \textminus{}7.4 & \textminus{}5.0 & \textminus{}6.5 & \textminus{}1.7 \\
+Decoration & +0.5 & \textminus{}1.2 & \textminus{}0.9 & +1.1 & \textminus{}3.5 & +2.6 & \textminus{}2.4 & \textminus{}2.1 \\
+\midrule
+\multicolumn{9}{l}{\emph{Change in content sensitivity}} \\
+Layout & +.03 & \textminus{}.05 & \textbf{+.08} & +.01 & +.04 & \textbf{\textminus{}.20} & +.05 & +.03 \\
+Color & +.06 & \textminus{}.09 & \textbf{+.13} & +.06 & +.05 & +.01 & \textbf{+.12} & \textminus{}.05 \\
+Color roles & +.01 & \textbf{\textminus{}.09} & \textbf{+.07} & +.01 & \textminus{}.01 & \textbf{\textminus{}.16} & \textbf{+.10} & \textminus{}.02 \\
+Typography & +.01 & \textminus{}.07 & \textbf{+.12} & +.04 & +.05 & \textminus{}.12 & \textbf{+.17} & \textbf{+.10} \\
+Interaction & +.03 & \textminus{}.02 & +.14 & +.04 & \textminus{}.10 & +.10 & \textminus{}.07 & +.06 \\
+Decoration & .00 & \textbf{\textminus{}.20} & \textbf{+.09} & +.02 & +.08 & +.01 & +.12 & \textminus{}.02 \\
+\bottomrule
+\end{tabular}
+\caption{Study 3, sampling: change from the default (T 1.0, $p$ 1.0). T: temperature; $p$: top-$p$. Bold: 95\% interval excludes 0. Briefs (Vendi / CS): 69 / 51 for T, 78 / 69 for $p$.}
+\label{tab:study3sampling}
+\end{table*}

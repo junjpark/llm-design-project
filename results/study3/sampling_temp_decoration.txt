@@ -1,0 +1,37 @@
+qwen_none: 498 pages, 311 ok; rated broken 187, no vectors 2
+qwen_temp07: 498 pages, 326 ok; rated broken 171, rules broken 1, no vectors 2
+qwen_temp13: 370 pages, 216 ok; rated broken 154, render failed 49, no vectors 81
+gemma_none: 500 pages, 424 ok; rated broken 76
+gemma_temp07: 500 pages, 426 ok; rated broken 74
+gemma_temp13: 500 pages, 401 ok; rated broken 99
+human: 100 pages, 86 ok
+
+## All pages
+W, A on 96 briefs; Vendi on 99 briefs
+human Vendi 1.308 of 99
+set                       W      A   content sensitivity [95%]     Vendi % of human [95%]
+qwen_none             0.958  0.949    0.183 [0.104, 0.264]         100.6 [94.2, 106.2]
+qwen_temp07           0.967  0.954    0.280 [0.182, 0.364]          98.0 [92.3, 103.2]
+qwen_temp13           0.950  0.944    0.103 [0.035, 0.172]         103.3 [95.7, 110.3]
+gemma_none            0.975  0.942    0.570 [0.493, 0.633]         102.4 [96.4, 107.5]
+gemma_temp07          0.979  0.942    0.631 [0.549, 0.704]         102.1 [95.9, 107.5]
+gemma_temp13          0.971  0.945    0.481 [0.415, 0.551]         101.5 [95.5, 106.4]
+qwen_temp07 - qwen_none: content sensitivity +0.097 [0.037, 0.163], Vendi % of human -2.6 [-8.2, 3.5]
+qwen_temp13 - qwen_none: content sensitivity -0.080 [-0.148, -0.007], Vendi % of human +2.7 [-5.2, 10.6]
+gemma_temp07 - gemma_none: content sensitivity +0.061 [0.007, 0.118], Vendi % of human -0.2 [-5.1, 4.6]
+gemma_temp13 - gemma_none: content sensitivity -0.088 [-0.140, -0.033], Vendi % of human -0.9 [-5.3, 3.5]
+
+## Broken-free
+W, A on 51 briefs; Vendi on 69 briefs
+human Vendi 1.312 of 69
+set                       W      A   content sensitivity [95%]     Vendi % of human [95%]
+qwen_none             0.954  0.945    0.176 [0.037, 0.311]         100.7 [92.6, 107.8]
+qwen_temp07           0.965  0.953    0.257 [0.111, 0.382]          97.2 [90.7, 102.8]
+qwen_temp13           0.953  0.943    0.187 [0.069, 0.310]         103.3 [94.4, 111.3]
+gemma_none            0.977  0.943    0.590 [0.479, 0.682]         100.9 [93.7, 107.6]
+gemma_temp07          0.976  0.941    0.588 [0.471, 0.698]         101.4 [93.7, 108.0]
+gemma_temp13          0.968  0.947    0.394 [0.258, 0.517]          99.6 [92.8, 105.4]
+qwen_temp07 - qwen_none: content sensitivity +0.081 [-0.049, 0.211], Vendi % of human -3.5 [-9.6, 2.7]
+qwen_temp13 - qwen_none: content sensitivity +0.011 [-0.123, 0.154], Vendi % of human +2.6 [-6.5, 11.4]
+gemma_temp07 - gemma_none: content sensitivity -0.001 [-0.092, 0.101], Vendi % of human +0.5 [-5.1, 5.9]
+gemma_temp13 - gemma_none: content sensitivity -0.196 [-0.299, -0.098], Vendi % of human -1.2 [-6.5, 4.0]

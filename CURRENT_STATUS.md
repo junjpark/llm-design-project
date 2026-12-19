@@ -1,4 +1,4 @@
-# Current status: "Same Prompt, Same Page?"
+# Current status: "How Diverse Are LLM-Generated Web Designs?"
 
 Status on 2026-12-18. This document replaces `HANDOFF.md` (2026-11-18), which describes the older "Paths 1-3" plan. Every count names the file or command it came from. Code pointers are `path:line` at the time of writing. Nothing from the 2026-12-15 to 2026-12-18 work is committed yet: run `git status` to see the uncommitted files.
 

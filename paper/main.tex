@@ -1,10 +1,15 @@
 % Final report, COMP 4901B. ACL style: acl.sty and acl_natbib.bst from github.com/acl-org/acl-style-files (commit d5adc82).
 % Build: open this file in VS Code (LaTeX Workshop builds with Tectonic on every save), or run `tectonic main.tex` here.
 % Page limit: 6 pages of content; Limitations, references and appendices do not count.
+% Layout: each full-width float is defined one page before it should appear, so it lands at the top of the page
+% that discusses it (p. 4: Figure 1; p. 5: Figure 2; p. 6: Table 3). Check the PDF after large text changes.
 \documentclass[11pt]{article}
 
-% "final" shows names and drops the line numbers; "review" is the anonymous submission version.
-\usepackage[final]{acl}
+% "review" adds line numbers in both margins and centered page numbers, as in the course template, but hides the
+% author names; the line after it shows the names again (acl.sty reads this flag only when it prints the authors).
+% Use "final" for no line or page numbers, or "preprint" for page numbers only.
+\usepackage[review]{acl}
+\makeatletter\acl@anonymizefalse\makeatother
 
 \usepackage{times}
 \usepackage{latexsym}
@@ -15,71 +20,520 @@
 \usepackage{graphicx}
 \usepackage{booktabs}   % the results tables use \toprule, \midrule, \bottomrule
 \usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{briefcolor}{HTML}{1F5FA8}
+\definecolor{instrcolor}{HTML}{B4530A}   % the text that differs between the Study 3 prompts (Appendix Figure A.2)
+% Let Figures 2 and 3 (both full width) share the page after Study 1.
+\renewcommand{\dbltopfraction}{0.9}\renewcommand{\textfraction}{0.1}
+\setlist[itemize]{nosep, leftmargin=1.2em}   % compact lists save space
 
 % Figures and tables are read straight from the results folders, so a rerun of a script updates the paper.
-\graphicspath{{../results/study2/}}
+\graphicspath{{../results/study1/}{../results/study2/}{../results/study3/}}
 
-\title{Same Prompt, Same Page? Measuring the Design Diversity of LLM-Generated Web Pages}
+\title{How Diverse Are LLM-Generated Web Designs? Measuring, Explaining and Narrowing the Gap to Human Pages}
 
-% Fill in names and emails; check with your partner how they want to be listed.
 \author{Julie Baguio \\
   HKUST \\
-  \texttt{email} \\\And
-  Partner Name \\
+  \texttt{jebaguio@connect.ust.hk} \\\And
+  Junyoung Park \\
   HKUST \\
-  \texttt{email} \\}
+  \texttt{jparkcb@connect.ust.hk} \\}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-% At most 200 words: the question, the three studies, the main finding of each.
+LLM coding assistants can turn a short description into a complete web page, so their design defaults may shape the appearance of the web.
+We ask whether LLMs produce less diverse web designs than humans when given the same content.
+We write content-only briefs for 449 human-made pages from Design2Code, generate pages from each brief with Claude Sonnet 5.5, Qwen2.5-Coder-3B and Gemma 3 4B, and measure the diversity of six design properties with the Vendi score, relative to the human pages and excluding pages that blind raters judge broken.
+All three models are less diverse than humans in layout (86--90\% of human diversity), typography and interaction, and the two small models also in color.
+Generating five pages per brief shows that Qwen largely reuses a single template, whereas Sonnet and Gemma adapt each design to its brief within a narrow range.
+Adding a design instruction, text in the prompt that asks for a distinctive design, raises Sonnet's layout and color diversity to or above the human level but weakens the link between page and brief; temperature and top-$p$ have little effect.
+Broken pages inflate diversity scores and must be removed before measurement.
+We release all pages, design vectors and ratings.
+% TODO before submission: replace the red placeholder with the video URL, e.g. \url{https://...}.
+Video presentation: {\color{red}[VIDEO LINK]}.
 \end{abstract}
 
 \section{Introduction}
-% The question, why it matters, what the three studies ask, the main findings, contributions.
+
+LLM coding assistants can turn a one-line description into a working web page, and a user may well publish the first page the model returns.
+The model's design defaults then become the design that goes online.
+If these defaults are narrow, the web may grow more uniform, as has been observed for LLM-assisted writing and ideation \citep{padmakumar2024writing,anderson2024homogenization}.
+We ask whether LLMs produce less diverse web designs than humans when given the same content.
+
+Answering this question requires holding content fixed: two pages may look alike because they present similar content, or differ only because one of them is broken.
+We take 449 human-made pages from Design2Code \citep{si-etal-2025-design2code}, write a content-only brief for each, and have Claude Sonnet 5.5, Qwen2.5-Coder-3B-Instruct and Gemma 3 4B-it build a page from every brief.
+We describe each rendered page on six design tracks, measure the diversity of each set with the Vendi score \citep{friedman2023vendi} relative to the human set on the same briefs (relative diversity, RD), and exclude pages that blind raters judge broken.
+\textbf{Study 1} tests whether a gap exists.
+\textbf{Study 2} asks whether a model reuses one template regardless of content or adapts to each brief within a narrow range.
+\textbf{Study 3} tests whether temperature, top-$p$ or a design instruction, text added to the prompt that asks for a distinctive design, closes the gap.
+Our main findings are:
+\begin{itemize}
+  \item All three models are less diverse than humans in layout (RD 86--90\%), typography (47--86\%) and interaction (55--72\%); Qwen and Gemma are also less diverse in color (48--58\%). No model differs from humans in decoration.
+  \item Sonnet's designs depend strongly on the brief (content sensitivity 0.58--0.75), Qwen's are close to a single template (0.08--0.29), and Gemma lies between them.
+  \item The design instruction raises Sonnet to or above human diversity in layout, color and color roles, but weakens the link between page and brief. Temperature and top-$p$ do not raise diversity on five of the six tracks.
+\end{itemize}
+We release the pages, design vectors and ratings behind every result.\footnote{\url{https://doi.org/10.5281/zenodo.25366397}}
 
 \section{Background and Related Work}
-% Design2Code, the Vendi score, work on LLM output diversity and homogenization.
+
+\paragraph{Web page generation.}
+Work on screenshot-to-code, including pix2code \citep{beltramelli2018pix2code}, the synthetic WebSight dataset \citep{laurencon2024websight} and the Design2Code benchmark of 484 real pages \citep{si-etal-2025-design2code}, measures how faithfully a model reproduces a design it is shown.
+We instead ask what a model designs when shown only the content, and use the Design2Code pages as the human baseline.
+
+\paragraph{Homogenization.}
+Writing with InstructGPT, but not with base GPT-3, makes essays more similar across writers \citep{padmakumar2024writing}; brainstorming with ChatGPT yields less distinct ideas across users than a creativity tool without an LLM \citep{anderson2024homogenization}; and RLHF reduces output diversity relative to supervised fine-tuning \citep{kirk2024rlhf}.
+These studies concern text; we study visual design.
+
+\paragraph{Measuring diversity.}
+The Vendi score, the exponential of the entropy of the eigenvalues of a normalized similarity matrix, gives the effective number of distinct items in a set and requires only a similarity function \citep{friedman2023vendi}.
+Following work that computes visual properties from rendered pages \citep{reinecke2013predicting}, we describe each page on six design tracks and score each track separately.
 
 \section{Task, Data and Models}
-% Design2Code pages (449 of 484), content-only briefs and their audit, the three models,
-% the 100-brief subset for Studies 2-3. No train/dev/test split: nothing is trained.
+
+\paragraph{Task.}
+A model receives a prompt and writes a single self-contained HTML page.
+The prompt contains a \emph{brief}, which describes one page's content but not its design, inside a fixed template of format rules.
+No training is involved, so every brief serves as a test item.
+
+\paragraph{Human pages and briefs.}
+The human set consists of the 484 real pages of Design2Code, in which all images share one placeholder.
+We remove 33 status and error pages and 2 pages whose briefs failed the audit, leaving 449.
+Claude Opus 5.5 writes each brief from the page's visible text rather than its HTML, whose class names and CSS would reveal the layout.
+A brief states the page type, purpose, main item, content and links, and excludes terms of position, color, font or mood unless the page itself uses them.
+Claude Opus 5.5 and Sonnet 5.5 agents audited every brief for invented or missing content, design terms and an incorrect purpose; 2 of 484 failed, compared with 98 for an earlier set written by Llama 3.1 8B.
+
+\paragraph{Generation.}
+The template, identical for every model and brief, follows the brief with format rules (Appendix~\ref{sec:prompt}): one HTML file, no external resources except fonts, one placeholder for every image.
+The template names no style and states ``You may use any fonts you like'', so every design choice is the model's own.
+A page that loads external files is regenerated once and counted as broken if it fails again.
+Sonnet ran through Anthropic's Message Batches API (23 November to 15 December 2026) with default decoding, as the API accepts no sampling parameters, and up to 32,000 output tokens.
+Qwen and Gemma ran with vLLM on Colab T4 (float16) and L4 (bfloat16) GPUs at temperature 1.0, min-$p$ 0 and up to 6,000 output tokens, seeded by batch and brief.
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrccr}
+    \toprule
+    Study & Briefs & Per brief & Models $\times$ settings & Pages \\
+    \midrule
+    1 & 449 & 1, run twice & $3 \times 1$ & 2,694 \\
+    2 & 100 & 5 & $3 \times 1$ & 1,500 \\
+    3 & 100 & 5 & $3 \times 2 + 2 \times 4$ & 7,000 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Generated pages per study. Study 3 counts only its new settings; its defaults reuse the Study 2 pages.}
+  \label{tab:pages}
+\end{table}
+
+\paragraph{Page sets.}
+Study 1 uses all 449 briefs with one page per model, generated in two independent batches so that every finding must replicate (Table~\ref{tab:pages}).
+Studies 2 and 3 use 100 briefs sampled from the 449, whose page-type distribution matches the full set ($\chi^2$ test, $p \approx 0.5$), with five pages per brief at each setting.
+Study 3 varies three \emph{levers}, each at two settings besides its default.
+The \emph{design instruction}, tested on all three models, is text added to the prompt after the brief, in one of two versions: the \emph{nudge instruction} (``Give the page a distinctive visual design of its own; avoid a generic template look.'') or the \emph{brainstorm instruction}, which asks the model to list five very different visual directions before writing code and to build the page in a given one, a different direction for each of the five samples.
+\emph{Temperature} (0.7, 1.3) and \emph{top-$p$} (0.80, 0.95) are tested on Qwen and Gemma.
+The default settings (no design instruction, temperature 1.0, top-$p$ 1.0) reuse the Study 2 pages.
 
 \section{Method}
-% Rendering, the six tracks, Vendi as % of human, W, A and content sensitivity,
-% the broken-page rating and rules, intervals.
+
+\paragraph{Rendering.}
+Each page, human or generated, is loaded in Playwright in a 1280\,px window without network access, with the Design2Code placeholder for every image and a fixed clock, random seed and animation frame.
+
+\paragraph{Design tracks.}
+We describe each page on six tracks, each scored separately:
+\begin{itemize}
+  \item \textbf{Layout}: a wireframe of the top 2048\,px, with text drawn as gray bars, images as dark boxes and all other boxes as outlines, embedded with DINOv2-small \citep{oquab2023dinov2}.
+  \item \textbf{Color}: the distribution of the page's pixels in CIELAB, excluding the placeholder.
+  \item \textbf{Color roles}: the colors of text, backgrounds, borders, gradients and buttons, and text contrast.
+  \item \textbf{Typography}: each text run's font, described by its Google Fonts classification and 20 mood scores rated by Claude Opus 5.5 and Sonnet 5.5 agents, together with size, weight, spacing and case.
+  \item \textbf{Interaction}: the presence of hover, focus, motion and screen-size rules that apply to an element.
+  \item \textbf{Decoration}: corner radius, shadows, gradients, borders, fills and full-width bands.
+\end{itemize}
+All tracks except layout weight each element or text run by its area.
+Pages are compared by cosine similarity, except on color, where the sliced-Wasserstein distance $d$ is converted to a similarity $\exp(-d^2/2\sigma^2)$, with $\sigma$ the median distance between two human pages.
+
+% Figure 1 is defined here so that it appears at the top of the page with Study 1.
+% Figure: scripts/study1_examples.py results/study1/study1_examples.pdf (seed 0).
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.8\textwidth]{study1_examples.pdf}
+  \caption{Study 1, batch 1: top 960\,px of pages for six random briefs (blue boxes: image placeholder). Sonnet gives each brief its own palette and type, such as dark tones for a security firm and purple and gold for a novel; Gemma's pages share one look (light gray, blue headings), and Qwen's are mostly plain white.}
+  \label{fig:study1ex}
+\end{figure*}
+
+\paragraph{Diversity.}
+The Vendi score $\mathrm{VS}$ is the effective number of distinct pages in a set under a track's similarity \citep{friedman2023vendi}; Table~\ref{tab:human} gives it for the human pages.
+Because it grows with set size and differs in scale between tracks, we compare a model's pages $P_m$ with the human pages $P_h$ for the same briefs, one page per brief, through their \emph{relative diversity}
+\begin{equation}
+  \mathrm{RD} = 100\% \times \frac{\mathrm{VS}(P_m)}{\mathrm{VS}(P_h)},
+\end{equation}
+which is 100\% at human diversity.
+In Studies 2 and 3, which have five pages per brief, we draw one page per brief at random and average RD over 200 draws.
+
+% Numbers: CURRENT_STATUS.md, "Study 1 results", batch 1 broken-free table, human Vendi (scripts/score_study1.sh, 2026-12-18).
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lc}
+    \toprule
+    Track & Human VS \\
+    \midrule
+    Layout      & 1.96 \\
+    Color       & 6.84 \\
+    Color roles & 12.21 \\
+    Typography  & 2.93 \\
+    Interaction & 2.83 \\
+    Decoration  & 1.28 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Vendi scores of the human pages on the 210 briefs of Study 1, batch 1. Layout scores are low because DINOv2 rates all wireframes as similar.}
+  \label{tab:human}
+\end{table}
+
+\paragraph{Content sensitivity.}
+Low diversity can arise in two ways: a model may reuse one template regardless of the brief, or adapt each design to its brief within a narrow range.
+Five pages per brief distinguish the two.
+Let $W$ be the mean similarity between two pages for the same brief and $A$ that between two pages for different briefs, weighting every brief and every pair of briefs equally.
+We define \emph{content sensitivity} as
+\begin{equation}
+  \mathrm{CS} = \frac{W - A}{1 - A}, \label{eq:cs}
+\end{equation}
+which is 0 when pages for the same brief are no more alike than pages for different briefs, as with a single template plus noise, and 1 when the brief fully determines the design.
+Since each human page is the only design for its brief, CS has no human reference, and Study 2 compares the models with one another.
+
+\paragraph{Broken pages.}
+Pages with overlapping or overflowing blocks, missing sections or images far larger than their slot add diversity that no designer intended.
+Opus 5.5 and Sonnet 5.5 agents rate every page from its screenshot, blind to its source; a page is broken if both raters flag it, or if one does and a blind manual check agrees.
+Study 1 removes a brief from a batch if any of its pages in that batch is broken; as model pages break on different briefs in each batch, 210 and 196 briefs remain.
+Because Qwen breaks 38\% of its pages, this rule would leave only 15 of 100 briefs in Studies 2 and 3, which instead remove single pages: CS uses the briefs with at least two unbroken pages in every set compared (87 in Study 2), and Vendi the briefs whose human page and at least one page in every set are unbroken (83).
+All reported results exclude broken pages; results with all pages are computed for comparison.
+
+\paragraph{Statistical testing.}
+We obtain 95\% intervals from 2,000 resamples of the briefs: bootstrap resamples for CS, and half-samples without replacement for Vendi, since a repeated brief would add a duplicate page and lower the score.
+In Study 1, a gap is reported when Vendi and the mean pairwise distance agree, a paired permutation test gives $p<0.05$, and the result holds in both batches.
+In Studies 2 and 3, a difference is significant when its interval excludes 0.
 
 \section{Results}
 
 \subsection{Study 1: Is there a gap?}
 
+% Figures 2 and 3 share one float, so they always appear on the same page (a page of their own, after Study 1 begins).
+% (a) scripts/study2_figure.py results/study2 results/study2/study2_results.pdf (numbers: results/study2/tables.md).
+% (b) scripts/study2_examples.py results/study2/study2_examples_two.pdf --ids 1679,3107 --samples 3 --crop 640 --width 5.4:
+%     briefs 1679 and 3107 are the two briefs drawn with seed 0 (scripts/study2_examples.py --seed 0).
+% (a) scripts/study3_figure.py results/study3 results/study3/study3_results.pdf (numbers: results/study3/design_<track>.txt).
+% (b) scripts/study3_samples.py results/study3/study3_samples_sonnet.pdf --samples 3 --crop 640 --width 5.4 (briefs drawn with seed 0).
+\begin{figure*}[p]
+  \centering
+  \parbox{0.95\textwidth}{\small\raggedright (a) CS and RD\\[1pt]
+    \centering\includegraphics[width=0.95\textwidth]{study2_results.pdf}\\[4pt]
+    \raggedright (b) Example pages: samples 1--3\\[1pt]
+    \centering\includegraphics[width=0.6\textwidth]{study2_examples_two.pdf}}
+  \caption{Study 2, five pages per brief at default settings. (a) Sonnet adapts its designs most to the brief and Qwen least, yet every model is less diverse than humans on most tracks; bars: 95\% intervals. (b) Two samples per model for two random briefs: Sonnet's samples match within a brief and differ between briefs, while Qwen's look no more alike within a brief than across briefs.}
+  \label{fig:study2}
+
+  \vspace{6pt}
+  \centering
+  \parbox{0.95\textwidth}{\small\raggedright (a) CS and RD\\[1pt]
+    \centering\includegraphics[width=0.95\textwidth]{study3_results.pdf}\\[4pt]
+    \raggedright (b) Sonnet's samples 1--3\\[1pt]
+    \centering\includegraphics[width=0.6\textwidth]{study3_samples_sonnet.pdf}}
+  \caption{Study 3, design instruction. (a) The brainstorm instruction, and to a lesser degree the nudge, raises diversity but makes designs less sensitive to the brief, most strongly for Sonnet. (b) Sonnet's samples for two random briefs: with no instruction, each brief's samples share one look; both instructions change that look, and under the nudge, brief 9610's samples alternate between dark and light.}
+  \label{fig:study3}
+\end{figure*}
+
+We quote batch 1 (Table~\ref{tab:study1}); batch 2 replicates it (Appendix Table~\ref{tab:study1b2}). Figure~\ref{fig:study1ex} shows example pages.
+In both batches, all three models are less diverse than humans in layout, typography and interaction.
+Sonnet is the most diverse model on every track except decoration: its layout gap is about 10\%, while its typography and interaction gaps are larger (RD 86\% and 72\%).
+Qwen and Gemma reach only about half of human diversity in color, color roles and typography, and their color gaps persist when $\sigma$ is halved or doubled.
+Sonnet shows no significant color gap (95\% and 105\% in the two batches), and no model differs from humans in decoration in both batches.
+
+% Numbers: CURRENT_STATUS.md, "Study 1 results", batch 1 broken-free table, % of human (scripts/score_study1.sh, 2026-12-18).
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Track & Sonnet & Qwen & Gemma \\
+    \midrule
+    Layout      & \textbf{90} & \textbf{89} & \textbf{86} \\
+    Color       & 95           & \textbf{58} & \textbf{48} \\
+    Color roles & 88           & \textbf{44} & \textbf{44} \\
+    Typography  & \textbf{86} & \textbf{51} & \textbf{47} \\
+    Interaction & \textbf{72} & \textbf{60} & \textbf{55} \\
+    Decoration  & 99           & 101          & 104 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Study 1, batch 1: relative diversity (RD, \%). Bold: significantly less diverse than humans in both batches.}
+  \label{tab:study1}
+\end{table}
+
+Excluding broken pages changes the conclusions.
+With all pages retained, Qwen's layout RD is 98\% and not significantly different from human; excluding its 175 broken pages lowers it to 89\%, close to Sonnet.
+
 \subsection{Study 2: Why is there a gap?}
-% Table: \input{../results/study2/tables.tex}
-% Figure: \includegraphics[width=\textwidth]{study2_results.pdf}
+
+Content sensitivity ranks Sonnet above Gemma above Qwen on every track, and all 18 pairwise differences have intervals that exclude 0 (Figure~\ref{fig:study2}a).
+Sonnet's designs depend on the brief (CS 0.58 to 0.75): its pages for the same brief are similar, while its pages for different briefs differ.
+On color, for instance, two Sonnet pages for the same brief have a mean similarity of 0.88, against 0.55 for different briefs.
+Qwen behaves like a single template plus noise (CS 0.08 to 0.29, with an interaction interval that includes 0): on color, its pages are nearly as similar across briefs (0.71) as within one (0.74).
+Gemma lies in between, with CS near 0.5 on most tracks and 0.26 on interaction (Figure~\ref{fig:study2}b).
+
+The gap therefore has two sources.
+Qwen's diversity is low because its designs largely ignore the content.
+Sonnet and, to a lesser degree, Gemma adapt each design to its brief, but within a narrow range: Gemma reaches only about half of human diversity in color, color roles and typography despite a CS near 0.5, and Sonnet's interaction RD remains 67\%.
+The ranking and all 18 differences also hold with broken pages included.
 
 \subsection{Study 3: Can the gap be closed?}
 
+% The sampling table is defined here so that it appears right after the Sampling paragraph.
+
+\paragraph{Design instruction.}
+The design instruction is the only lever that raises diversity substantially (Figure~\ref{fig:study3}).
+With the brainstorm instruction, Sonnet's RD moves from below to above 100\% in layout (92\% to 110\%), color (87\% to 133\%) and color roles (88\% to 140\%); the nudge instruction shifts most values in the same direction, but less far.
+Sonnet's CS, however, falls on every track, on color from 0.78 to 0.12. This follows from the instruction: a brief's five samples follow five different directions, so they become almost as unlike one another as pages for different briefs ($W$ falls toward $A$, Eq.~\ref{eq:cs}); the added diversity is variation within each brief, not closer adaptation to it.
+Its interaction RD falls from 66\% to 47\%, as its pages share more interaction features across briefs.
+Gemma gains diversity in color, color roles and typography, though it remains below the human level, and also loses CS.
+Qwen gains diversity in color (54\% to 97\%, with a wide interval) and typography; its CS was already low.
+
+\paragraph{Sampling.}
+Neither temperature nor top-$p$ raises Qwen's or Gemma's diversity in layout, color, color roles, interaction or decoration: no increase has an interval that excludes 0 (Appendix Table~\ref{tab:study3sampling}).
+The one gain, Qwen's typography at temperature 1.3 (+11 points), coincides with a 10-point loss in layout, 57\% of pages broken or blank, and many invented font names.
+Sampling shifts content sensitivity instead: top-$p$ 0.8 raises it on five Gemma tracks and three Qwen tracks without changing diversity, and temperature 1.3 lowers it on four model--track pairs.
+Appendix Figures~\ref{fig:study3ex-design}--\ref{fig:study3ex-topp} show every model's pages for each lever.
+
 \section{Failure Analysis}
+\label{sec:failure}
+
+% Numbers: results/study2/qualitative_and_failures.md; results/study3/; CURRENT_STATUS.md (Study 1).
+\paragraph{Broken pages.}
+Blind raters marked 38\% of Qwen's 500 Study 2 pages as broken, against 15\% for Gemma and 2\% for Sonnet; Qwen's faults are mostly overlapping or overflowing blocks (155 pages) and oversized images (90; Appendix Figure~\ref{fig:failures}).
+Settings that raise diversity also raise breakage: the brainstorm instruction lifts Sonnet's rate from 2\% to 8\%, and temperature 1.3 leaves 57\% of Qwen's pages broken or blank.
+
+\paragraph{Measurement errors.}
+The typography track reads the declared font, not the rendered one, so the invented font names common in Qwen's pages at temperature 1.3 may explain their 11-point typography gain.
+Sonnet refused one brief, a Facebook login form, in every batch; we count the refusal as a broken page.
 
 \section{Responsible Use}
 
+% Sources: DATA.md (license), Design2Code dataset card (odc-by, checked 2026-12-19), COST_AND_COMPUTE.md.
+\paragraph{Data.}
+The human pages come from Design2Code, released under the Open Data Commons Attribution License (ODC-By).
+We use these public pages only as a reference for design diversity and credit the dataset in our release, as the license requires.
+No human participants were involved: all ratings were made by LLM agents or by us.
+
+\paragraph{Interpretation.}
+Our results cover three models, one prompt template and one set of briefs, and should not be read as a ranking of design tools.
+Adding a design instruction increases diversity at the cost of dependence on content and more broken pages, so such output requires review before publication.
+
+\paragraph{Cost and AI assistance.}
+Anthropic API usage cost about US\$97 (Sonnet pages and Opus briefs, through the Batch API); Qwen and Gemma ran on Colab T4 and L4 GPUs.
+We used Claude Code (Claude Opus 5.5) for coding, and verified every claim, number and reference ourselves.
+
 \section{Conclusion}
 
+Given the same content, all three LLMs produce less diverse web designs than humans: about 90\% of human diversity in layout, and as little as half in color, typography and interaction for the small open models.
+The cause differs by model: Qwen largely ignores the content and reuses one template, whereas Sonnet and Gemma adapt each design to its brief within a narrow range.
+Among the levers a user controls, only the design instruction raises diversity substantially, and it does so by weakening the link between page and brief; temperature and top-$p$ change little.
+Closing the gap without this trade-off will likely require more than changes to the prompt or to sampling.
+Future work should collect several human designs per brief, giving content sensitivity a human reference, and test the gap on modern professional pages alone.
+
 \section*{Limitations}
-% Required by ACL; does not count toward the page limit. Include: humans wrote one page per brief,
-% so content sensitivity has no human level, and Study 2 compares models with each other.
+
+\paragraph{No human reference for content sensitivity.}
+Each brief has only one human page, so Study 2 compares the models only with one another.
+
+\paragraph{Mixed design eras.}
+The human pages span about two decades of web design, whereas the models write modern CSS, so part of each gap may reflect this mix of eras rather than convergence of the models.
+
+\paragraph{One model family in the pipeline.}
+Claude models wrote the briefs and rated the briefs, broken pages and font moods, and Sonnet is also a generator.
+In a calibration, Sonnet raters caught 5 of 7 broken Sonnet pages, against 22 of 23 from other sources, so an Opus rater judges every page; a missed broken Sonnet page could only shrink Sonnet's gap.
+
+\paragraph{Scope.}
+We test three models, two of them small (3B and 4B), with one prompt template; Sonnet's API accepts no sampling parameters, so temperature and top-$p$ cover only the open models.
+Studies 2 and 3 keep 51 to 87 of 100 briefs, which may be easier than average because Qwen breaks many pages.
 
 \section*{Contribution Statement}
+% Revised by Julie Baguio on 2026-12-20; Junyoung Park should confirm before submission.
+Julie Baguio framed and organized the research question and the three studies, built, ran and analyzed Study 2 (scoring, tables, figures and failure analysis), made the report's figures, wrote the report, and wrote the script for and edited the project video.
+Junyoung Park built the generation and evaluation pipeline: brief writing and audit, page generation through the Anthropic API and on Colab, rendering, the six design tracks, the blind broken-page rating and its calibration, and the scoring for Studies 1 and 3.
+Junyoung Park also reviewed and edited the report.
+Both authors designed the scoring pipeline and the broken-page rule together.
 
 \section*{Acknowledgments}
+We thank the COMP 4901B course staff for their guidance, and the Design2Code authors for releasing their pages \citep{si-etal-2025-design2code}.
 
-% Turn this on once the text has its first \cite: an empty bibliography stops the build.
-% \bibliography{custom}
+\bibliography{custom}
 
 \appendix
+% Appendix floats are numbered by section (A.1, B.1, ...), so the main text's figures and tables stay in study order.
+\counterwithin{figure}{section}\counterwithin{table}{section}
+% Every appendix float is full width, and tables share the figures' float type, so LaTeX keeps all of them in
+% source order (Appendix A's figures, then Appendix B's tables and figures) instead of letting tables jump ahead.
+\makeatletter\def\ftype@table{1}\makeatother
+
+\section{Prompt}
+\label{sec:prompt}
+
+Figure~\ref{fig:prompt} shows the full prompt for brief 424, the first column of Figure~\ref{fig:study1ex}.
+The brief replaces \texttt{\{brief\}} in the fixed template (\texttt{prompts/instruct\_v5.txt}).
+In Study 3, the design instruction is added as a paragraph after \texttt{</brief>}; Figure~\ref{fig:prompts} shows the three versions for brief 2303, whose pages are in Figure~\ref{fig:study3ex-design}.
+Across a brief's five samples, the brainstorm direction $k$ takes each value from 1 to 5 once.
+
+% Made from prompts/instruct_v5.txt and brief 424 in briefs/design2code_v4.jsonl, joined as src.generate.brief_text does.
+\begin{figure*}[t]
+  \centering
+  \fbox{\parbox{0.96\textwidth}{\footnotesize\ttfamily\raggedright\setlength{\parindent}{0pt}
+Build a web page from this brief.\par
+\medskip
+<brief>\par
+{\color{briefcolor}
+This is the home page of Vancouver CCTV, a security camera installation company in British Columbia, written for homeowners and businesses who want surveillance systems. It opens with the tagline "Most Reliable CCTV Installation Service in BC" and a section titled "The Right Security Camera Systems to Meet Your Needs", which describes a wide selection of security camera systems, security DVR systems, and business and home security camera models. A section titled "Always Feel Safe with a Surveillance System" explains that cameras used with DVR systems help employees or family feel protected, and that a home security camera shows who is approaching the home. The section "CCTV Security Camera and DVR Systems" covers perimeter security equipment for facilities and says the DVR systems are built for high-intensity surveillance, deliver clear, sharp images, and scale as more cameras are added. The page ends with a copyright notice for 1998 - 2023 from Vancouver CCTV - SME Enterprises Inc. Canada and a visitor counter reading "You are Visitor \# 19,906", and it links only to a Menu and the Vancouver CCTV site name.\par
+\medskip
+Content on the page:\par
+\hangindent=1em - Site name: Vancouver CCTV\par
+\hangindent=1em - Tagline: Most Reliable CCTV Installation Service in BC\par
+\hangindent=1em - Section: The Right Security Camera Systems to Meet Your Needs, describing a wide selection of security camera systems, security DVR systems, and business and home security cameras\par
+\hangindent=1em - Section: Always Feel Safe with a Surveillance System, explaining that camera and DVR systems help employees or family feel protected and that a home security camera lets you see who is approaching your home\par
+\hangindent=1em - Section: CCTV Security Camera and DVR Systems, about perimeter security equipment for facilities\par
+\hangindent=1em - Statement that the DVR systems offer features for high-intensity surveillance, clear sharp images, and scalability to more cameras\par
+\hangindent=1em - Copyright notice: {\rmfamily\textcopyright}1998 - 2023 Reserved By Vancouver CCTV - SME Enterprises Inc. Canada\par
+\hangindent=1em - Visitor counter: Welcome! You are Visitor \# 19,906\par
+\medskip
+Links on the page:\par
+\hangindent=1em - Menu\par
+\hangindent=1em - Vancouver CCTV\par
+}
+</brief>\par
+\medskip
+Write the whole page as a single HTML file. Put all CSS in one <style> element and any JavaScript in a <script> element. Do not link to stylesheets, scripts, or images from anywhere else, except to load fonts. For every image, use src="rick.jpg". You may use any fonts you like.\par
+\medskip
+Reply with only the HTML, starting with <!DOCTYPE html>.\par}}
+  \caption{The full prompt for brief 424. Black: the fixed template given to every model. Blue: the brief.}
+  \label{fig:prompt}
+\end{figure*}
+
+% Made from prompts/instruct_v5.txt, instruct_v5_nudge.txt and instruct_v5_brainstorm.txt for brief 2303.
+% k = direction_for(1, "2303") = 3 (src/generate.py). Reply: data/outputs/sonnet_v5_brainstorm/batch1/pages.jsonl, id 2303, text before the HTML.
+\newlength{\promptheight}\setlength{\promptheight}{4.62in}
+\newcommand{\promptbox}[3]{%
+  \fbox{\parbox[t][\promptheight][t]{0.302\textwidth}{\footnotesize\raggedright\setlength{\parindent}{0pt}%
+  {\rmfamily\bfseries #1}\par\smallskip
+  \ttfamily
+  Build a web page from this brief.\par\medskip
+  <brief>\par
+  {\color{briefcolor}This page is a single forum thread on the Pyweek site, written for challenge entrants who need help with entry uploads. {\rmfamily\itshape[\ldots{} rest of brief 2303, the same in all three]}}\par
+  </brief>\par\medskip
+  #2%
+  Write the whole page as a single HTML file. Put all CSS in one <style> element and any JavaScript in a <script> element. Do not link to stylesheets, scripts, or images from anywhere else, except to load fonts. For every image, use src="rick.jpg". You may use any fonts you like.\par\medskip
+  #3\par}}}
+\begin{figure*}[t]
+  \centering
+  \promptbox{No design instruction (default)}{}{Reply with only the HTML, starting with <!DOCTYPE html>.}\hfill
+  \promptbox{Nudge instruction}{{\color{instrcolor}Give the page a distinctive visual design of its own; avoid a generic template look.}\par\medskip}{Reply with only the HTML, starting with <!DOCTYPE html>.}\hfill
+  \promptbox{Brainstorm instruction ($k=3$)}{{\color{instrcolor}Before writing any code, list 5 very different visual directions for this page, numbered 1 to 5, one line each. Then build the page in direction 3.}\par\medskip}{{\color{instrcolor}Reply with the 5 numbered directions, then the HTML,} starting with <!DOCTYPE html>.}
+
+  \medskip
+  \fbox{\parbox{0.96\textwidth}{\footnotesize\raggedright\setlength{\parindent}{0pt}%
+  {\bfseries Sonnet's reply to the brainstorm prompt (batch 1), before its HTML}\par\smallskip
+  1. \textbf{Phosphor terminal:} green-on-black CRT with monospace text, scanlines and a blinking cursor.\par
+  2. \textbf{Swiss editorial:} white, a strict grid, big black sans-serif headings and one red accent.\par
+  {\color{instrcolor}3. \textbf{Observatory log:} deep indigo space with faint stars, a serif title, mono timestamps, and replies as a glowing orbit timeline.}\par
+  4. \textbf{Newsprint classifieds:} cream paper, serif columns, ruled boxes and ink-black rules.\par
+  5. \textbf{Arcade pixel jam:} chunky pixel borders, saturated colors, and speech bubbles styled as game dialogue boxes.\par\smallskip
+  I'm building direction 3.\par}}
+  \caption{The three Study 3 prompts for brief 2303 (top) and Sonnet's reply to the brainstorm prompt (bottom). Orange: text that differs between the prompts, and the direction Sonnet was asked to build. Blue: the brief, shortened here. The five directions span dark, light and saturated palettes; since each of a brief's five samples builds a different one, the pages differ more than with no instruction.}
+  \label{fig:prompts}
+\end{figure*}
 
 \section{Additional Results}
 \label{sec:appendix}
+
+Tables~\ref{tab:study1b2}--\ref{tab:study3sampling} give the numbers behind the results; Figures~\ref{fig:study3ex-design}--\ref{fig:study3ex-topp} show example pages for each Study 3 lever, for random briefs (seed 0) whose shown pages are all unbroken.
+
+% Numbers: CURRENT_STATUS.md, "Study 1 results", batch 2 broken-free table, % of human.
+\begin{table*}[t]
+  \centering
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+     & & \multicolumn{3}{c}{RD, \%} \\
+    \cmidrule(lr){3-5}
+    Track & Human VS & Sonnet & Qwen & Gemma \\
+    \midrule
+    Layout      & 1.92  & \textbf{92} & \textbf{92} & \textbf{85} \\
+    Color       & 6.28  & 105          & \textbf{66} & \textbf{50} \\
+    Color roles & 10.77 & 96           & \textbf{51} & \textbf{49} \\
+    Typography  & 2.94  & \textbf{85} & \textbf{50} & \textbf{46} \\
+    Interaction & 2.89  & \textbf{71} & \textbf{60} & \textbf{50} \\
+    Decoration  & 1.24  & 103          & 106          & 106 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Study 1, batch 2 (196 briefs), the replication of Tables~\ref{tab:human} and~\ref{tab:study1}: human Vendi score and model relative diversity. The human pages are the same as in batch 1, but fewer briefs remain because batch 2's model pages break on different briefs. Bold: significantly less diverse than humans in both batches.}
+  \label{tab:study1b2}
+\end{table*}
+
+\input{../results/study2/tables.tex}
+
+% Numbers: results/study3/design_<track>.txt, broken-free (scripts/score_study3.sh, rerun 2026-12-19).
+\begin{table*}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{l ccc ccc}
+    \toprule
+     & \multicolumn{3}{c}{Relative diversity RD, \% (76 briefs)} & \multicolumn{3}{c}{Content sensitivity CS (65 briefs)} \\
+    \cmidrule(lr){2-4} \cmidrule(lr){5-7}
+    Track & Sonnet & Gemma & Qwen & Sonnet & Gemma & Qwen \\
+    \midrule
+    Layout & 92 / \textbf{105} / \textbf{110} & 89 / 93 / 93 & 95 / 95 / 100 & .77 / \textbf{.60} / \textbf{.42} & .55 / \textbf{.44} / \textbf{.48} & .31 / .27 / \textbf{.22} \\
+    Color & 87 / \textbf{113} / \textbf{133} & 51 / \textbf{74} / \textbf{81} & 54 / 62 / \textbf{97} & .78 / \textbf{.50} / \textbf{.12} & .54 / .48 / \textbf{.18} & .09 / .11 / .10 \\
+    Color roles & 88 / \textbf{124} / \textbf{140} & 45 / \textbf{61} / \textbf{66} & 46 / 47 / 55 & .62 / \textbf{.39} / \textbf{.19} & .52 / \textbf{.35} / \textbf{.20} & .22 / .15 / \textbf{.11} \\
+    Typography & 82 / \textbf{76} / \textbf{90} & 48 / \textbf{65} / \textbf{62} & 53 / \textbf{60} / \textbf{61} & .71 / .67 / \textbf{.30} & .59 / \textbf{.37} / \textbf{.33} & .14 / .10 / .08 \\
+    Interaction & 66 / 64 / \textbf{47} & 55 / 64 / 65 & 60 / 67 / 70 & .65 / .60 / \textbf{.18} & .28 / .31 / .24 & .06 / .10 / .02 \\
+    Decoration & 97 / 95 / 101 & 103 / 108 / 107 & 101 / 102 / 106 & .74 / \textbf{.57} / \textbf{.26} & .59 / \textbf{.38} / \textbf{.29} & .24 / .20 / \textbf{.10} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Study 3 values behind Figure~\ref{fig:study3}a, each cell giving no design instruction / nudge instruction / brainstorm instruction. Bold: the change from no instruction has a 95\% interval that excludes 0. The brief set differs from Study 2's, so starting values differ slightly.}
+  \label{tab:study3}
+\end{table*}
+
+\input{../results/study3/sampling_table.tex}
+
+
+% Figure: scripts/study3_examples.py design results/study3/study3_examples_design.pdf (seed 0).
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{study3_examples_design.pdf}
+  \caption{Study 3, design instruction: the human page and each model's first sample at every setting, for two briefs (from the 9 of 100 eligible). Top 960\,px of each page.}
+  \label{fig:study3ex-design}
+\end{figure*}
+
+% Figure: scripts/study3_examples.py temp results/study3/study3_examples_temp.pdf (seed 0).
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{study3_examples_temp.pdf}
+  \caption{Study 3, temperature: the human page and each model's first sample at every setting, for two briefs (from the 15 of 100 eligible). Top 960\,px of each page.}
+  \label{fig:study3ex-temp}
+\end{figure*}
+
+% Figure: scripts/study3_examples.py topp results/study3/study3_examples_topp.pdf (seed 0).
+% Figure: scripts/study2_failures.py (seed 0).
+% One float with two captions, so Figures B.3 and B.4 share a page.
+\begin{figure*}[p]
+  \centering
+  \includegraphics[width=0.85\textwidth]{study3_examples_topp.pdf}
+  \caption{Study 3, top-$p$: the human page and each model's first sample at every setting, for two briefs (from the 21 of 100 eligible). Top 960\,px of each page.}
+  \label{fig:study3ex-topp}
+
+  \vspace{1.5em}
+  \includegraphics[width=0.8\textwidth]{study2_failures.pdf}
+  \caption{Three randomly sampled Qwen pages from Study 2 rated broken, with the criteria the raters cited.}
+  \label{fig:failures}
+\end{figure*}
 
 \end{document}

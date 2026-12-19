@@ -76,7 +76,7 @@ elif fmt == "tex":
 	iv = lambda lo, hi, n: f"{{\\scriptsize[{n(lo)}, {n(hi)}]}}"
 	print("% Made by scripts/study2_tables.py from the src.score23 outputs (scripts/score_study2.sh). Needs \\usepackage{booktabs}.")
 	print("\\begin{table*}[t]\n\\centering\n\\small\n\\setlength{\\tabcolsep}{5pt}\n\\begin{tabular}{l ccc ccc}\n\\toprule")
-	print(f" & \\multicolumn{{3}}{{c}}{{Content sensitivity ({r0['wa']} briefs)}} & \\multicolumn{{3}}{{c}}{{Vendi \\% of human ({r0['vendi']} briefs)}} \\\\")
+	print(f" & \\multicolumn{{3}}{{c}}{{Content sensitivity CS ({r0['wa']} briefs)}} & \\multicolumn{{3}}{{c}}{{Relative diversity RD, \\% ({r0['vendi']} briefs)}} \\\\")
 	print("\\cmidrule(lr){2-4} \\cmidrule(lr){5-7}")
 	print("Track & " + " & ".join(short[m] for m in models) + " & " + " & ".join(short[m] for m in models) + " \\\\\n\\midrule")
 	for t, r in R.items():
@@ -85,8 +85,6 @@ elif fmt == "tex":
 		ve = [f"{ve_n(rows[m][5])} {iv(rows[m][6], rows[m][7], ve_n)}" for m in models]
 		print(f"{label[t]} & " + " & ".join(cs + ve) + " \\\\")
 	print("\\bottomrule\n\\end{tabular}")
-	print("\\caption{Study 2, broken-free. Content sensitivity $(W - A)/(1 - A)$, where $W$ is the mean similarity of two pages"
-		" for the same brief and $A$ of two pages for different briefs; 1 means the design is set by the content, 0 means"
-		" pages for one brief are no more alike than pages for different briefs. Vendi as \\% of human uses one page per brief. 100 briefs $\\times$ 5 samples per model;"
-		" brackets are 95\\% intervals (bootstrap over briefs for content sensitivity, half-samples for Vendi).}")
+	print("\\caption{Study 2 values behind Figure~\\ref{fig:study2}a: content sensitivity and relative diversity (RD),"
+		" with 95\\% intervals in brackets.}")
 	print("\\label{tab:study2}\n\\end{table*}")
