@@ -31,3 +31,9 @@ outputs/
 # Viewing copies made from committed trial files
 handcheck/audit/*_side_by_side.html
 handcheck/audit/*_briefs.md
+
+# LaTeX build files (the PDF itself is kept)
+paper/*.blg
+paper/*.bbl
+paper/*.aux
+paper/*.synctex.gz

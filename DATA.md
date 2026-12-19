@@ -2,7 +2,7 @@
 
 The pages, render records, vectors and ratings behind every result are too large for git. They ship as one archive, `llm-design-data.tar.gz`, with every screenshot left out.
 
-**Download:** DOI_OR_LINK_GOES_HERE
+**Download:** [doi.org/10.5281/zenodo.25366397](https://doi.org/10.5281/zenodo.25366397) (Zenodo, open access: the archive and `MANIFEST.tsv`)
 
 | | |
 | --- | --- |

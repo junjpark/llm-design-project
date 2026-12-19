@@ -1,0 +1,85 @@
+% Final report, COMP 4901B. ACL style: acl.sty and acl_natbib.bst from github.com/acl-org/acl-style-files (commit d5adc82).
+% Build: open this file in VS Code (LaTeX Workshop builds with Tectonic on every save), or run `tectonic main.tex` here.
+% Page limit: 6 pages of content; Limitations, references and appendices do not count.
+\documentclass[11pt]{article}
+
+% "final" shows names and drops the line numbers; "review" is the anonymous submission version.
+\usepackage[final]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}   % the results tables use \toprule, \midrule, \bottomrule
+\usepackage{amsmath}
+
+% Figures and tables are read straight from the results folders, so a rerun of a script updates the paper.
+\graphicspath{{../results/study2/}}
+
+\title{Same Prompt, Same Page? Measuring the Design Diversity of LLM-Generated Web Pages}
+
+% Fill in names and emails; check with your partner how they want to be listed.
+\author{Julie Baguio \\
+  HKUST \\
+  \texttt{email} \\\And
+  Partner Name \\
+  HKUST \\
+  \texttt{email} \\}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% At most 200 words: the question, the three studies, the main finding of each.
+\end{abstract}
+
+\section{Introduction}
+% The question, why it matters, what the three studies ask, the main findings, contributions.
+
+\section{Background and Related Work}
+% Design2Code, the Vendi score, work on LLM output diversity and homogenization.
+
+\section{Task, Data and Models}
+% Design2Code pages (449 of 484), content-only briefs and their audit, the three models,
+% the 100-brief subset for Studies 2-3. No train/dev/test split: nothing is trained.
+
+\section{Method}
+% Rendering, the six tracks, Vendi as % of human, W, A and content sensitivity,
+% the broken-page rating and rules, intervals.
+
+\section{Results}
+
+\subsection{Study 1: Is there a gap?}
+
+\subsection{Study 2: Why is there a gap?}
+% Table: \input{../results/study2/tables.tex}
+% Figure: \includegraphics[width=\textwidth]{study2_results.pdf}
+
+\subsection{Study 3: Can the gap be closed?}
+
+\section{Failure Analysis}
+
+\section{Responsible Use}
+
+\section{Conclusion}
+
+\section*{Limitations}
+% Required by ACL; does not count toward the page limit. Include: humans wrote one page per brief,
+% so content sensitivity has no human level, and Study 2 compares models with each other.
+
+\section*{Contribution Statement}
+
+\section*{Acknowledgments}
+
+% Turn this on once the text has its first \cite: an empty bibliography stops the build.
+% \bibliography{custom}
+
+\appendix
+
+\section{Additional Results}
+\label{sec:appendix}
+
+\end{document}

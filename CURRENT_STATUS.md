@@ -1334,7 +1334,7 @@ Status key: **Present** means the file or item exists now. **Partial** means som
 | 24 | Live demo or slides | Overview Nov 24 to 26 row | Unknown | No slides or demo file in the repo or the course folder. Whether the demo happened is not stated. |
 | 25 | Team registration | Overview Sep 24 row | Unknown | Not in the repo. The proposal names two team members. |
 | 26 | Committed code | Inferred | Missing | `git status` shows many modified and untracked files. Nothing from the current session is committed. The archive must come from a commit or from a clean export. |
-| 27 | Data access for reproduction | Overview "commands to reproduce" (inferred) | Partial | `scripts/pack_data.py` builds a 125 MB archive of `data/` without PNGs, and `DATA.md` documents it. Unpacked alone, it reproduces the scores byte for byte. The archive is not uploaded yet, so `DATA.md` has a placeholder for its link. |
+| 27 | Data access for reproduction | Overview "commands to reproduce" (inferred) | Present | `scripts/pack_data.py` builds a 125 MB archive of `data/` without PNGs, and `DATA.md` documents it. Unpacked alone, it reproduces the scores byte for byte. Uploaded 2026-12-19 to Zenodo, https://doi.org/10.5281/zenodo.25366397, linked in `DATA.md`; the record's file matches the local archive (size and MD5). |
 | 28 | Secrets kept out of the archive | Overview exclusions | Present, check needed | `.env` is gitignored (`.gitignore:8`) and not tracked (`git ls-files .env` returns nothing). It must stay out of the archive. Not read in this review. |
 | 29 | Rater files in `quality/` | Overview exclusion "private data" (inferred) | Unknown | `quality/rater_A.csv` and `quality/rater_B.csv` exist. Their contents were not checked. |
 
@@ -1384,6 +1384,6 @@ Items 1 to 7 were fixed or resolved on 2026-12-18.
 ### Submission
 
 17. The course deadlines in `COMP4901B_Course_Project_Overview.pdf` (demo Nov 24-26, final Dec 4) have passed. The new 6-page ACL paper has no due date in any source, and the overview's grading weights disagree (25% vs a 20% milestone total). Confirm both with the instructor.
-18. `data/` (6 GB) lives in Google Drive and is gitignored. `scripts/pack_data.py` builds a 125 MB package without screenshots, documented in `DATA.md`. It still needs uploading (Zenodo recommended) and its link in `DATA.md`.
+18. `data/` (6 GB) lives in Google Drive and is gitignored. `scripts/pack_data.py` builds a 125 MB package without screenshots, documented in `DATA.md`. Uploaded 2026-12-19: https://doi.org/10.5281/zenodo.25366397, linked in `DATA.md`.
 
 [Back to contents](#contents)
