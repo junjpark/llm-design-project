@@ -3,7 +3,8 @@
 | File | What it is |
 | --- | --- |
 | `script.md` | The 3–5 minute video script, split between Julie and Junyoung, one section per slide |
-| `slides.pdf` | The 12 slides as a PDF (a 1920×1080 picture per slide) |
+| `slides.pptx` | The 12 slides for presenting (Keynote or PowerPoint): one 1920×1080 picture per slide, with each slide's script lines in the speaker notes |
+| `slides.pdf` | The same 12 slides as a PDF |
 | `slides/` | The deck's source: `deck.json` (slide order), `deck.css` (shared styles) and one HTML file per slide, with each slide's lines in its `<aside>` speaker notes |
 
 The live, editable deck is a Claude slides artifact. In the slide HTML, the five figure images are referenced by
