@@ -25,7 +25,8 @@
   "study2-examples",
   "study3",
   "study3-examples",
-  "takeaways"
+  "takeaways",
+  "next"
  ],
  "sections": {
   "s1": {
@@ -41,7 +42,7 @@
    "start": "study1"
   },
   "s4": {
-   "description": "What the studies answer.",
+   "description": "What we found, what it means and what comes next.",
    "start": "takeaways"
   }
  },

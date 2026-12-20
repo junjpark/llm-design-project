@@ -120,3 +120,6 @@ h3{font-size:40px;font-weight:600;line-height:1.2}
 .logo-tile{display:flex;flex-direction:column;align-items:center;width:140px}
 .logo-box{width:140px;height:140px;background:var(--paper);border-radius:28px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 .logo-name{font-size:24px;font-weight:600;color:var(--onink);margin:12px 0 0}
+
+/* wider labels on the closing slides */
+.rows.wide .row{grid-template-columns:400px 1fr}
