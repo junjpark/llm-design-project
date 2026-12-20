@@ -23,7 +23,10 @@
 \usepackage{enumitem}
 \usepackage{xcolor}
 \definecolor{briefcolor}{HTML}{1F5FA8}
-\definecolor{instrcolor}{HTML}{B4530A}   % the text that differs between the Study 3 prompts (Appendix Figure A.2)
+\definecolor{instrcolor}{HTML}{B4530A}   % the text that differs between the Study 3 prompts (Appendix Figure B.2)
+% The evaluation pipeline diagram (Appendix A, pipeline_diagram.tex).
+\usepackage{tikz}\usetikzlibrary{arrows.meta,calc,fit,backgrounds}
+\definecolor{humcol}{HTML}{555555}\definecolor{llmcol}{HTML}{4B3FC7}\definecolor{gatecol}{HTML}{B4530A}
 % Let Figures 2 and 3 (both full width) share the page after Study 1.
 \renewcommand{\dbltopfraction}{0.9}\renewcommand{\textfraction}{0.1}
 \setlist[itemize]{nosep, leftmargin=1.2em}   % compact lists save space
@@ -51,8 +54,7 @@ All three models are less diverse than humans in layout (86--90\% of human diver
 Generating five pages per brief shows that Qwen largely reuses a single template, whereas Sonnet and Gemma adapt each design to its brief within a narrow range.
 Adding a design instruction, text in the prompt that asks for a distinctive design, raises Sonnet's layout and color diversity to or above the human level but weakens the link between page and brief; temperature and top-$p$ have little effect.
 Broken pages inflate diversity scores, so they must be removed before measurement.
-% TODO before submission: replace the red placeholder with the video URL, e.g. \url{https://...}.
-Video presentation: {\color{red}[VIDEO LINK]}.
+Video presentation: \url{https://www.youtube.com/watch?v=gtG-dIVac6s}.
 \end{abstract}
 
 \section{Introduction}
@@ -76,7 +78,7 @@ Our main findings are:
   \item Sonnet's designs depend strongly on the brief (content sensitivity 0.58--0.75), Qwen's are close to a single template (0.08--0.29), and Gemma lies between them.
   \item The design instruction raises Sonnet to or above human diversity in layout, color and color roles, but weakens the link between page and brief. Temperature and top-$p$ do not raise diversity on five of the six tracks.
 \end{itemize}
-We release the pages, design vectors and ratings behind every result.\footnote{\url{https://doi.org/10.5281/zenodo.25366397}}
+We release our code and the pages, design vectors and ratings behind every result.\footnote{\raggedright Code: \href{https://github.com/junjpark/llm-design-project}{\nolinkurl{github.com/junjpark/llm-design-project}}\\Data: \href{https://doi.org/10.5281/zenodo.25366397}{\nolinkurl{doi.org/10.5281/zenodo.25366397}}}
 
 \section{Background and Related Work}
 
@@ -375,6 +377,19 @@ We thank the COMP 4901B course staff for their guidance, and the Design2Code aut
 % Float-only appendix pages: floats stack from the top with even gaps, instead of being centered or spread out.
 \setlength{\@dblfptop}{0pt}\setlength{\@dblfpsep}{16pt}\setlength{\@dblfpbot}{0pt plus 1fil}\makeatother
 
+\section{Evaluation Pipeline}
+\label{sec:pipeline}
+
+Figure~\ref{fig:pipeline} shows how every page is scored, in all three studies.
+Human and generated pages for the same briefs are rendered, filtered for broken pages and described on the six design tracks in exactly the same way; the studies differ only in which pages they compare (Table~\ref{tab:pages}).
+
+\begin{figure*}[t]
+  \centering
+  \resizebox{\textwidth}{!}{\input{pipeline_diagram.tex}}
+  \caption{The evaluation pipeline. Human pages (gray) and generated pages (purple) go through the same rendering, broken-page filter and six design tracks. RD compares a model's pages with the human pages for the same briefs; CS compares a model's pages for the same brief with its pages for different briefs. Intervals come from 2,000 resamples of the briefs.}
+  \label{fig:pipeline}
+\end{figure*}
+
 \section{Prompt}
 \label{sec:prompt}
 
@@ -521,7 +536,7 @@ Tables~\ref{tab:study1b2}--\ref{tab:study3sampling} give the numbers behind the 
 
 % Figure: scripts/study3_examples.py topp results/study3/study3_examples_topp.pdf (seed 0).
 % Figure: scripts/study2_failures.py (seed 0).
-% One float with two captions, so Figures B.3 and B.4 share a page.
+% One float with two captions, so Figures C.3 and C.4 share a page.
 \begin{figure*}[p]
   \centering
   \includegraphics[width=0.85\textwidth]{study3_examples_topp.pdf}

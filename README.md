@@ -65,7 +65,7 @@ cd paper && tectonic -X compile main.tex
 
 | Path | What's in it |
 | --- | --- |
-| `paper/` | the report (`main.tex`, `main.pdf`, `custom.bib`, ACL style files) |
+| `paper/` | the report (`main.tex`, `main.pdf`, `custom.bib`, `pipeline_diagram.tex` for the Appendix A pipeline figure, ACL style files) |
 | `presentation/` | the video script (`script.md`) and slides (`slides.pdf`, with their source in `slides/`) |
 | `src/` | the pipeline: briefs, generation, rendering, design tracks, scoring |
 | `scripts/` | scoring runs, figures, tables, data packaging |

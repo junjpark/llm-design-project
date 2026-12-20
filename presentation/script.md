@@ -69,4 +69,6 @@ So the gap has two sources: ignoring the content, or adapting to it within a nar
 
 **Junyoung:** What does this mean? If you vibe-code a site, the first page you get is a default, not a design made for you, so ask for a specific direction. And for tool builders, the goal is variety that still follows the user's content. No prompt or sampling setting we tested achieved both.
 
-**Julie:** Next, we want several human designs per brief, so content sensitivity has a human baseline; tests on modern professional sites; and a look at how often generated pages go live unedited. All our data is public. Thanks for watching!
+**Julie:** Next, we want several human designs per brief, so content sensitivity has a human baseline; tests on modern professional sites; and a look at how often generated pages go live unedited. 
+
+Thanks for watching!

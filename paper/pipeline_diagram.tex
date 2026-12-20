@@ -1,0 +1,68 @@
+% Appendix A figure: the evaluation pipeline every page goes through (\input by main.tex).
+\begin{tikzpicture}[
+  font=\footnotesize, >={Stealth[length=4.5pt]}, line width=0.6pt,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  box/.style={draw=black!70, rounded corners=3pt, align=center, inner sep=3.5pt, fill=white},
+  hum/.style={box, draw=humcol, fill=white, text width=4.25cm, minimum height=1.55cm},
+  llm/.style={box, draw=llmcol, fill=white, text width=4.25cm, minimum height=1.55cm},
+  wide/.style={box, text width=15.4cm},
+  trk/.style={box, text width=2.3cm, minimum height=2.6cm, fill=black!3, anchor=north},
+  art/.style={box, fill=black!7, draw=black!45, minimum height=0.75cm, anchor=north},
+  score/.style={box, draw=black, fill=black!4, text width=7.4cm, anchor=north},
+  ha/.style={->, draw=humcol}, la/.style={->, draw=llmcol}, a/.style={->, draw=black!65}]
+
+% ---- 1. pages, briefs, generation ----
+\node[font=\footnotesize\bfseries, text=humcol] (hl) at (2.4,0.25) {Human pages};
+\node[font=\footnotesize\bfseries, text=llmcol] (ll) at (13.6,0.25) {LLM-generated pages};
+\node[hum, anchor=north] (d2c) at (2.4,0) {\textbf{Design2Code page}\\ 484 real web pages, with every image replaced by one placeholder};
+\node[box, text width=5.3cm, minimum height=1.55cm, anchor=north] (brief) at (8,0) {\textbf{Brief}: the page's content, not its design\\ written by Opus 5.5 from the page's visible text, audited by Opus and Sonnet agents};
+\node[llm, anchor=north] (prompt) at (13.6,0) {\textbf{Prompt}\\ fixed template + brief\\ (+ design instruction in Study 3)};
+\node[hum, anchor=north, minimum height=2.9cm] (hpage) at ($(d2c.south)+(0,-0.45)$) {\textbf{Human page}\\ 449 kept, after removing 33 status or error pages and 2 failed briefs; together they form $P_h$};
+\node[llm, anchor=north, minimum height=2.9cm] (gen) at ($(prompt.south)+(0,-0.45)$) {\textbf{Generated page} (one HTML file)\\ by Sonnet 5.5, Qwen2.5-Coder 3B or Gemma 3 4B; Study 3 also varies temperature and top-$p$; a model's pages form $P_m$};
+\draw[ha] (d2c) -- (brief);
+\draw[la] (brief) -- (prompt);
+\draw[ha] (d2c) -- (hpage);
+\draw[la] (prompt) -- (gen);
+\begin{scope}[on background layer]
+  \node[fit=(hl)(d2c)(hpage), fill=humcol!7, rounded corners=5pt, inner sep=4pt] {};
+  \node[fit=(ll)(prompt)(gen), fill=llmcol!7, rounded corners=5pt, inner sep=4pt] {};
+\end{scope}
+
+% ---- 2. render ----
+\node[wide, anchor=north] (render) at ($(gen.south -| 8,0)+(0,-0.55)$) {\textbf{Render} every page the same way in Playwright: 1280\,px window, no network, the placeholder for every image, fixed clock, random seed and animation frame};
+\draw[ha] (hpage) -- (hpage |- render.north);
+\draw[la] (gen) -- (gen |- render.north);
+
+% ---- 3. what each render gives ----
+\node[art, text width=2.3cm] (wf) at ($(render.south -| 1.35,0)+(0,-0.45)$) {\textbf{Wireframe}};
+\node[art, text width=2.3cm] (shot) at ($(render.south -| 4.01,0)+(0,-0.45)$) {\textbf{Screenshot}};
+\node[art, text width=10.1cm] (css) at ($(render.south -| 10.66,0)+(0,-0.45)$) {\textbf{Computed styles and CSS rules} of every element and text run};
+\foreach \n in {wf,shot,css} \draw[a] (\n |- render.south) -- (\n);
+
+% ---- 4. broken-page filter ----
+\node[wide, draw=gatecol, fill=gatecol!7, anchor=north] (gate) at ($(css.south -| 8,0)+(0,-0.45)$) {\textbf{Remove broken pages}: Opus 5.5 and Sonnet 5.5 rate every screenshot blind to its source; a page is broken if both flag it, or one does and a manual check agrees (overlapping blocks, missing sections, oversized images)};
+\foreach \n in {wf,shot} \draw[a] (\n) -- (\n |- gate.north);
+\foreach \x in {6.67,9.33,11.99,14.65} \draw[a] (\x,0 |- css.south) -- (\x,0 |- gate.north);
+
+% ---- 5. six design tracks ----
+\foreach \x/\name/\desc [count=\i] in {
+  1.35/Layout/{wireframe of the top 2048\,px, embedded with DINOv2-small},
+  4.01/Color/{CIELAB distribution of the pixels, minus the placeholder},
+  6.67/Color roles/{text, background, border and button colors; contrast},
+  9.33/Typography/{font class and 20 mood scores; size, weight, spacing, case},
+  11.99/Interaction/{hover, focus, motion and screen-size rules},
+  14.65/Decoration/{corner radius, shadows, gradients, borders, fills, bands}} {
+  \node[trk] (t\i) at ($(gate.south -| \x,0)+(0,-0.45)$) {\textbf{\name}\\[2pt] \desc};
+  \draw[a] (t\i |- gate.south) -- (t\i);
+}
+
+% ---- 6. similarity ----
+\node[wide, anchor=north] (sim) at ($(t1.south -| 8,0)+(0,-0.45)$) {\textbf{Similarity of two pages on each track}: cosine similarity of the track vectors; on color, the sliced-Wasserstein distance $d$ becomes $\exp(-d^2/2\sigma^2)$. Every track except layout weights each element or text run by its area.};
+\foreach \i in {1,...,6} \draw[a] (t\i) -- (t\i |- sim.north);
+
+% ---- 7. scores ----
+\node[score] (rd) at ($(sim.south -| 3.95,0)+(0,-0.45)$) {\textbf{Relative diversity}\quad $\mathrm{RD} = 100\% \times \mathrm{VS}(P_m)\,/\,\mathrm{VS}(P_h)$\\[1pt] Vendi score of a model's pages over that of the\\ human pages for the same briefs, one page per brief};
+\node[score] (cs) at ($(sim.south -| 12.05,0)+(0,-0.45)$) {\textbf{Content sensitivity}\quad $\mathrm{CS} = (W - A)\,/\,(1 - A)$\\[1pt] $W$, $A$: mean similarity of two generated pages\\ for the same brief and for different briefs};
+\draw[a] (rd |- sim.south) -- (rd);
+\draw[a] (cs |- sim.south) -- (cs);
+\end{tikzpicture}
